@@ -1,4 +1,4 @@
-/* Validates every chip definition: pin counts, pin kinds and unit pin numbers.
+/* Validates chip pinouts and the block references used by inside views.
    Run: node build/check-chips.mjs  (also run automatically by build.mjs) */
 import fs from 'node:fs'; import path from 'node:path'; import vm from 'node:vm'; import { fileURLToPath } from 'node:url';
 export function checkChips(ROOT){
@@ -12,6 +12,12 @@ export function checkChips(ROOT){
     if (/[^iobpn]/.test(c.kinds)) errs.push(`${id}: unknown kind letter in "${c.kinds}"`);
     c.labels.forEach((l, i) => { if (/^(VCC|GND|VSS|\+5V|VS)$/.test(l) && c.kinds[i] !== 'p') errs.push(`${id}: pin ${i+1} (${l}) should be kind p`); });
     for (const [name, pins] of c.units) for (const p of pins) if (p < 1 || p > n) errs.push(`${id}: unit "${name}" uses pin ${p}, but the chip has ${n} pins`);
+    if (c.inside?.groups){
+      const blocks = new Set(c.inside.cols.flat().map(block => block.id));
+      for (const [name, ids] of c.inside.groups){
+        for (const block of ids) if (!blocks.has(block)) errs.push(`${id}: group "${name}" references unknown block "${block}"`);
+      }
+    }
     if (!N[id]) errs.push(`${id}: defined in CHIPS but has no part page (call icDef/chipDef)`);
   }
   return errs;

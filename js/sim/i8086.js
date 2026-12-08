@@ -26,7 +26,7 @@ var I8086 = (function(){
   const hex = (v, n=4) => (v >>> 0).toString(16).toUpperCase().padStart(n,'0');
   const parity = v => { v &= 0xFF; v ^= v >> 4; v ^= v >> 2; v ^= v >> 1; return (~v) & 1; };
   const sx8 = v => (v & 0x80) ? v - 0x100 : v, sx16 = v => (v & 0x8000) ? v - 0x10000 : v;
-  class AsmError extends Error { constructor(line, msg){ super(`Line ${line}: ${msg}`); this.line = line; } }
+  class AsmError extends Error { constructor(line, msg){ super(`Riga ${line}: ${msg}`); this.line = line; } }
   class RunError extends Error {}
 
   /* ---------------- machine code ----------------
@@ -61,7 +61,7 @@ var I8086 = (function(){
       if (mod === 1) B(d, 'displacement'); else if (mod === 2){ B(d & 255, 'displacement low'); B((d >> 8) & 255, 'displacement high'); }
     };
     const REL8 = t => { const end = I.addr + out.length + 1, r = sizing ? 0 : prog.addr[t] - end;
-      if (r < -128 || r > 127) throw new AsmError(I.line, `${mn} can only reach 128 bytes back or 127 bytes forward, but the label is ${r} bytes away`);
+      if (r < -128 || r > 127) throw new AsmError(I.line, `${mn} può raggiungere solo 128 byte indietro o 127 byte in avanti, ma l'etichetta è ${r} byte via`);
       B(r, 'jump offset'); };
     const REL16 = t => { const end = I.addr + out.length + 2, r = sizing ? 0 : (prog.addr[t] - end) & 0xFFFF; B(r & 255, 'offset low'); B(r >> 8, 'offset high'); };
     /* prefixes */
@@ -114,7 +114,7 @@ var I8086 = (function(){
       case 'INT': if ((o0.v & 255) === 3) B(0xCC, 'opcode'); else { B(0xCD, 'opcode'); B(o0.v, 'interrupt number'); } break;
       case 'AAM': case 'AAD': B(mn === 'AAM' ? 0xD4 : 0xD5, 'opcode'); B(O.length ? O[0].v : 10, 'base'); break;
       case 'ESC': B(0xD8, 'opcode'); B(0xC0, 'ModR/M'); break;
-      default: if (ONE[mn] !== undefined) B(ONE[mn], 'opcode'); else throw new AsmError(I.line, `cannot encode ${mn}`);
+      default: if (ONE[mn] !== undefined) B(ONE[mn], 'opcode'); else throw new AsmError(I.line, `non può codificare ${mn}`);
     }
     return out;
   }
@@ -203,17 +203,17 @@ var I8086 = (function(){
       let m;
       /* textbook directives: .MODEL, .DATA, .CODE (and other dot directives) set nothing up here, except .STACK's size */
       if ((m = s.match(/^\.([A-Za-z0-9]+)\b\s*(.*)$/))){
-        if (m[1].toUpperCase() === 'STACK' && m[2]){ const n = num(m[2].trim()); if (n === null || n < 2 || n > 0xFFFE) throw new AsmError(ln, `cannot read the stack size “${m[2]}”`); prog.sp = n & 0xFFFE; }
+        if (m[1].toUpperCase() === 'STACK' && m[2]){ const n = num(m[2].trim()); if (n === null || n < 2 || n > 0xFFFE) throw new AsmError(ln, `non può leggere la dimensione dello stack “${m[2]}”`); prog.sp = n & 0xFFFE; }
         return;
       }
       if (/^ASSUME\b/i.test(s)) return;
       if ((m = s.match(/^END(?:\s+([A-Za-z_]\w*))?$/i))){ ended = true; if (m[1]) entry = {name: m[1].toUpperCase(), line: ln}; return; }
       if ((m = s.match(/^([A-Za-z_]\w*)\s+PROC(?:\s+(?:NEAR|FAR))?$/i))){ const L = m[1].toUpperCase();
-        if (prog.code[L] !== undefined || prog.data[L]) throw new AsmError(ln, `label ${m[1]} is defined twice`);
+        if (prog.code[L] !== undefined || prog.data[L]) throw new AsmError(ln, `etichetta ${m[1]} è definita due volte`);
         prog.code[L] = prog.ins.length; return; }
       if (/^[A-Za-z_]\w*\s+ENDP$/i.test(s)) return;
       while ((m = s.match(/^([A-Za-z_][\w]*)\s*:\s*/))){ const L = m[1].toUpperCase();
-        if (prog.code[L] !== undefined || prog.data[L]) throw new AsmError(ln, `label ${m[1]} is defined twice`);
+        if (prog.code[L] !== undefined || prog.data[L]) throw new AsmError(ln, `etichetta ${m[1]} è definita due volte`);
         prog.code[L] = prog.ins.length; s = s.slice(m[0].length); }
       if (!s) return;
       m = s.match(/^(?:([A-Za-z_]\w*)\s+)?(DB|DW)\s+(.+)$/i);
@@ -223,18 +223,18 @@ var I8086 = (function(){
         for (let item of splitOps(m[3])){
           const dup = item.match(/^(.+?)\s+DUP\s*\((.+)\)$/i);
           const reps = dup ? num(dup[1]) : 1, val = dup ? dup[2].trim() : item;
-          if (reps === null) throw new AsmError(ln, `cannot read the DUP count in “${item}”`);
+          if (reps === null) throw new AsmError(ln, `non può leggere il conteggio DUP in “${item}”`);
           for (let k = 0; k < reps; k++){
             if (/^'.*'$|^".*"$/.test(val) && val.length > 3 && size === 8){ for (const ch of val.slice(1,-1)) prog.bytes.push([dp++, ch.charCodeAt(0)]); continue; }
             if (val === '?'){ dp += size/8; continue; }
-            const v = num(val); if (v === null) throw new AsmError(ln, `cannot read the value “${val}”`);
+            const v = num(val); if (v === null) throw new AsmError(ln, `non può leggere il valore “${val}”`);
             prog.bytes.push([dp++, v & 0xFF]); if (size === 16) prog.bytes.push([dp++, (v >> 8) & 0xFF]);
           }
         }
         return;
       }
       const parts = s.match(/^([A-Za-z]+)(?:\s+(.*))?$/);
-      if (!parts) throw new AsmError(ln, `cannot understand “${s}”`);
+      if (!parts) throw new AsmError(ln, `non può capire “${s}”`);
       let mn = parts[1].toUpperCase(), rest = (parts[2] || '').trim(), prefix = null;
       if (['REP','REPE','REPZ','REPNE','REPNZ','LOCK'].includes(mn) && rest){
         prefix = mn; const p2 = rest.match(/^([A-Za-z]+)(?:\s+(.*))?$/); mn = p2[1].toUpperCase(); rest = (p2[2] || '').trim(); }
@@ -243,7 +243,7 @@ var I8086 = (function(){
     });
     this.prog = prog;
     try { pending.forEach((p, k) => { prog.ins[k] = this.compile(p); prog.ins[k].index = k; }); layout(prog);
-      if (entry){ const k = prog.code[entry.name]; if (k === undefined) throw new AsmError(entry.line, `END names ${entry.name}, but there is no such label`); prog.start = prog.addr[k]; } }
+      if (entry){ const k = prog.code[entry.name]; if (k === undefined) throw new AsmError(entry.line, `END indica ${entry.name}, ma l’etichetta non esiste`); prog.start = prog.addr[k]; } }
     catch (e){ this.prog = null; throw e; }
     this.loadData(); this.loadCode();
     this.r.SP = prog.sp || 0x0100; this.ip = prog.start || 0;   /* a program assembled into a fresh CPU starts as reset() would */
@@ -260,7 +260,7 @@ var I8086 = (function(){
     if (R8[U]) return {t:'r', name:U, size:8};
     if (SEGS.includes(U)) return {t:'s', name:U, size:16};
     if (U === '@DATA') return {t:'i', v:DATA_SEG};
-    if ((m = t.match(/^OFFSET\s+([A-Za-z_]\w*)$/i))){ const d = this.prog.data[m[1].toUpperCase()]; if (!d) throw new AsmError(ln, `unknown data label ${m[1]}`); return {t:'i', v:d.off}; }
+    if ((m = t.match(/^OFFSET\s+([A-Za-z_]\w*)$/i))){ const d = this.prog.data[m[1].toUpperCase()]; if (!d) throw new AsmError(ln, `etichetta di dati sconosciuta ${m[1]}`); return {t:'i', v:d.off}; }
     const n = num(t); if (n !== null) return {t:'i', v:n};
     if (this.prog.code[U] !== undefined && !/[\[\]]/.test(t)) return {t:'l', v:this.prog.code[U], name:U};
     if ((m = t.match(/^(BYTE|WORD)\s+PTR\s+(.+)$/i))){ size = m[1].toUpperCase() === 'BYTE' ? 8 : 16; t = m[2].trim(); }
@@ -270,16 +270,16 @@ var I8086 = (function(){
     if ((m = t.match(/^([A-Za-z_]\w*)\s*(\[.*\])?$/)) && !R16.includes(m[1].toUpperCase())){ lab = m[1]; inner = m[2] ? m[2].slice(1,-1) : ''; }
     else if (/^\[.*\]$/.test(t)) inner = t.slice(1,-1);
     else if ((m = t.match(/^([A-Za-z_]\w*)\s*([+-]\s*[\w]+)$/)) && !R16.includes(m[1].toUpperCase())){ lab = m[1]; inner = m[2]; }   /* label+3 */
-    else throw new AsmError(ln, `cannot understand the operand “${tok}”`);
-    if (lab){ const d = this.prog.data[lab.toUpperCase()]; if (!d) throw new AsmError(ln, `unknown label ${lab}`); disp += d.off; if (!size) size = d.size; }
+    else throw new AsmError(ln, `non può capire l'operando “${tok}”`);
+    if (lab){ const d = this.prog.data[lab.toUpperCase()]; if (!d) throw new AsmError(ln, `etichetta sconosciuta ${lab}`); disp += d.off; if (!size) size = d.size; }
     const terms = inner.replace(/\s+/g,'').replace(/-/g,'+-').split('+').filter(x => x);
     for (const term of terms){
       const T = term.toUpperCase(), neg = T.startsWith('-'), bare = neg ? T.slice(1) : T;
-      if (['BX','BP'].includes(bare) && !neg){ if (base) throw new AsmError(ln, 'only one base register (BX or BP) is allowed'); base = bare; }
-      else if (['SI','DI'].includes(bare) && !neg){ if (idx) throw new AsmError(ln, 'only one index register (SI or DI) is allowed'); idx = bare; }
-      else if (R16.includes(bare) || R8[bare]) throw new AsmError(ln, `the 8086 can only use BX, BP, SI and DI inside [ ], not ${bare}`);
+      if (['BX','BP'].includes(bare) && !neg){ if (base) throw new AsmError(ln, 'solo un registro di base (BX o BP) è consentito'); base = bare; }
+      else if (['SI','DI'].includes(bare) && !neg){ if (idx) throw new AsmError(ln, 'è consentito un solo registro indice (SI o DI)'); idx = bare; }
+      else if (R16.includes(bare) || R8[bare]) throw new AsmError(ln, `l'8086 può usare solo BX, BP, SI e DI dentro [ ], non ${bare}`);
       else if (this.prog.data[bare]){ disp += (neg ? -1 : 1) * this.prog.data[bare].off; if (!size) size = this.prog.data[bare].size; }
-      else { const v = num(bare); if (v === null) throw new AsmError(ln, `cannot understand “${term}” in an address`); disp += neg ? -v : v; }
+      else { const v = num(bare); if (v === null) throw new AsmError(ln, `non può capire “${term}” in un indirizzo`); disp += neg ? -v : v; }
     }
     const dseg = seg || (base === 'BP' ? 'SS' : 'DS');
     return {t:'m', base, idx, disp, seg:dseg, ovr:seg, size, text:tok};
@@ -294,7 +294,7 @@ var I8086 = (function(){
   };
   CPU.prototype.put = function(op, v, sz){
     if (op.t === 'r' || op.t === 's'){ this.setReg(op.name, v); return; }
-    if (op.t !== 'm') throw new RunError('Cannot write to a constant.');
+    if (op.t !== 'm') throw new RunError('Non posso scrivere ad una costante.');
     const off = this.ea(op), sg = this.s[op.seg];
     if ((op.size || sz) === 8) this.wr8(this.phys(sg, off), v); else this.wrw(sg, off, v);
   };
@@ -309,28 +309,28 @@ var I8086 = (function(){
   /* ---------------- compile one instruction to a closure ---------------- */
   CPU.prototype.compile = function(p){
     const cpu = this, ln = p.line, mn = p.mn, O = p.ops.map(o => cpu.operand(o, ln));
-    const need = (n, text) => { if (O.length !== n) throw new AsmError(ln, `${mn} needs ${text}`); };
+    const need = (n, text) => { if (O.length !== n) throw new AsmError(ln, `${mn} necessita di ${text}`); };
     const sizeOf = (a, b) => {
       const s = (a && (a.size)) || (b && (b.size)) || null;
-      if (a && b && a.size && b.size && a.size !== b.size) throw new AsmError(ln, `the operands of ${mn} are different sizes (${a.size} and ${b.size} bits)`);
-      if (!s) throw new AsmError(ln, `operand size is unclear: write BYTE PTR or WORD PTR`);
+      if (a && b && a.size && b.size && a.size !== b.size) throw new AsmError(ln, `gli operandi di ${mn} hanno dimensioni diverse (${a.size} e ${b.size} bit)`);
+      if (!s) throw new AsmError(ln, `la dimensione dell’operando non è chiara: scrivere BYTE PTR o WORD PTR`);
       return s;
     };
-    const noMemMem = () => { if (O[0] && O[1] && O[0].t === 'm' && O[1].t === 'm') throw new AsmError(ln, `the 8086 cannot use two memory operands in one ${mn}`); };
-    const target = () => { if (O.length !== 1) throw new AsmError(ln, `${mn} needs one target label`);
+    const noMemMem = () => { if (O[0] && O[1] && O[0].t === 'm' && O[1].t === 'm') throw new AsmError(ln, `l'8086 non può usare due operandi di memoria in ${mn}`); };
+    const target = () => { if (O.length !== 1) throw new AsmError(ln, `${mn} ha bisogno di un'etichetta di destinazione`);
       if (O[0].t === 'l') return () => cpu.prog.addr[O[0].v]; if (O[0].t === 'r' && O[0].size === 16) return () => cpu.r[O[0].name];
-      throw new AsmError(ln, `${mn} needs a code label (such as “loop:”)`); };
+      throw new AsmError(ln, `${mn} ha bisogno di un codice etichetta (come “loop:”)`); };
     const I = {line: ln, text: p.text, mn, prefix: p.prefix, ops: O};
-    const alu2 = (fn, write=true) => { need(2, 'two operands, such as ' + mn + ' AX, BX'); noMemMem();
-      if (O[0].t === 'i' || O[0].t === 'l') throw new AsmError(ln, `the first operand of ${mn} cannot be a number`);
-      if (O[0].t === 's' || O[1].t === 's') throw new AsmError(ln, `${mn} cannot use segment registers`);
+    const alu2 = (fn, write=true) => { need(2, 'due operandi, per esempio ' + mn + ' AX, BX'); noMemMem();
+      if (O[0].t === 'i' || O[0].t === 'l') throw new AsmError(ln, `il primo operando di ${mn} non può essere un numero`);
+      if (O[0].t === 's' || O[1].t === 's') throw new AsmError(ln, `${mn} non può utilizzare i registri dei segmenti`);
       const sz = sizeOf(O[0], O[1]);
       return () => { const r = fn(cpu.get(O[0], sz), cpu.get(O[1], sz), sz); if (write) cpu.put(O[0], r, sz); }; };
-    const unary = fn => { need(1, 'one operand'); if (O[0].t === 'i') throw new AsmError(ln, `${mn} needs a register or memory operand`);
+    const unary = fn => { need(1, 'un operando'); if (O[0].t === 'i') throw new AsmError(ln, `${mn} ha bisogno di un registro o di un operando di memoria`);
       const sz = sizeOf(O[0]); return () => cpu.put(O[0], fn(cpu.get(O[0], sz), sz), sz); };
     const shift = kind => {
-      if (O.length !== 2) throw new AsmError(ln, `${mn} needs a destination and a count (1 or CL)`);
-      if (!(O[1].t === 'i' && O[1].v === 1) && !(O[1].t === 'r' && O[1].name === 'CL')) throw new AsmError(ln, 'on the 8086 the shift count must be 1 or CL');
+      if (O.length !== 2) throw new AsmError(ln, `${mn} ha bisogno di una destinazione e un conteggio (1 o CL)`);
+      if (!(O[1].t === 'i' && O[1].v === 1) && !(O[1].t === 'r' && O[1].name === 'CL')) throw new AsmError(ln, 'sull\'8086 il numero di posizioni da spostare deve essere 1 o CL');
       const sz = sizeOf(O[0]);
       return () => {
         const m = sz === 8 ? 0xFF : 0xFFFF, top = sz === 8 ? 0x80 : 0x8000, n = O[1].t === 'i' ? 1 : cpu.r.CX & 0xFF;
@@ -351,7 +351,7 @@ var I8086 = (function(){
         if (['SHL','SHR','SAR'].includes(kind)) cpu.szp(v, sz);
       };
     };
-    const divErr = () => cpu.interrupt(0, 'Divide error: the quotient is too big or the divisor is 0.');
+    const divErr = () => cpu.interrupt(0, 'Divide error: the quotient is too big or il divisore is 0.');
     const strOp = (kind, sz) => {
       const d = () => (cpu.F('DF') ? -1 : 1) * (sz / 8), acc = sz === 8 ? 'AL' : 'AX';
       const once = () => {
@@ -369,7 +369,7 @@ var I8086 = (function(){
         let guard = 0;
         while (cpu.r.CX !== 0){
           once(); cpu.r.CX = (cpu.r.CX - 1) & 0xFFFF;
-          if (++guard > 200000) throw new RunError('Stopped a string loop that ran too long.');
+          if (++guard > 200000) throw new RunError('Ho bloccato un anello di corda che ha funzionato troppo a lungo.');
           if (kind === 'CMPS' || kind === 'SCAS'){
             if ((p.prefix === 'REPE' || p.prefix === 'REPZ' || p.prefix === 'REP') && !cpu.F('ZF')) break;
             if ((p.prefix === 'REPNE' || p.prefix === 'REPNZ') && cpu.F('ZF')) break;
@@ -380,34 +380,34 @@ var I8086 = (function(){
     let run;
     switch (mn){
       /* ---- data transfer ---- */
-      case 'MOV': need(2, 'a destination and a source'); noMemMem();
-        if (O[0].t === 's' && O[1].t === 'i') throw new AsmError(ln, 'the 8086 cannot load a segment register with a number directly; copy it through a general register');
-        if (O[0].t === 's' && O[0].name === 'CS') throw new AsmError(ln, 'MOV cannot change CS; use a far JMP or CALL');
-        if (O[0].t === 's' && O[1].t === 's') throw new AsmError(ln, 'the 8086 cannot copy one segment register straight into another');
+      case 'MOV': need(2, 'una destinazione e una sorgente'); noMemMem();
+        if (O[0].t === 's' && O[1].t === 'i') throw new AsmError(ln, 'l\'8086 non può caricare un registro di segmento con un numero direttamente; copiarlo attraverso un registro generale');
+        if (O[0].t === 's' && O[0].name === 'CS') throw new AsmError(ln, 'MOV non può cambiare CS; utilizzare un lontano JMP o CALL');
+        if (O[0].t === 's' && O[1].t === 's') throw new AsmError(ln, 'l\'8086 non può copiare un registro di segmento direttamente in un altro');
         { const sz = sizeOf(O[0], O[1]); run = () => cpu.put(O[0], cpu.get(O[1], sz), sz); } break;
-      case 'PUSH': need(1, 'one 16-bit operand');
-        if (O[0].size === 8 || O[0].t === 'i') throw new AsmError(ln, 'the 8086 can only push 16-bit registers or memory words');
+      case 'PUSH': need(1, 'un operando a 16 bit');
+        if (O[0].size === 8 || O[0].t === 'i') throw new AsmError(ln, 'l\'8086 accetta solo registri a 16 bit o parole in memoria con PUSH');
         run = () => { if (O[0].t === 'r' && O[0].name === 'SP'){ cpu.r.SP = (cpu.r.SP - 2) & 0xFFFF; cpu.wrw(cpu.s.SS, cpu.r.SP, cpu.r.SP); } else cpu.push(cpu.get(O[0], 16)); }; break;
-      case 'POP': need(1, 'one 16-bit operand');
-        if (O[0].size === 8 || O[0].t === 'i') throw new AsmError(ln, 'POP needs a 16-bit register or memory word');
-        if (O[0].t === 's' && O[0].name === 'CS') throw new AsmError(ln, 'POP CS is not a valid instruction');
+      case 'POP': need(1, 'un operando a 16 bit');
+        if (O[0].size === 8 || O[0].t === 'i') throw new AsmError(ln, 'POP ha bisogno di un registro a 16 bit o parola di memoria');
+        if (O[0].t === 's' && O[0].name === 'CS') throw new AsmError(ln, 'POP CS non è un\'istruzione valida');
         run = () => cpu.put(O[0], cpu.pop(), 16); break;
-      case 'XCHG': need(2, 'two operands'); noMemMem();
+      case 'XCHG': need(2, 'due operandi'); noMemMem();
         { const sz = sizeOf(O[0], O[1]); run = () => { const a = cpu.get(O[0], sz), b = cpu.get(O[1], sz); cpu.put(O[0], b, sz); cpu.put(O[1], a, sz); }; } break;
       case 'XLAT': case 'XLATB': run = () => cpu.setReg('AL', cpu.rd8(cpu.phys(cpu.s.DS, cpu.r.BX + cpu.reg('AL')))); break;
-      case 'LEA': need(2, 'a register and a memory operand'); if (O[1].t !== 'm' || O[0].t !== 'r' || O[0].size !== 16) throw new AsmError(ln, 'LEA needs a 16-bit register and a memory operand');
+      case 'LEA': need(2, 'un registro e un operando di memoria'); if (O[1].t !== 'm' || O[0].t !== 'r' || O[0].size !== 16) throw new AsmError(ln, 'LEA ha bisogno di un registro a 16 bit e di un operando di memoria');
         run = () => cpu.setReg(O[0].name, cpu.ea(O[1])); break;
-      case 'LDS': case 'LES': need(2, 'a register and a memory operand'); if (O[1].t !== 'm') throw new AsmError(ln, `${mn} needs a memory operand`);
+      case 'LDS': case 'LES': need(2, 'un registro e un operando di memoria'); if (O[1].t !== 'm') throw new AsmError(ln, `${mn} ha bisogno di un operando di memoria`);
         run = () => { const off = cpu.ea(O[1]), sg = cpu.s[O[1].seg]; cpu.setReg(O[0].name, cpu.rdw(sg, off)); cpu.s[mn === 'LDS' ? 'DS' : 'ES'] = cpu.rdw(sg, off + 2); }; break;
       case 'LAHF': run = () => cpu.setReg('AH', (cpu.flags & 0xD5) | 0x02); break;
       case 'SAHF': run = () => { cpu.flags = (cpu.flags & 0xFF00) | (cpu.reg('AH') & 0xD5) | 0x02; }; break;
       case 'PUSHF': run = () => cpu.push(cpu.flags | 0xF000); break;
       case 'POPF': run = () => { cpu.flags = (cpu.pop() & 0x0FD5) | 0x02; }; break;
-      case 'IN': need(2, 'AL or AX, then a port (number or DX)');
+      case 'IN': need(2, 'AL o AX, poi una porta (numero o DX)');
         run = () => { const port = O[1].t === 'i' ? O[1].v & 0xFF : cpu.r.DX; cpu.setReg(O[0].name, O[0].size === 8 ? cpu.ports[port] : cpu.ports[port] | (cpu.ports[(port + 1) & 0xFFFF] << 8)); }; break;
-      case 'OUT': need(2, 'a port (number or DX), then AL or AX');
+      case 'OUT': need(2, 'una porta (numero o DX), poi AL o AX');
         run = () => { const port = O[0].t === 'i' ? O[0].v & 0xFF : cpu.r.DX, v = cpu.reg(O[1].name); cpu.ports[port] = v & 0xFF; if (O[1].size === 16) cpu.ports[(port + 1) & 0xFFFF] = v >> 8;
-          cpu.note = `Port ${hex(port, 2)}h ← ${hex(v, O[1].size / 4)}h`; }; break;
+          cpu.note = `Porta ${hex(port, 2)}h ← ${hex(v, O[1].size / 4)}h`; }; break;
 
       /* ---- arithmetic ---- */
       case 'ADD': run = alu2((a, b, s) => cpu.add(a, b, 0, s)); break;
@@ -418,14 +418,14 @@ var I8086 = (function(){
       case 'INC': run = unary((v, s) => { const c = cpu.F('CF'), r = cpu.add(v, 1, 0, s); cpu.setF('CF', c); return r; }); break;
       case 'DEC': run = unary((v, s) => { const c = cpu.F('CF'), r = cpu.sub(v, 1, 0, s); cpu.setF('CF', c); return r; }); break;
       case 'NEG': run = unary((v, s) => cpu.sub(0, v, 0, s)); break;
-      case 'MUL': case 'IMUL': need(1, 'one operand (the other is AL or AX)'); if (O[0].t === 'i') throw new AsmError(ln, `the 8086 ${mn} cannot multiply by a number directly; put it in a register`);
+      case 'MUL': case 'IMUL': need(1, 'un operando (l’altro è AL o AX)'); if (O[0].t === 'i') throw new AsmError(ln, `8086 ${mn} non può moltiplicarsi per un numero direttamente; metterlo in un registro`);
         { const sz = sizeOf(O[0]); run = () => { const v = cpu.get(O[0], sz);
           if (sz === 8){ const r = mn === 'MUL' ? cpu.reg('AL') * v : sx8(cpu.reg('AL')) * sx8(v); cpu.r.AX = r & 0xFFFF;
             const big = mn === 'MUL' ? (r >> 8) !== 0 : (r < -128 || r > 127); cpu.setF('CF', big); cpu.setF('OF', big); }
           else { const r = mn === 'MUL' ? cpu.r.AX * v : sx16(cpu.r.AX) * sx16(v), u = r < 0 ? r + 0x100000000 : r;
             cpu.r.AX = u % 0x10000; cpu.r.DX = Math.floor(u / 0x10000) & 0xFFFF;
             const big = mn === 'MUL' ? cpu.r.DX !== 0 : (r < -32768 || r > 32767); cpu.setF('CF', big); cpu.setF('OF', big); } }; } break;
-      case 'DIV': case 'IDIV': need(1, 'one operand (the divisor)'); if (O[0].t === 'i') throw new AsmError(ln, `the 8086 ${mn} cannot divide by a number directly; put it in a register`);
+      case 'DIV': case 'IDIV': need(1, 'un operando (the divisor)'); if (O[0].t === 'i') throw new AsmError(ln, `l'8086 ${mn} non può dividere con un numero direttamente; metterlo in un registro`);
         { const sz = sizeOf(O[0]); run = () => { const v = cpu.get(O[0], sz); if (v === 0) return divErr();
           if (sz === 8){
             if (mn === 'DIV'){ const n = cpu.r.AX, q = Math.floor(n / v); if (q > 0xFF) return divErr(); cpu.setReg('AL', q); cpu.setReg('AH', n % v); }
@@ -468,7 +468,7 @@ var I8086 = (function(){
       case 'LOOP': case 'LOOPE': case 'LOOPZ': case 'LOOPNE': case 'LOOPNZ': { const t = target(); run = () => { cpu.r.CX = (cpu.r.CX - 1) & 0xFFFF;
           const z = cpu.F('ZF'), go = cpu.r.CX !== 0 && (mn === 'LOOP' || ((mn === 'LOOPE' || mn === 'LOOPZ') ? z : !z)); if (go) cpu.ip = t(); }; } break;
       case 'JCXZ': { const t = target(); run = () => { if (cpu.r.CX === 0) cpu.ip = t(); }; } break;
-      case 'INT': need(1, 'an interrupt number, such as INT 21h'); { const n = O[0].v & 0xFF; run = () => cpu.interrupt(n); } break;
+      case 'INT': need(1, 'un numero di interrupt, per esempio INT 21h'); { const n = O[0].v & 0xFF; run = () => cpu.interrupt(n); } break;
       case 'INTO': run = () => { if (cpu.F('OF')) cpu.interrupt(4, 'Overflow (INTO with OF = 1).'); }; break;
       case 'IRET': run = () => { cpu.ip = cpu.pop(); cpu.s.CS = cpu.pop(); cpu.flags = (cpu.pop() & 0x0FD5) | 0x02; }; break;
 
@@ -480,14 +480,14 @@ var I8086 = (function(){
       case 'STD': run = () => cpu.setF('DF', 1); break;
       case 'CLI': run = () => cpu.setF('IF', 0); break;
       case 'STI': run = () => cpu.setF('IF', 1); break;
-      case 'HLT': run = () => { cpu.halted = true; cpu.note = 'HLT: the processor stops until an interrupt or reset.'; }; break;
+      case 'HLT': run = () => { cpu.halted = true; cpu.note = 'HLT: arresta il processore fino a un interrupt o a un reset.'; }; break;
       case 'NOP': run = () => {}; break;
-      case 'WAIT': run = () => { cpu.note = 'WAIT: checks the TEST pin; in this model it is always ready.'; }; break;
-      case 'ESC': run = () => { cpu.note = 'ESC: passes an instruction to a coprocessor such as the 8087; there is none here.'; }; break;
-      case 'LOCK': run = () => { cpu.note = 'LOCK: holds the bus for the next instruction (for multiprocessor systems).'; }; break;
+      case 'WAIT': run = () => { cpu.note = 'WAIT: controlla il pin TEST, sempre pronto in questo modello.'; }; break;
+      case 'ESC': run = () => { cpu.note = 'ESC: invia un’istruzione a un coprocessore come l’8087, assente in questo modello.'; }; break;
+      case 'LOCK': run = () => { cpu.note = 'LOCK: riserva il bus per l’istruzione successiva nei sistemi multiprocessore.'; }; break;
       default:
         if (JCC[mn]){ const t = target(), c = JCC[mn]; run = () => { if (c(cpu.fl())) cpu.ip = t(); }; break; }
-        throw new AsmError(ln, `unknown instruction ${mn}`);
+        throw new AsmError(ln, `istruzione sconosciuta ${mn}`);
     }
     I.run = run;
     return I;
@@ -496,25 +496,25 @@ var I8086 = (function(){
   /* software interrupts: a few DOS / BIOS services, or a handler label named INTn */
   CPU.prototype.interrupt = function(n, why){
     const L = this.prog.code['INT' + n];
-    if (L !== undefined){ this.push(this.flags); this.push(this.s.CS); this.push(this.ip); this.setF('IF', 0); this.setF('TF', 0); this.ip = this.prog.addr[L]; this.note = why || `INT ${hex(n,2)}h: jumped to the handler INT${n}.`; return; }
+    if (L !== undefined){ this.push(this.flags); this.push(this.s.CS); this.push(this.ip); this.setF('IF', 0); this.setF('TF', 0); this.ip = this.prog.addr[L]; this.note = why || `INT ${hex(n,2)}h: salto al gestore INT${n}.`; return; }
     const ah = this.reg('AH');
-    if (n === 0x21 && ah === 0x02){ this.out += String.fromCharCode(this.reg('DL')); this.note = 'INT 21h, AH=02h: DOS prints the character in DL.'; return; }
+    if (n === 0x21 && ah === 0x02){ this.out += String.fromCharCode(this.reg('DL')); this.note = 'INT 21h, AH=02h: DOS stampa il carattere in DL.'; return; }
     if (n === 0x21 && ah === 0x09){ let off = this.r.DX, s = '', g = 0; for (;;){ const c = this.rd8(this.phys(this.s.DS, off++)); if (c === 0x24 || ++g > 2000) break; s += String.fromCharCode(c); }
-      this.out += s; this.note = 'INT 21h, AH=09h: DOS prints the string at DS:DX up to the $ sign.'; return; }
-    if ((n === 0x21 && ah === 0x4C) || n === 0x20){ this.halted = true; this.note = 'The program asked DOS to end it.'; return; }
-    if (n === 0x10 && ah === 0x0E){ this.out += String.fromCharCode(this.reg('AL')); this.note = 'INT 10h, AH=0Eh: the BIOS prints the character in AL.'; return; }
-    if (n === 3){ this.paused = true; this.note = 'INT 3: breakpoint. Press Step or Run to continue.'; return; }
-    if (n === 0 || n === 4){ this.halted = true; this.note = (why || '') + ' No handler label INT' + n + ' was found, so the program stops.'; return; }
-    this.note = `INT ${hex(n,2)}h: not simulated here. Add a label INT${n}: to handle it.`;
+      this.out += s; this.note = 'INT 21h, AH=09h: DOS stampa la stringa a DS:DX fino al carattere $.'; return; }
+    if ((n === 0x21 && ah === 0x4C) || n === 0x20){ this.halted = true; this.note = 'Il programma ha chiesto a DOS di terminare.'; return; }
+    if (n === 0x10 && ah === 0x0E){ this.out += String.fromCharCode(this.reg('AL')); this.note = 'INT 10h, AH=0Eh: il BIOS stampa il carattere in AL.'; return; }
+    if (n === 3){ this.paused = true; this.note = 'INT 3: breakpoint. Premi Avanza o Esegui per continuare.'; return; }
+    if (n === 0 || n === 4){ this.halted = true; this.note = (why || '') + ' Etichetta del gestore INT' + n + ' assente. Il programma si arresta.'; return; }
+    this.note = `INT ${hex(n,2)}h: non simulato. Aggiungi un’etichetta INT${n}: per gestirlo.`;
   };
 
   /* execute one instruction; returns a description of what changed */
   CPU.prototype.step = function(){
     if (this.halted) return null;
     const P = this.prog;
-    if (!P || this.ip >= P.end){ this.halted = true; this.note = 'End of the program.'; return null; }
+    if (!P || this.ip >= P.end){ this.halted = true; this.note = 'Fine del programma.'; return null; }
     const k = P.at[this.ip];
-    if (k === undefined){ this.halted = true; this.note = `IP = ${hex(this.ip)}h points into the middle of an instruction.`; return null; }
+    if (k === undefined){ this.halted = true; this.note = `IP = ${hex(this.ip)}h punta all’interno di un’istruzione.`; return null; }
     const ins = P.ins[k], before = {r:{...this.r}, s:{...this.s}, flags:this.flags, ip:this.ip};
     this.written = new Set(); this.reads = new Set(); this.oldvals = new Map(); this.note = ''; this.paused = false;
     this.ip = (ins.addr + ins.size) & 0xFFFF;

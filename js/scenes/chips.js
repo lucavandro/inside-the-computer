@@ -12,21 +12,21 @@ const plainPin = l => l.replace(/~/g,'not ');
 
 function chipUnits(c){
   const n = c.labels.length, power = c.power || [n/2, n];
-  return power.length ? c.units.concat([['Power', power]]) : c.units.slice();
+  return power.length ? c.units.concat([['Potenza', power]]) : c.units.slice();
 }
 function describeUnit(c, name, ps){
   const lst = a => a.length > 1 ? a.slice(0,-1).join(', ') + ' and ' + a[a.length-1] : a[0];
   if (name === 'Power') return 'Power: ' + ps.map(p => `pin ${p} (${c.labels[p-1]})`).join(', ') + '.';
   const by = k => ps.filter(p => c.kinds[p-1] === k), parts = [];
-  [['i','input'],['o','output'],['b','two-way (in and out)'],['n','other']].forEach(([k, word]) => { const a = by(k);
-    if (a.length) parts.push(`${word}${a.length > 1 && k !== 'b' && k !== 'n' ? 's' : ''} on pin${a.length > 1 ? 's' : ''} ${lst(a)}`); });
+  [['i','input'],['o','output'],['b','bidirezionale (in e fuori)'],['n','other']].forEach(([k, word]) => { const a = by(k);
+    if (a.length) parts.push(`${word}${a.length > 1 && k !== 'b' && k !== 'n' ? 's' : ''} su pin${a.length > 1 ? 's' : ''} ${lst(a)}`); });
   return `${name}: ${parts.join('; ')}.`;
 }
 
 /* ---------- pin diagram ---------- */
 function pinViewH(c){
   const pins = c.labels.length, per = pins/2, w = pins <= 16 ? 500 : 600, x0 = 500 - w/2, pitch = w/per;
-  let s = `<g class="bg">${T(500,140,'Top view, notch on the left. Pins count anticlockwise from pin 1.','t t-sm t-mut t-mid')}</g>`;
+  let s = `<g class="bg">${T(500,140,'Vista superiore, tacca a sinistra. pin conteggio antiorario dal pin 1.','t t-sm t-mut t-mid')}</g>`;
   s += R(x0,240,w,160,10,'m-ic') + P(`M${x0} 302a18 18 0 0 1 0 36Z`,'m-notch') + C(x0+26,376,7,'m-dot');
   s += T(500,320,c.part,'t t-xl t-inv t-mid') + T(500,352,c.desc,'t t-sm t-inv t-mid','style="opacity:.8"');
   for (let p = 1; p <= pins; p++){
@@ -37,13 +37,13 @@ function pinViewH(c){
       <text class="pin-l" x="${cx}" y="${ly}"${two || lab.length > 5 ? ' style="font-size:16px"' : ''}>${txt}</text>${T(cx,ny,p,'t t-xs t-inv t-mid t-num')}</g>`;
   }
   const units = chipUnits(c), bw = Math.min(124, 820/units.length - 10), total = units.length*(bw+10)-10, bx = 500-total/2;
-  units.forEach(([name],i) => { s += `<g class="ctl btn-s ukey" data-u="${i}" role="button" tabindex="0" aria-label="Highlight ${esc(name)} pins">${R(bx+i*(bw+10),512,bw,44,10,'')}${T(bx+i*(bw+10)+bw/2,539,esc(name),'', name.length > 11 ? 'style="font-size:16px"' : '')}</g>`; });
+  units.forEach(([name],i) => { s += `<g class="ctl btn-s ukey" data-u="${i}" role="button" tabindex="0" aria-label="pin ${esc(name)} di alta qualità">${R(bx+i*(bw+10),512,bw,44,10,'')}${T(bx+i*(bw+10)+bw/2,539,esc(name),'', name.length > 11 ? 'style="font-size:16px"' : '')}</g>`; });
   s += `<g class="bg">${T(500,600,'','t t-sm t-mid','data-info="1"')}</g>`;
   return s + legend(500, 648);
 }
 function pinViewV(c){
   const pins = c.labels.length, per = pins/2, top = 132, h = 492, pitch = h/per;
-  let s = `<g class="bg">${T(40,150,'Top view, notch at the top.','t t-sm t-mut')}${T(40,172,'Pin 1 is top left; pins count','t t-sm t-mut')}${T(40,194,'down the left and up the right.','t t-sm t-mut')}</g>`;
+  let s = `<g class="bg">${T(40,150,'Vista superiore, tacca in alto.','t t-sm t-mut')}${T(40,172,'Pin 1 è in alto a sinistra; conta pin','t t-sm t-mut')}${T(40,194,'a sinistra e a destra.','t t-sm t-mut')}</g>`;
   s += R(420,top,160,h,10,'m-ic') + P(`M482 ${top}a18 18 0 0 0 36 0Z`,'m-notch') + C(440,top+22,7,'m-dot');
   s += `<text class="t t-xl t-inv t-mid" transform="translate(508 ${top+h/2}) rotate(-90)">${c.part}</text><text class="t t-sm t-inv t-mid" style="opacity:.8" transform="translate(540 ${top+h/2}) rotate(-90)">${esc(c.desc)}</text>`;
   for (let p = 1; p <= pins; p++){
@@ -53,24 +53,24 @@ function pinViewV(c){
       <text class="pin-l" x="${lx}" y="${cy+5.5}" style="text-anchor:${left ? 'end' : 'start'};font-size:${pitch < 30 ? 15 : 16}px">${pinLabel(lab)}</text>${T(nx,cy+5,p,'t t-xs t-inv t-mid t-num', pitch < 30 ? 'style="font-size:16px"' : '')}</g>`;
   }
   const units = chipUnits(c);
-  units.forEach(([name],i) => { s += `<g class="ctl btn-s ukey" data-u="${i}" role="button" tabindex="0" aria-label="Highlight ${esc(name)} pins">${R(760,140+i*48,210,40,10,'')}${T(865,165+i*48,esc(name),'', name.length > 18 ? 'style="font-size:16px"' : '')}</g>`; });
+  units.forEach(([name],i) => { s += `<g class="ctl btn-s ukey" data-u="${i}" role="button" tabindex="0" aria-label="pin ${esc(name)} di alta qualità">${R(760,140+i*48,210,40,10,'')}${T(865,165+i*48,esc(name),'', name.length > 18 ? 'style="font-size:16px"' : '')}</g>`; });
   s += `<text class="t t-sm" x="40" y="250" data-info="1" data-wrap="30"></text>`;
   return s + legend(40, 520, true);
 }
 function pinViewTO220(c){
-  let s = `<g class="bg">${T(616,250,'Front view, legs down.','t t-sm t-mut')}${T(616,274,'Pin 1 is on the left.','t t-sm t-mut')}</g>`;   /* beside the chip, so the pair sits centred */
+  let s = `<g class="bg">${T(616,250,'Vista frontale, gambe giu\'.','t t-sm t-mut')}${T(616,274,'Il pin 1 è a sinistra.','t t-sm t-mut')}</g>`;   /* beside the chip, so the pair sits centred */
   s += R(420,124,160,64,6,'m-metal') + C(500,152,14,'','style="fill:var(--surface)"') + R(410,176,180,170,8,'m-ic');
   s += T(500,256,c.part,'t t-xl t-inv t-mid') + T(500,288,esc(c.desc),'t t-sm t-inv t-mid','style="opacity:.8"');
   [440,500,560].forEach((x,i) => { const p = i+1;
     s += `<g class="pin ${PIN_KIND[c.kinds[i]]}" data-pin="${p}"><title>Pin ${p}: ${c.labels[i]}</title>${R(x-8,346,16,150,3,'m-pin')}
       <text class="pin-l" x="${x}" y="524">${esc(c.labels[i])}</text>${T(x,548,p,'t t-xs t-mut t-mid t-num')}</g>`; });
   const units = chipUnits(c), bw = 150, bx = 500 - (units.length*(bw+10)-10)/2;
-  units.forEach(([name],i) => { s += `<g class="ctl btn-s ukey" data-u="${i}" role="button" tabindex="0" aria-label="Highlight ${esc(name)} pin">${R(bx+i*(bw+10),572,bw,42,10,'')}${T(bx+i*(bw+10)+bw/2,598,esc(name),'')}</g>`; });
+  units.forEach(([name],i) => { s += `<g class="ctl btn-s ukey" data-u="${i}" role="button" tabindex="0" aria-label="pin ${esc(name)}">${R(bx+i*(bw+10),572,bw,42,10,'')}${T(bx+i*(bw+10)+bw/2,598,esc(name),'')}</g>`; });
   s += `<g class="bg">${T(500,650,'','t t-sm t-mid','data-info="1"')}</g>`;
   return s;
 }
 function legend(x, y, vertical){
-  const items = [['var(--pin-in)','Input'],['var(--pin-out)','Output'],['var(--pin-bi)','Two-way'],['var(--pin-pwr)','Power'],['var(--pin-nc)','Other']];
+  const items = [['var(--pin-in)','Ingresso'],['var(--pin-out)','Uscita'],['var(--pin-bi)','Two-way'],['var(--pin-pwr)','Potenza'],['var(--pin-nc)','Altri']];
   return `<g class="bg">${items.map(([col,t],i) => { const ix = vertical ? x : x - 250 + i*110, iy = vertical ? y + i*26 : y;
     return `<circle cx="${ix+7}" cy="${iy-5}" r="7" style="fill:${col}"/>${T(ix+20,iy,t,'t t-xs')}`; }).join('')}</g>`;
 }
@@ -79,7 +79,7 @@ function legend(x, y, vertical){
 function insideGates(c){
   const pins = c.labels.length, per = pins/2, w = 560, x0 = 220, pitch = w/per, yT = 196, yB = 470;
   const px = p => { const bottom = p <= per, i = bottom ? p-1 : pins-p; return x0 + pitch*(i+.5); };
-  let s = `<g class="bg">${T(500,650,'Logic diagram from the datasheet: every gate is wired to its own pins.','t t-sm t-mut t-mid')}</g>`;
+  let s = `<g class="bg">${T(500,650,'Schema della logica dal foglio di dati: ogni porta è collegato ai propri pin.','t t-sm t-mut t-mid')}</g>`;
   s += R(x0,yT,w,yB-yT,12,'chip-body-in') + P(`M${x0} ${(yT+yB)/2-18}a18 18 0 0 1 0 36Z`,'m-notch');
   for (let p = 1; p <= pins; p++){
     const bottom = p <= per, x = px(p), lab = c.labels[p-1];
@@ -102,7 +102,7 @@ function insideGates(c){
   });
   s += `<path class="ia" d="${wires.join('')}"/>` + syms.join('');
   const vcc = c.labels.indexOf('VCC') + 1, gnd = c.labels.indexOf('GND') + 1;
-  s += `<g class="bg">${T(500, (yT+yB)/2 + 6, `Pin ${vcc} (VCC) and pin ${gnd} (GND) power every gate.`, 't t-xs t-mut t-mid')}</g>`;
+  s += `<g class="bg">${T(500, (yT+yB)/2 + 6, `Pin ${vcc} (VCC) e pin ${gnd} (GND) alimentano ogni porta.`, 't t-xs t-mut t-mid')}</g>`;
   return s;
 }
 
@@ -147,7 +147,7 @@ function insideMux157(c){
   wires += `M100 ${notSel.i[1]}H${notSel.i[0]} M${notSel.o[0]} ${notSel.o[1]}H${nselX}V${trunkTop}`;
   wires += `M${selX} ${notSel.i[1]}V${trunkTop}`;
   wires += `M100 ${notEn.i[1]}H${notEn.i[0]} M${notEn.o[0]} ${notEn.o[1]}H${nenX}V${trunkTop}`;
-  let s = `<g class="bg">${T(500, 1032, 'Static logic diagram: four independent 2-to-1 muxes sharing one select line and one enable.', 't t-sm t-mut t-mid')}</g>`;
+  let s = `<g class="bg">${T(500, 1032, 'Schema della logica statica: quattro mux indipendenti da 2 a 1 condividono una linea selezionata e una abilita.', 't t-sm t-mut t-mid')}</g>`;
   s += `<path class="ia" d="${wires}"/>${syms}${labels}`;
   s += pinTag(selPin, 'A/B', 96, notSel.i[1], 'end') + T(60, notSel.i[1] + 20, 'select', 't t-xs t-mut', 'text-anchor="end"');
   s += pinTag(enPin, '~G', 96, notEn.i[1], 'end') + T(60, notEn.i[1] + 20, 'enable', 't t-xs t-mut', 'text-anchor="end"');
@@ -206,7 +206,7 @@ function insideMux151(c){
   syms += enNot.svg;
   wires += `M120 ${enNot.i[1]}H${enNot.i[0]} M${enNot.o[0]} ${enNot.o[1]}H${nenX}V${orB + 15}H${enE[0] - 30}V${enE[1]}H${enE[0]}`;   /* routed below the OR block, not through it */
   labels += pinTag(pinOf('~G'), '~G', 116, enNot.i[1], 'end');
-  let s = `<g class="bg">${T(575, botY + 280, 'Static logic diagram: 8 four-input AND gates feed one 8-input OR, gated by enable.', 't t-sm t-mut t-mid')}</g>`;
+  let s = `<g class="bg">${T(575, botY + 280, 'Schema logico statico: 8 porte e quattro ingressi alimentano una O a 8 ingressi, gated da abilitare.', 't t-sm t-mut t-mid')}</g>`;
   s += `<path class="ia" d="${wires}"/>${syms}${labels}`;
   return s;
 }
@@ -278,7 +278,7 @@ function insideBlocks(c){
     tl.forEach((t, i) => blocks += `<text class="ib-t" x="${b.cx}" y="${y0 + i*20}">${esc(t)}</text>`);
     sl.forEach((t, i) => blocks += `<text class="ib-s" x="${b.cx}" y="${y0 + tl.length*20 + i*19 + 1}">${esc(t)}</text>`);
   });
-  return `${groups}<path class="ia" d="${lines}"/>${heads}${blocks}${labels}<g class="bg">${T(500,668,'Simplified block diagram of the inside of the chip.','t t-xs t-mut t-mid')}</g>`;
+  return `${groups}<path class="ia" d="${lines}"/>${heads}${blocks}${labels}<g class="bg">${T(500,668,'Schema di blocco semplificato dell\'interno del chip.','t t-xs t-mut t-mid')}</g>`;
 }
 
 /* the big gate-level "Inside the chip" drawings need more room; the pin diagram keeps the usual 1000×700,
@@ -290,8 +290,8 @@ SCENES.ic = (n) => {
   const inside = c.inside === 'gates' ? insideGates(c) : c.inside === 'mux157' ? insideMux157(c) : c.inside === 'mux151' ? insideMux151(c) : c.inside ? insideBlocks(c) : '';
   let s = `<g class="icv" data-view="pins">${pinsSvg}</g>`;
   if (inside) s += `<g class="icv" data-view="inside" style="display:none">${inside}</g>` +
-    btnS(372,62,138,40,'Pin diagram','data-show="pins" aria-pressed="true"') + btnS(520,62,168,40,'Inside the chip','data-show="inside" aria-pressed="false"');
-  return {svg:s, init: el => {
+    btnS(372,62,138,40,'Diagramma di Pin','data-show="pins" aria-pressed="true"') + btnS(520,62,168,40,'Dentro il chip','data-show="inside" aria-pressed="false"');
+  return {svg:s, printViews:[{title:'Piedinatura', svg:pinsSvg}, ...(inside ? [{title:'Vista interna', svg:inside, vb:IC_VB[n.id]}] : [])], init: el => {
     const key = 'icview:' + n.id, units = chipUnits(c), info = el.querySelector('[data-info]');
     const setInfo = t => { if (!info) return; if (info.dataset.wrap) info.innerHTML = tspans(wrap(t, +info.dataset.wrap), 40, 22); else info.textContent = t; };
     const setView = v => { SIM[key] = v; el.querySelectorAll('.icv').forEach(g => g.style.display = g.dataset.view === v ? '' : 'none');
@@ -304,7 +304,7 @@ SCENES.ic = (n) => {
       el.classList.toggle('ic-dim', i !== null);
       el.querySelectorAll('.pin').forEach(p => p.classList.remove('lit'));
       el.querySelectorAll('.ukey').forEach(k => k.classList.remove('lit','on'));
-      if (i === null){ setInfo(`Choose a group to see which pins it uses. ${describeUnit(c, 'Power', c.power || (c.to220 ? [] : [c.labels.length/2, c.labels.length])).replace('Power: ','Power comes in on ')}`.replace('Power comes in on .','')); return; }
+      if (i === null){ setInfo(`Scegli un gruppo per vedere quali pin utilizza. ${describeUnit(c, 'Potenza', c.power || (c.to220 ? [] : [c.labels.length/2, c.labels.length])).replace('Power: ','Power comes in on ')}`.replace('Power comes in on .','')); return; }
       const [name, ps] = units[i];
       ps.forEach(p => el.querySelectorAll(`.pin[data-pin="${p}"]`).forEach(e => e.classList.add('lit')));
       el.querySelector(`.ukey[data-u="${i}"]`).classList.add('lit','on');

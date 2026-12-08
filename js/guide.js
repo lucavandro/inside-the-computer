@@ -37,8 +37,8 @@ function drawProgress(){
   $('#prog-n').textContent = visited.size;
   $('#prog-t').textContent = TOTAL;
   progBtn.querySelector('.prog-fg').setAttribute('stroke-dasharray', `${Math.max(visited.size / TOTAL * 100, 3)} 100`);
-  progBtn.setAttribute('aria-label', `${visited.size} of ${TOTAL} parts explored. Open the overview`);
-  progBtn.title = 'Parts you have explored. Open the overview to see them all';
+  progBtn.setAttribute('aria-label', `${visited.size} delle parti ${TOTAL} esplorate`);
+  progBtn.title = 'Parti che hai esplorato. Apri la panoramica per vederli tutti';
   progBtn.hidden = visited.size < 2;
 }
 if (progBtn) progBtn.addEventListener('click', () => $('#btn-overview').click());
@@ -61,10 +61,10 @@ function say(h, ms = 4200){
 }
 const unsay = () => { clearTimeout(toastT); toast.classList.remove('show'); };
 const LEVEL_NOTE = {
-  2: 'You are inside the computer. Keep clicking to go deeper.',
-  3: 'Now you see how a part is built from smaller blocks.',
-  4: 'Digital logic: the gates every computer is made of.',
-  5: 'The bottom: a real chip you could buy and wire up.',
+  2: 'Sei all\'interno del computer, continua a fare clic per andare più in profondità.',
+  3: 'Ora vedi come una parte è costruita da blocchi più piccoli.',
+  4: 'Logica digitale: le porte di ogni computer è fatto di.',
+  5: 'Il fondo: un vero chip che si potrebbe comprare e collegare.',
 };
 
 /* ---------- the glow that sweeps across the clickable parts ---------- */
@@ -147,17 +147,17 @@ function homeLink(){
   return $('#btn-home');                                  /* the first name is scrolled out of sight (phones) */
 }
 function coachTarget(){
-  if (homeHint && ITC.cur() !== 'computer') return {el: homeLink(), label: 'Back to the computer'};
+  if (homeHint && ITC.cur() !== 'computer') return {el: homeLink(), label: 'Torna al computer'};
   const l = svgLayer(); if (!l) return null;
   if (onGate()){
     if (!journeyOn()) return null;
     const a = l.querySelector('.sw[data-k="a"]'), b = l.querySelector('.sw[data-k="b"]');
-    if (a && !isOn(a)) return {el: a, label: touch() ? 'Tap to flip A' : 'Flip A'};
-    if (b && !isOn(b)) return {el: b, label: touch() ? 'Now tap B' : 'Now flip B'};
+    if (a && !isOn(a)) return {el: a, label: touch() ? 'Toccare per capovolgere A' : 'Flip A'};
+    if (b && !isOn(b)) return {el: b, label: touch() ? 'Ora tocca B' : 'Ora capovolgi B'};
     return null;
   }
   const h = suggest();
-  return h ? {el: h, label: touch() ? 'Tap me' : 'Click me'} : null;
+  return h ? {el: h, label: touch() ? 'Toccami' : 'Fai clic su'} : null;
 }
 const onJourney = () => journeyOn() && (!!JOURNEY_NEXT[ITC.owner()] || onGate());
 function showRing(force){
@@ -181,8 +181,8 @@ function afterFlip(e){
       store.set('itc-journey', 'done'); hideRing(); track('guide', 'journey_done');
       const n = N[ITC.owner()];
       say(n.gate === 'AND'
-        ? '<b>You made the AND gate work.</b><span>Both inputs are 1, so the output is 1. Every computer is built from billions of these.</span>'
-        : `<b>That is the ${esc(n.name)} at work.</b><span>Watch output Y, and the matching row of the truth table in the panel.</span>`, 7000);
+        ? '<b>Hai fatto funzionare il porta di E.</b><span>Entrambi gli input sono 1, quindi l\'output è 1. Ogni computer è costruito da miliardi di questi.</span>'
+        : `<b>Questo è lo ${esc(n.name)} al lavoro.</b><span>Guarda l'output Y, e la riga corrispondente della tabella di verità nel pannello.</span>`, 7000);
       homeHint = true;
       ringT = setTimeout(() => showRing(true), 2500);       /* then: the way back up to the whole computer */
     } else showRing(true);
@@ -233,8 +233,8 @@ function drawPhotoBtn(id){
   if (!pid) return;
   const ps = PHOTOS[pid];
   photoBtn.dataset.photo = pid; photoBtn.dataset.i = '0';
-  photoBtn.innerHTML = `<img src="${PHOTO_BASE + ps[0][0]}" alt="" decoding="async"><span><b>${icon('camera')}Real photo${ps.length > 1 ? 's' : ''}</b><small>of the ${esc(N[pid].name.toLowerCase())}</small></span>`;
-  photoBtn.setAttribute('aria-label', `See ${ps.length} real photo${ps.length > 1 ? 's' : ''} of the ${N[pid].name}`);
+  photoBtn.innerHTML = `<img src="${PHOTO_BASE + ps[0][0]}" alt="" decoding="async"><span><b>${icon('camera')}${ps.length > 1 ? 'Foto reali' : 'Foto reale'}</b><small>di ${esc(N[pid].name)}</small></span>`;
+  photoBtn.setAttribute('aria-label', `Vedere ${ps.length} foto reale${ps.length > 1 ? 's' : ''} della ${N[pid].name}`);
 }
 const phv = $('#photos'), phImg = $('#phv-img');
 let phv_id = null, phv_i = 0;
@@ -242,16 +242,16 @@ function showPhoto(i){
   const ps = PHOTOS[phv_id]; phv_i = (i + ps.length) % ps.length;
   const p = ps[phv_i];
   phImg.src = PHOTO_BASE + p[0]; phImg.width = p[1]; phImg.height = p[2]; phImg.alt = p[3];
-  $('#phv-n').textContent = ps.length > 1 ? `Photo ${phv_i + 1} of ${ps.length}` : 'Photo';
+  $('#phv-n').textContent = ps.length > 1 ? `Foto ${phv_i + 1} di ${ps.length}` : 'Fotografie';
   $('#phv-cap').innerHTML = p[3] + '<span class="ph-by">' + photoCredit(p) + '</span>';
   $('#phv-thumbs').querySelectorAll('button').forEach((b, k) => b.classList.toggle('on', k === phv_i));
 }
 function openPhotos(id, i){
   const ps = photosFor(id); if (!ps) return;
   phv_id = id;
-  $('#phv-title').textContent = 'Real photos: ' + N[id].name;
+  $('#phv-title').textContent = 'Foto reali: ' + N[id].name;
   phv.querySelectorAll('.phv-nav').forEach(b => { b.hidden = ps.length < 2; });
-  $('#phv-thumbs').innerHTML = ps.length < 2 ? '' : ps.map((p, k) => `<button type="button" data-k="${k}" aria-label="Photo ${k + 1}"><img src="${PHOTO_BASE + p[0]}" alt=""></button>`).join('');
+  $('#phv-thumbs').innerHTML = ps.length < 2 ? '' : ps.map((p, k) => `<button type="button" data-k="${k}" aria-label="Fotografie ${k + 1}"><img src="${PHOTO_BASE + p[0]}" alt=""></button>`).join('');
   showPhoto(i);
   if (!phv.open) phv.showModal();
   track('photo', id);
@@ -283,7 +283,7 @@ function onNav(id, changed, first){
   if (lv > deepest){
     deepest = lv;
     if (!first && !tour && LEVEL_NOTE[lv]){
-      say(`<b>Level ${lv} of 5 · ${esc(levelName(N[id]))}</b><span>${LEVEL_NOTE[lv]}</span>`);
+      say(`<b>Livello ${lv} di 5 · ${esc(levelName(N[id]))}</b><span>${LEVEL_NOTE[lv]}</span>`);
       track('guide', 'level_' + lv);
     }
   }
@@ -317,8 +317,8 @@ const ILL = {
   click: '<svg class="ill ill-click" viewBox="0 0 300 96" aria-hidden="true"><rect class="il-frame" x="1" y="1" width="298" height="94" rx="12"/>' +
     '<g class="il-a"><rect class="il-box" x="24" y="16" width="86" height="64" rx="7"/><text x="67" y="52">Monitor</text>' +
     '<rect class="il-box" x="128" y="12" width="150" height="72" rx="8"/><rect class="il-tgt" x="176" y="30" width="44" height="36" rx="5"/><text x="198" y="52">CPU</text></g>' +
-    '<g class="il-b"><text class="il-cap" x="150" y="20">Inside the CPU</text>' +
-    [['ALU',34],['Registers',112],['Cache',190]].map(([t, x]) => `<rect class="il-box" x="${x}" y="30" width="72" height="48" rx="7"/><text x="${x + 36}" y="58">${t}</text>`).join('') + '</g>' +
+    '<g class="il-b"><text class="il-cap" x="150" y="20">All\'interno della CPU</text>' +
+    [['ALU',34],['Registri',112],['Cache',190]].map(([t, x]) => `<rect class="il-box" x="${x}" y="30" width="72" height="48" rx="7"/><text x="${x + 36}" y="58">${t}</text>`).join('') + '</g>' +
     '<circle class="il-rip" cx="198" cy="48" r="8"/><g class="il-cur">' + CUR + '</g></svg>',
   /* a part in the picture, and its explanation filling in beside it */
   panel: '<svg class="ill ill-panel" viewBox="0 0 300 96" aria-hidden="true"><rect class="il-frame" x="1" y="1" width="298" height="94" rx="12"/>' +
@@ -343,23 +343,23 @@ const union = els => {
 };
 const wide = () => innerWidth > 980;
 const STEPS = [
-  {el: () => [stage], title: () => ITC.owner() === 'computer' ? 'This is a real computer, opened up' : `This is the ${N[ITC.owner()].name}`,
+  {el: () => [stage], title: () => ITC.owner() === 'computer' ? 'Questo è un vero computer, aperto' : `Questo è il ${N[ITC.owner()].name}`,
     text: () => {
-      if (ITC.owner() === 'computer') return `Everything in this picture is a real part, and <b>every part is clickable</b>. Watch them light up.`;
-      if (suggest()) return `Every part with a name is clickable and takes you one level deeper. Watch them light up.`;
+      if (ITC.owner() === 'computer') return `Tutto in questa immagine è una parte reale, e <b>ogni parte è cliccabile</b>Guardali illuminare.`;
+      if (suggest()) return `Ogni parte con un nome è cliccabile e ti porta un livello più profondo.`;
       const h = $('#hint').textContent;
-      return `This picture is live${h ? `: <b>${esc(h.toLowerCase())}</b>` : ''}. The panel explains what you see.`;
+      return `Questa immagine è live${h ? `: <b>${esc(h.toLowerCase())}</b>` : ''}. Il pannello spiega quello che vedi.`;
     },
     on: () => setTimeout(wave, 400), pad: 4, ill: 'stage'},
-  {el: () => [suggest()], title: () => touch() ? 'Tap a part, then press Inside' : 'Click a part to go inside it',
+  {el: () => [suggest()], title: () => touch() ? 'Tocca un componente, poi scegli Esplora' : 'Fare clic su una parte per entrare in esso',
     text: () => {
-      const n = tour && tour.part ? N[tour.part] : null, name = n ? `the <b>${esc(n.name)}</b>` : 'a part';
+      const n = tour && tour.part ? N[tour.part] : null, name = n ? `il <b>${esc(n.name)}</b>` : 'una parte';
       return touch()
-        ? `Tap ${name} to see what it is, then press <b>Inside</b> to zoom into it. Keep going: you can reach a single logic gate and the real chip it is built from.`
-        : `Click ${name} and the picture zooms into it. Then click again, and again: you can reach a single logic gate and the real chip it is built from.`;
+        ? `Toccare ${name} per vedere che cosa è, quindi premere <b>Esplora</b> continuare: è possibile raggiungere un singolo porta logica e il vero chip da cui è costruito.`
+        : `Fare clic su ${name} e l'immagine si ingrandisce. Quindi fare clic di nuovo, e ancora: è possibile raggiungere un singolo porta logica e il chip reale da cui è costruito.`;
     }, pad: 12, ill: 'click'},
   {el: () => wide() ? ['.p-level', '.p-title', '.p-short', '.p-sec'].map(q => $('#panel-inner ' + q)) : [$('#panel-inner .p-level'), $('#panel-inner .p-short')],
-    title: () => `Read about the ${N[ITC.cur()].name}`,
+    title: () => `Leggi la ${N[ITC.cur()].name}`,
     prep: () => {                                           /* bring the description to the top of the panel, past the welcome card */
       const pl = $('#panel-inner .p-level'), panel = $('#panel');
       if (!wide() || !pl) return;
@@ -367,11 +367,11 @@ const STEPS = [
       if (Math.abs(d) > 2){ panel.scrollTo({top: panel.scrollTop + d, behavior: 'instant'}); tour.panelMoved = true; }
     },
     clip: () => wide() ? $('#panel') : null,
-    text: 'Every part has its own description: what it is, what it does and why it matters, with real examples and photos. Live circuits have a <b>Try it</b> section.', pad: 8, ill: 'panel'},
-  {el: () => [$('#btn-overview')], title: 'Jump anywhere',
-    text: () => `<b>Overview</b> lists all ${TOTAL} parts as a map. The parts you have explored get a tick.`, pad: 6, ill: 'overview'},
-  {el: () => [$('#btn-guide')], title: 'You are ready',
-    text: 'See this tour again any time with <b>How to use</b>. Now pick a part and dive in.', pad: 6, last: true},
+    text: 'Ogni parte ha la sua descrizione: che cosa è, che cosa fa e perché conta, con esempi reali e foto <b>Prova</b> sezione.', pad: 8, ill: 'panel'},
+  {el: () => [$('#btn-overview')], title: 'Vai da nessuna parte',
+    text: () => `<b>Panoramica</b> elenca tutte le parti ${TOTAL} come una mappa. Le parti che hai esplorato ottenere una zecca.`, pad: 6, ill: 'overview'},
+  {el: () => [$('#btn-guide')], title: 'Sei pronto',
+    text: 'Vedi di nuovo questo tour in qualsiasi momento <b>Come esplorare</b>. Ora scegli una parte e tuffati dentro.', pad: 6, last: true},
 ];
 function startTour(from){
   if (tour) return;
@@ -380,8 +380,8 @@ function startTour(from){
   el.className = 'tour';
   el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-labelledby', 'tour-t');
   el.innerHTML = '<div class="tour-spot"></div><div class="tour-card"><div class="tour-ill"></div><p class="tour-n"></p><h2 id="tour-t"></h2><p class="tour-x"></p>' +
-    '<div class="tour-foot"><div class="tour-dots" aria-hidden="true"></div><button type="button" class="tour-skip">Skip tour</button>' +
-    '<button type="button" class="btn tour-back">Back</button><button type="button" class="btn btn-p tour-next">Next</button></div></div>';
+    '<div class="tour-foot"><div class="tour-dots" aria-hidden="true"></div><button type="button" class="tour-skip">Salta il tour</button>' +
+    '<button type="button" class="btn tour-back">Indietro</button><button type="button" class="btn btn-p tour-next">Avanti</button></div></div>';
   document.body.appendChild(el);
   const sug = suggest();
   tour = {el, i: -1, part: sug ? sug.dataset.id : null, steps: STEPS.filter(s => union(s.el())), from};
@@ -403,12 +403,12 @@ function step(d){
   if (i < 0) return;
   tour.i = i;
   const s = tour.steps[i], el = tour.el, val = v => typeof v === 'function' ? v() : v;
-  el.querySelector('.tour-n').textContent = `Step ${i + 1} of ${tour.steps.length}`;
+  el.querySelector('.tour-n').textContent = `Passo ${i + 1} di ${tour.steps.length}`;
   el.querySelector('#tour-t').textContent = val(s.title);
   el.querySelector('.tour-x').innerHTML = val(s.text);
   el.querySelector('.tour-ill').innerHTML = s.ill ? ILL[s.ill] : '';
   el.querySelector('.tour-back').hidden = i === 0;
-  el.querySelector('.tour-next').textContent = i === tour.steps.length - 1 ? 'Start exploring' : 'Next';
+  el.querySelector('.tour-next').textContent = i === tour.steps.length - 1 ? 'Inizia a esplorare' : 'Avanti';
   el.querySelectorAll('.tour-dots i').forEach((dot, k) => dot.classList.toggle('on', k === i));
   if (s.prep) s.prep();
   /* bring the target into view first (on phones the page scrolls) */
@@ -498,8 +498,8 @@ function firstVisit(){
   if (ITC.cur() === 'computer' || q.has('tour')){ setTimeout(() => startTour('auto'), 500); return; }
   /* opened straight on a part's page (from a search, say): offer the tour instead of starting it */
   store.set('itc-tour', 'seen');
-  say(`<b>New here?</b><span>Every part in the picture is clickable.</span><button type="button" class="g-toast-go">Show me how</button>` +
-    `<button type="button" class="g-toast-x" aria-label="Close">×</button>`, 14000);
+  say(`<b>Novità qui?</b><span>Ogni parte dell'immagine è cliccabile.</span><button type="button" class="g-toast-go">Mostrami come</button>` +
+    `<button type="button" class="g-toast-x" aria-label="Chiudi">×</button>`, 14000);
   toast.querySelector('.g-toast-go').addEventListener('click', () => startTour('invite'));
   toast.querySelector('.g-toast-x').addEventListener('click', unsay);
 }

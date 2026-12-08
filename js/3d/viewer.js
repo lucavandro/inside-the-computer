@@ -103,7 +103,7 @@ export function createViewer(host, labelsEl, o){
       const el = document.createElement('button');
       el.type = 'button'; el.className = 'm3d-lab' + (l.id === focusId ? ' cur' : '') + (l.inside ? ' in' : '');
       el.innerHTML = '<i></i><span></span>'; el.lastChild.textContent = l.text || o.nameOf(l.id);
-      el.title = 'Open the ' + o.nameOf(l.id) + ' page';
+      el.title = 'Apri la scheda: ' + o.nameOf(l.id);
       el.addEventListener('click', () => o.onLabel(l.id));
       labelsEl.appendChild(el); l.el = el; l.hidden = false; l.behind = false;
     });

@@ -16,18 +16,18 @@ if (!m) throw new Error('FEATURED array not found in js/scenes/i8086.js');
 const FEATURED = vm.runInContext(m[1], ctx);
 
 const checks = {
-  'Add a number from memory': c => c.r.AX === 0x0F && c.mem[c.phys(c.s.DS, 2)] === 0x0F,
-  'Count down with a loop': c => c.r.AX === 6 && c.r.CX === 0,
-  'Compare and branch': c => c.r.BX === 0xFFFF,
-  'The two halves of a register': c => c.r.AX === 0x1234,
-  'Multiply': c => c.r.AX === 0x9000 && c.r.DX === 0x01,
-  'Use the stack': c => c.r.AX === 0 && c.r.BX === 0x1234 && c.r.SP === 0x0100,
-  'Copy a byte through memory': c => c.mem[c.phys(c.s.DS, 1)] === 0x41,
-  'Print with DOS': c => c.out === 'Hello',
-  'A stack frame with BP': c => c.r.BX === 0x1234 && c.r.BP === c.r.SP,
-  'Copy a string with MOVSB': c => c.mem[c.phys(c.s.ES, 2)] === 0x41 && c.mem[c.phys(c.s.ES, 3)] === 0x42,
-  'Shift, rotate and the flags': c => c.reg('AL') === 0xF0,
-  'Call a subroutine': c => c.r.AX === 10 && c.r.SP === 0x0100,
+  "memory-add": c => c.r.AX === 0x0F && c.mem[c.phys(c.s.DS, 2)] === 0x0F,
+  "loop": c => c.r.AX === 6 && c.r.CX === 0,
+  "branch": c => c.r.BX === 0xFFFF,
+  "register-halves": c => c.r.AX === 0x1234,
+  "multiply": c => c.r.AX === 0x9000 && c.r.DX === 0x01,
+  "stack": c => c.r.AX === 0 && c.r.BX === 0x1234 && c.r.SP === 0x0100,
+  "byte-copy": c => c.mem[c.phys(c.s.DS, 1)] === 0x41,
+  "dos-print": c => c.out === 'Ciao',
+  "stack-frame": c => c.r.BX === 0x1234 && c.r.BP === c.r.SP,
+  "string-copy": c => c.mem[c.phys(c.s.ES, 2)] === 0x41 && c.mem[c.phys(c.s.ES, 3)] === 0x42,
+  "shift-rotate": c => c.reg('AL') === 0xF0,
+  "subroutine": c => c.r.AX === 10 && c.r.SP === 0x0100,
 };
 
 let bad = 0;
@@ -37,8 +37,8 @@ for (const ex of FEATURED){
     c.assemble(ex.s);
     let n = 0; while (!c.halted && n < 2000){ if (!c.step()) break; n++; }
     if (!c.halted){ bad++; console.log(`FAIL "${ex.n}": never halted (note: ${c.note || 'none'})`); continue; }
-    if (/error|unknown|cannot/i.test(c.note || '')){ bad++; console.log(`FAIL "${ex.n}": ${c.note}`); continue; }
-    const check = checks[ex.n];
+    if (/errore|sconosciut|impossibile/i.test(c.note || '')){ bad++; console.log(`FAIL "${ex.n}": ${c.note}`); continue; }
+    const check = checks[ex.id];
     if (!check){ bad++; console.log(`FAIL "${ex.n}": no check registered for this example -- add one`); continue; }
     if (!check(c)){ bad++; console.log(`FAIL "${ex.n}": final state didn't match -- AX=${I8086.hex(c.r.AX,4)} BX=${I8086.hex(c.r.BX,4)} CX=${I8086.hex(c.r.CX,4)} DX=${I8086.hex(c.r.DX,4)} SP=${I8086.hex(c.r.SP,4)} BP=${I8086.hex(c.r.BP,4)} out=${JSON.stringify(c.out)}`); continue; }
   } catch (e){ bad++; console.log(`FAIL "${ex.n}": ${e.message}`); continue; }
@@ -117,11 +117,11 @@ for (const [name, src, check] of TEXTBOOK){
   try {
     c.assemble(src);
     let n = 0; while (!c.halted && n < 2000){ if (!c.step()) break; n++; }
-    if (!c.halted || !/asked DOS to end/.test(c.note || '') || !check(c)){ tbad++; console.log(`FAIL "${name}": out=${JSON.stringify(c.out)} AX=${I8086.hex(c.r.AX,4)} SP=${I8086.hex(c.r.SP,4)} note: ${c.note}`); }
+    if (!c.halted || !/chiesto a DOS di terminare/.test(c.note || '') || !check(c)){ tbad++; console.log(`FAIL "${name}": out=${JSON.stringify(c.out)} AX=${I8086.hex(c.r.AX,4)} SP=${I8086.hex(c.r.SP,4)} note: ${c.note}`); }
   } catch (e){ tbad++; console.log(`FAIL "${name}": ${e.message}`); }
 }
 { const c = new I8086.CPU(); let msg = '';
   try { c.assemble('.code\nmain proc\n  mov ah, 4Ch\n  int 21h\nmain endp\nend mian'); } catch (e){ msg = e.message; }
-  if (!/Line 6: END names MIAN/.test(msg)){ tbad++; console.log(`FAIL "END with a misspelled label": expected an error on line 6, got: ${msg || 'none'}`); } }
+  if (!/Riga 6: END indica MIAN/.test(msg)){ tbad++; console.log(`FAIL "END with a misspelled label": expected an error on line 6, got: ${msg || 'none'}`); } }
 console.log(tbad ? `${tbad} textbook-style checks failed.` : `All ${TEXTBOOK.length + 1} textbook-style checks passed.`);
 process.exit(bad || tbad ? 1 : 0);

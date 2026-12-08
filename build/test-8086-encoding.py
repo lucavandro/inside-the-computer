@@ -2,10 +2,13 @@
 registers, memory operands (base, index, displacement, segment override),
 immediates and jump targets. Needs: pip install capstone
 Run: node build/gen-8086-encodings.mjs && python3 build/test-8086-encoding.py"""
-import json, capstone
+import json, sys, tempfile
+from pathlib import Path
+import capstone
 from capstone import x86
 md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_16); md.detail = True
-data = json.load(open('/tmp/8086-cases.json')); cases = data['cases']
+input_path = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(tempfile.gettempdir()) / '8086-cases.json'
+data = json.loads(input_path.read_text(encoding='utf-8')); cases = data['cases']
 ALIAS = {'cwde':'cbw', 'cdq':'cwd', 'sal':'shl', 'xlatb':'xlat', 'int3':'int', 'retn':'ret',
          'jc':'jb','jnae':'jb','jnb':'jae','jnc':'jae','jz':'je','jnz':'jne','jna':'jbe','jnbe':'ja','jnge':'jl','jnl':'jge','jng':'jle','jnle':'jg','jpe':'jp','jpo':'jnp',
          'loopz':'loope','loopnz':'loopne','repz':'repe','repnz':'repne'}
@@ -50,5 +53,7 @@ for c in cases:
     if not ok and len(e) == 2 and len(g) == 2 and e[1]['k'] == 'imm' and e[1]['v'] == 1 and g[1]['k'] == 'imm': ok = same(e[0], g[0], c['mn'], c['size']) and g[1]['v'] == 1
     if not ok: bad.append((c['prog'], c['text'], code.hex(' '), f'{i.mnemonic} {i.op_str}', e, g))
 for b in bad[:25]: print('MISMATCH', b)
-far = 'conditional jump out of range is refused: ' + ('yes' if 'can only reach' in data['farErr'] else 'NO')
+refused = '128 byte indietro o 127 byte in avanti' in data['farErr']
+far = 'conditional jump out of range is refused: ' + ('yes' if refused else 'NO')
 print(f'{n} instructions checked with Capstone: ' + ('all match' if not bad else f'{len(bad)} mismatches') + '; ' + far)
+sys.exit(1 if not cases or bad or not refused else 0)

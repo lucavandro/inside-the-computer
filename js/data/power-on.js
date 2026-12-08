@@ -1,0 +1,36 @@
+/* Sequenza di accensione condivisa dal sito e dall’ebook. */
+const T_PSU = ['psu', 'via-cable', 'via-cable2', 'atx-power'];   /* PSU to the 24-pin connector, along its cable */
+const T_FW = ['bios', 'chipset', 'cpu'];                         /* firmware chip to the CPU, through the chipset */
+const T_OS = ['ram', 'cpu'];                                     /* the running OS: RAM to the CPU */
+var POWER_STEPS = [
+  {t: 'Rete CA → Alimentatore → +5VSB → Scheda madre', say: 'Anche a PC spento, l’**alimentatore** fornisce la tensione di standby **+5VSB**, che permette alla scheda madre di rilevare la pressione del pulsante.',
+   x: 'Anche quando il PC è spento, fornisce **+5VSB potenza standby**. La scheda madre lo riceve, quindi il suo circuito di gestione dell\'energia rimane attivo e può rilevare il pulsante di alimentazione.',
+   routes: [], lit: ['ac', 'psu', 'atx-power', 'chipset'], kind: 'power'},
+  {t: 'Pulsante di accensione → PWR_SW# → Logica di accensione', say: 'Premere il tasto **power** tira **PWR_SW#** basso. La logica di alimentazione della scheda madre, nel **chipset**, nota.',
+   x: 'Quando si preme il pulsante di accensione, l\'interruttore collega momentaneamente il segnale **PWR_SW# a terra**. Il circuito di controllo della scheda madre riconosce il cambiamento e decide di avviare il sistema.',
+   routes: [['power-button', 'via-w1', 'via-w2', 'via-w3', 'chipset']]},
+  {t: 'Scheda madre → PS_ON# → Alimentatore', say: 'La scheda madre porta **PS_ON#** a livello basso: è il segnale che chiede all’**alimentatore** di attivare le uscite principali.',
+   x: 'La scheda madre porta il segnale **PS_ON# a livello basso**, chiedendo all’alimentatore di attivare le uscite principali.',
+   routes: [['chipset', 'atx-power', 'via-cable2', 'via-cable', 'psu']]},
+  {t: 'Alimentatore → Linee di alimentazione principali', say: 'L\'alimentatore invia **+12 V, +5 V e +3,3 V** alla scheda e alla CPU, RAM, unità e dispositivi USB.',
+   x: 'Il PSU inizia a fornire **+12V, +5V e +3.3V** alla scheda madre e ad altri componenti. La CPU ottiene la sua potenza attraverso i regolatori di tensione della scheda madre (VRM), e la RAM e le ventole attraverso la scheda grafica e le unità hanno anche i propri cavi, e dispositivi USB come la tastiera e il mouse ottenere 5 V attraverso le porte I/O. Il monitor, la stampante e la maggior parte dei diffusori hanno la propria parete.',
+   routes: [...['motherboard', 'cpu', 'ram', 'chipset', 'bios', 'cooling', 'io'].map(id => [...T_PSU, id]),
+            ...['keyboard', 'mouse', 'webcam', 'mic', 'joystick', 'gamepad'].map(id => [...T_PSU, 'io', id]),
+            ['psu', 'via-gpu1', 'via-gpu2', 'via-gpu3', 'gpu'], ['psu', 'via-sto', 'storage']], kind: 'power'},
+  {t: 'Alimentatore → PWR_OK → Fine del reset della CPU', say: 'Una volta che le tensioni sono costanti, il PSU invia **PWR_OK**, e la scheda permette di **CPU** di reset.',
+   x: 'Quando le tensioni si stabilizzano, l’alimentatore invia **PWR_OK** per confermare che rientrano nei limiti previsti. Il circuito di reset della scheda madre completa quindi la sequenza di accensione e fa uscire la CPU dallo stato di **RESET**.',
+   routes: [[...T_PSU, 'chipset', 'cpu']]},
+  {t: 'CPU → Firmware (UEFI)', say: 'Il **CPU** inizia a eseguire le sue prime istruzioni: il firmware **UEFI**, memorizzato nel chip **BIOS**.',
+   x: 'La CPU inizia a eseguire le istruzioni dal firmware del sistema. I PC moderni usano generalmente **UEFI**, anche se è comunemente chiamato "BIOS"',
+   routes: [['cpu', 'chipset', 'bios']]},
+  {t: 'UEFI → Inizializzazione hardware e POST', say: 'Il firmware imposta la RAM, la grafica, le unità e l\'USB, ed esegue un auto-test, **POST**.',
+   x: 'UEFI inizializza e forma la RAM, quindi imposta hardware essenziale come GPU, controller di archiviazione, controller USB e altri dispositivi. Il **Power-On Self-Test (POST)** controlla che funzionano abbastanza bene per continuare l\'avvio. Una volta che la scheda grafica è pronta, la prima immagine (solitamente il logo del produttore) appare sul monitor.',
+   routes: [...['ram', 'storage', 'io'].map(id => [...T_FW, id]), [...T_FW, 'gpu', 'io', 'monitor']]},
+  {t: 'Unità di avvio → Bootloader → Kernel del sistema operativo', say: 'Trova l\'unità di avvio e carica il **bootloader**, poi il sistema operativo è **kernel**, in **RAM**.',
+   x: 'UEFI controlla l\'ordine di avvio configurato e trova un dispositivo avviabile, come un NVMe SSD o un\'unità SATA. Il firmware carica il bootloader in memoria e il controllo delle mani su di esso, e il bootloader carica il kernel del sistema operativo e richiede componenti iniziali in RAM.',
+   routes: [[...T_FW, 'storage', 'ram']]},
+  {t: 'CPU → Sistema operativo → Driver → Desktop', say: 'Il **sistema operativo** si avvia, carica i driver per i dispositivi e mostra il **desktop**.',
+   x: 'La CPU inizia a eseguire il kernel del sistema operativo, che inizializza la gestione della memoria, processi, driver e altri servizi di sistema. Il sistema operativo carica i driver del dispositivo in modo da poter comunicare con la GPU, la tastiera, il mouse, lo storage, l\'hardware di rete e altri dispositivi. Infine, il sistema operativo avvia l\'ambiente grafico e presenta lo schermo **login o il desktop** all\'utente.',
+   routes: [[...T_OS, 'gpu', 'io', 'monitor'], [...T_OS, 'storage'],
+            ...['keyboard', 'mouse', 'webcam', 'mic', 'joystick', 'gamepad', 'printer', 'speakers'].map(id => [...T_OS, 'io', id])]},
+];

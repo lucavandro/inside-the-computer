@@ -40,8 +40,8 @@ bar.appendChild(btn);
 const stageEl = $('#stage');
 const cards = document.createElement('div');
 cards.className = 'stage-cards'; cards.id = 'stage-cards';
-cards.innerHTML = `<button type="button" class="s-card s-3d"><img alt="" decoding="async" width="200" height="150"><span class="s-card-l">${CUBE}<span>3D view</span></span></button>` +
-  `<button type="button" class="s-card s-ph" data-i="0"><img alt="" decoding="async" width="200" height="150"><span class="s-card-l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5A1.5 1.5 0 0 1 4.5 7h2.3l1.4-2h7.6l1.4 2h2.3A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5Z"/><circle cx="12" cy="12.5" r="3.6"/></svg><span>Real photos</span></span></button>` +
+cards.innerHTML = `<button type="button" class="s-card s-3d"><img alt="" decoding="async" width="200" height="150"><span class="s-card-l">${CUBE}<span>Vista 3D</span></span></button>` +
+  `<button type="button" class="s-card s-ph" data-i="0"><img alt="" decoding="async" width="200" height="150"><span class="s-card-l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5A1.5 1.5 0 0 1 4.5 7h2.3l1.4-2h7.6l1.4 2h2.3A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5Z"/><circle cx="12" cy="12.5" r="3.6"/></svg><span>Foto reali</span></span></button>` +
   `<a class="s-card s-vd" target="_blank" rel="noopener noreferrer"><img alt="" decoding="async" width="200" height="150"><i class="s-play" aria-hidden="true"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M7 5.2v9.6a.6.6 0 0 0 .9.5l7.6-4.8a.6.6 0 0 0 0-1L7.9 4.7a.6.6 0 0 0-.9.5Z"/></svg></i><span class="s-card-l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="3.5"/><path d="m10 9.2 5 2.8-5 2.8Z" fill="currentColor"/></svg><span>Video</span></span></a>`;
 if (stageEl) stageEl.appendChild(cards);
 const card3d = cards.querySelector('.s-3d'), cardPh = cards.querySelector('.s-ph'), cardVd = cards.querySelector('.s-vd');
@@ -53,24 +53,24 @@ function draw(id){
   modelId = has(id) ? id : has(owner) ? owner : null;
   btn.hidden = !modelId;
   if (modelId){
-    btn.innerHTML = `<span class="g3d-ic">${CUBE}</span><span><b>3D view</b><small>of the ${esc(lower(modelId))}</small></span>`;
-    btn.setAttribute('aria-label', `See the ${name(modelId)} in 3D`);
+    btn.innerHTML = `<span class="g3d-ic">${CUBE}</span><span><b>Vista 3D</b><small>· ${esc(lower(modelId))}</small></span>`;
+    btn.setAttribute('aria-label', `Vista 3D: ${name(modelId)}`);
   }
   const boxes = !!modelId && modelId !== 'computer' && owner !== 'computer';
   html.classList.toggle('has-cards', boxes);
   if (!boxes) return;
   const img = card3d.querySelector('img'), src = new URL(`img/3d/${modelId}.webp`, ROOT).href;
   if (img.src !== src) img.src = src;
-  card3d.setAttribute('aria-label', `See the ${name(modelId)} in 3D`);
-  card3d.title = `Open the ${name(modelId)} in 3D`;
+  card3d.setAttribute('aria-label', `Vista 3D: ${name(modelId)}`);
+  card3d.title = `Apri la vista 3D: ${name(modelId)}`;
   const pid = typeof photosFor === 'function' ? (photosFor(id) ? id : photosFor(owner) ? owner : null) : null;
   cardPh.hidden = !pid;
   if (pid){
     const ps = PHOTOS[pid], im = cardPh.querySelector('img'), psrc = PHOTO_BASE + ps[0][0];
     if (im.src !== psrc) im.src = psrc;
     cardPh.dataset.photo = pid;
-    cardPh.lastChild.lastChild.textContent = ps.length > 1 ? `Real photos · ${ps.length}` : 'Real photo';
-    cardPh.setAttribute('aria-label', `See ${ps.length} real photo${ps.length > 1 ? 's' : ''} of the ${N[pid].name}`);
+    cardPh.lastChild.lastChild.textContent = ps.length > 1 ? `Foto reali · ${ps.length}` : 'Foto reale';
+    cardPh.setAttribute('aria-label', `Vedere ${ps.length} foto reale${ps.length > 1 ? 's' : ''} della ${N[pid].name}`);
   } else delete cardPh.dataset.photo;
   /* the first "Learn more" video of the part (or of the part whose picture this is): engine.js plays links with
      data-yt in its video window, in YouTube's privacy-enhanced mode */
@@ -83,7 +83,7 @@ function draw(id){
     cardVd.href = 'https://www.youtube.com/watch?v=' + v[3];
     cardVd.dataset.yt = v[3]; cardVd.dataset.ytTitle = v[1]; cardVd.dataset.ytBy = v[2];
     cardVd.lastChild.lastChild.textContent = v[4] ? `Video · ${v[4]}` : 'Video';
-    cardVd.setAttribute('aria-label', `Watch the video: ${v[1]} (${v[2]}${v[4] ? ', ' + v[4] : ''})`);
+    cardVd.setAttribute('aria-label', `Guarda il video: ${v[1]} (${v[2]}${v[4] ? ', ' + v[4] : ''})`);
     cardVd.title = `${v[1]} · ${v[2]}`;
   }
   fitCards();
@@ -111,23 +111,23 @@ document.addEventListener('click', e => { if (e.target.closest && e.target.close
 const dlg = document.createElement('dialog');
 dlg.id = 'model3d'; dlg.className = 'm3d'; dlg.setAttribute('aria-labelledby', 'm3d-title');
 dlg.innerHTML =
-  '<div class="dlg-head"><div><h2 id="m3d-title">3D view</h2><p id="m3d-sub">Drag to turn it. Scroll or pinch to zoom, right-drag to move it.</p></div>' +
-  '<button class="btn icon" id="m3d-close" type="button" aria-label="Close the 3D view"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button></div>' +
-  '<div class="m3d-stage" id="m3d-stage" tabindex="0" role="application" aria-roledescription="3D model" aria-describedby="m3d-keys">' +
+  '<div class="dlg-head"><div><h2 id="m3d-title">Vista 3D</h2><p id="m3d-sub">Trascina per ruotare. Usa la rotellina o due dita per lo zoom. Trascina con il tasto destro per spostare il modello.</p></div>' +
+  '<button class="btn icon" id="m3d-close" type="button" aria-label="Chiudere la vista 3D"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button></div>' +
+  '<div class="m3d-stage" id="m3d-stage" tabindex="0" role="application" aria-roledescription="modello 3D" aria-describedby="m3d-keys">' +
     '<div class="m3d-labels" id="m3d-labels"></div><p class="m3d-msg" id="m3d-msg" role="status"></p>' +
-    '<p class="m3d-note" id="m3d-note" hidden>Press <b>Open it up</b> to see the labelled parts inside</p></div>' +
-  '<p class="sr-only" id="m3d-keys">Arrow keys turn the model, plus and minus zoom, 0 resets the view. The labels are links to each part.</p>' +
+    '<p class="m3d-note" id="m3d-note" hidden>Scegli <b>Apri</b> per vedere le etichette dei componenti interni.</p></div>' +
+  '<p class="sr-only" id="m3d-keys">I tasti freccia girano il modello, più e meno zoom, 0 resetta la vista. Le etichette sono link a ogni parte.</p>' +
   '<div class="m3d-bar">' +
-    '<button class="btn" type="button" data-m3d="open" aria-pressed="false"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5 10 5l6 3.5-6 3.5Z"/><path d="M4 12.5 10 16l6-3.5M10 2v1.5"/></svg><span>Open it up</span></button>' +
-    '<button class="btn" type="button" data-m3d="labels" aria-pressed="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5h8.5l5 5.5-5 5.5H3Z"/><circle cx="7" cy="10" r="1.3"/></svg><span>Labels</span></button>' +
-    '<button class="btn" type="button" data-m3d="turn" aria-pressed="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M16 10a6 6 0 1 1-2-4.5"/><path d="M14.5 2.5V6H11"/></svg><span>Turn</span></button>' +
-    '<button class="btn" type="button" data-m3d="reset"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a6 6 0 1 0 2-4.5"/><path d="M4 3.5V6h2.5"/></svg><span>Reset view</span></button>' +
+    '<button class="btn" type="button" data-m3d="open" aria-pressed="false"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5 10 5l6 3.5-6 3.5Z"/><path d="M4 12.5 10 16l6-3.5M10 2v1.5"/></svg><span>Apri</span></button>' +
+    '<button class="btn" type="button" data-m3d="labels" aria-pressed="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5h8.5l5 5.5-5 5.5H3Z"/><circle cx="7" cy="10" r="1.3"/></svg><span>Etichette</span></button>' +
+    '<button class="btn" type="button" data-m3d="turn" aria-pressed="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M16 10a6 6 0 1 1-2-4.5"/><path d="M14.5 2.5V6H11"/></svg><span>Girare</span></button>' +
+    '<button class="btn" type="button" data-m3d="reset"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a6 6 0 1 0 2-4.5"/><path d="M4 3.5V6h2.5"/></svg><span>Reimpostare la vista</span></button>' +
     '<span class="m3d-zoom"><button class="btn icon" type="button" data-m3d="in" aria-label="Zoom in"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 5v10M5 10h10"/></svg></button>' +
-    '<button class="btn icon" type="button" data-m3d="out" aria-label="Zoom out"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 10h10"/></svg></button></span>' +
-    '<span class="m3d-hint">A model drawn to show the parts, not to scale with each other</span>' +
+    '<button class="btn icon" type="button" data-m3d="out" aria-label="Zoom fuori"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 10h10"/></svg></button></span>' +
+    '<span class="m3d-hint">Un modello disegnato per mostrare le parti, non scalare l\'uno con l\'altro</span>' +
   '</div>';
 document.body.appendChild(dlg);
-if (ITC.coarse && ITC.coarse.matches) $('#m3d-sub').textContent = 'Drag to turn it. Pinch to zoom, drag with two fingers to move it.';
+if (ITC.coarse && ITC.coarse.matches) $('#m3d-sub').textContent = 'Trascinare per girarlo. Pinch per ingrandire, trascinare con due dita per spostarlo.';
 const stage = $('#m3d-stage'), msg = $('#m3d-msg'), note = $('#m3d-note'), B = k => dlg.querySelector(`[data-m3d="${k}"]`);
 const press = (k, on) => B(k).setAttribute('aria-pressed', on ? 'true' : 'false');
 
@@ -140,7 +140,7 @@ function load(){
       nameOf: name,
       onLabel: id => { dlg.close(); track('model3d_part', id); if (id !== ITC.cur()) ITC.go(id); },
       onAuto: on => press('turn', on),
-      onOpen: on => { press('open', on); B('open').lastChild.textContent = on ? 'Put it together' : 'Open it up'; },
+      onOpen: on => { press('open', on); B('open').lastChild.textContent = on ? 'Richiudi' : 'Apri'; },
       onShown: n => { note.hidden = !(info && info.insideOnly && n === 0 && B('labels').getAttribute('aria-pressed') === 'true'); },
     });
     return viewer;
@@ -148,22 +148,22 @@ function load(){
   return loading;
 }
 async function open(id){
-  $('#m3d-title').textContent = '3D view: ' + name(id);
-  stage.setAttribute('aria-label', `3D model of the ${name(id)}`);
+  $('#m3d-title').textContent = 'Vista 3D: ' + name(id);
+  stage.setAttribute('aria-label', `Modello 3D della ${name(id)}`);
   B('open').hidden = true; note.hidden = true;
   if (!dlg.open) dlg.showModal();
   stage.focus({preventScroll: true});
   track('model3d', id);
-  if (!webgl()){ msg.textContent = 'The 3D view needs WebGL, which is turned off or not available in this browser.'; return; }
-  if (!viewer){ msg.textContent = 'Loading the 3D model…'; }
+  if (!webgl()){ msg.textContent = 'La vista 3D ha bisogno di WebGL, che è spento o non disponibile in questo browser.'; return; }
+  if (!viewer){ msg.textContent = 'Caricamento del modello 3D...'; }
   try { await load(); }
-  catch(e){ loading = null; msg.textContent = 'The 3D view could not be loaded. Check the connection and try again.'; return; }
+  catch(e){ loading = null; msg.textContent = 'La vista 3D non poteva essere caricata. Controllare la connessione e riprovare.'; return; }
   msg.textContent = '';
   if (!dlg.open) return;
   const focus = ITC.cur() !== id ? ITC.cur() : null;
   if (showing !== id || focus){
     await new Promise(r => requestAnimationFrame(r));                 /* the window has its size now */
-    press('open', false); B('open').lastChild.textContent = 'Open it up';
+    press('open', false); B('open').lastChild.textContent = 'Apri';
     info = viewer.show(id, focus); showing = focus ? null : id;
   } else viewer.reset();
   B('open').hidden = !info.hasOpen;

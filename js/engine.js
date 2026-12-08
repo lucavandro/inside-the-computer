@@ -73,7 +73,7 @@ function buildLayer(ownId){
     const div = document.createElement('div');
     div.className = 'layer scene html-scene';
     div.setAttribute('role','group');
-    div.setAttribute('aria-label', n.name + ', interactive');
+    div.setAttribute('aria-label', n.name + ', interattivo');
     div.innerHTML = sc.html;
     return {svg: div, init: sc.init, drag: false, focus: sc.focus};
   }
@@ -86,7 +86,7 @@ function buildLayer(ownId){
   svg.setAttribute('class','layer scene' + (sc.cls ? ' ' + sc.cls : ''));
   if (sc.vbPlay) svg.dataset.vbPlay = sc.vbPlay.join(' ');   /* a view that makes room for an animation's caption and controls */
   svg.setAttribute('role','group');
-  svg.setAttribute('aria-label', n.name + ', interactive diagram');
+  svg.setAttribute('aria-label', n.name + ', schema interattivo');
   svg.innerHTML = sc.svg;
   return {svg, init: sc.init, drag: !!sc.drag, focus: sc.focus};
 }
@@ -211,7 +211,7 @@ function centerScroll(){
 zoomBtn.addEventListener('click', () => {
   const on = stage.classList.toggle('magnified');
   zoomBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
-  zoomBtn.querySelector('span').textContent = on ? 'Fit diagram' : 'Zoom diagram';
+  zoomBtn.querySelector('span').textContent = on ? 'Adatta lo schema' : 'Ingrandisci lo schema';
   setTimeout(() => padTargets(layer), 350);
   requestAnimationFrame(() => { centerScroll(); padTargets(layer); });
 });
@@ -228,7 +228,7 @@ if (fsBtn){
     const stageNav = $('#stage-nav');
     const syncFs = () => { const on = fsEl() === stage;
       fsBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
-      fsBtn.setAttribute('aria-label', on ? 'Exit full screen' : 'Full screen');
+      fsBtn.setAttribute('aria-label', on ? 'Esci da schermo intero' : 'Schermo intero');
       fsBtn.querySelector('[data-fs-icon]').innerHTML = `<path d="${on ? COMPRESS : EXPAND}"/>`;
       if (stageNav) stageNav.classList.toggle('show', on);
       requestAnimationFrame(() => { centerScroll(); padTargets(layer); }); };
@@ -295,8 +295,8 @@ let trail = [];
 function updateBack(){
   const b = $('#btn-back'), prev = trail.length > 1 ? N[trail[trail.length - 2]] : null, up = N[N[cur].parent];
   b.disabled = !prev && !up;
-  b.setAttribute('aria-label', prev ? `Go back to ${prev.name}` : up ? `Go up to ${up.name}` : 'Nothing to go back to');
-  b.title = prev ? `Back to ${prev.name}` : up ? `Up to ${up.name}` : '';
+  b.setAttribute('aria-label', prev ? `Torna a ${prev.name}` : up ? `Sali a ${up.name}` : 'Nessuna pagina precedente');
+  b.title = prev ? `Torna a ${prev.name}` : up ? `Sali a ${up.name}` : '';
 }
 function goBack(){
   if (trail.length > 1) history.back();          /* the popstate/hashchange handler moves the trail back */
@@ -349,20 +349,20 @@ function go(id, opts = {}){
       if (opts.replace) history.replaceState({id}, '', '#/' + id); else location.hash = '/' + id;
     }
   }
-  announce.textContent = `${N[id].name}. Level ${N[id].level}, ${levelName(N[id])}.`;
+  announce.textContent = `${N[id].name}. Livello ${N[id].level}, ${levelName(N[id])}.`;
   devSync();
 }
 function hintFor(n){
-  const tap = coarse.matches ? 'Tap' : 'Click';
-  if (n.scene === 'gate' || n.scene === 'adder' || n.scene === 'mux') return `${tap} the switches to change the inputs`;
-  if (n.scene === 'alu') return SIM['alu:mode'] === '8086' ? '' : `${tap} the bits and pick an operation`;
-  if (n.scene === 'shifter' || n.scene === 'comparator') return `${tap} the bits to change the numbers`;
-  if (n.scene === 'registers') return 'Set the D switches, then press Clock';
-  if (n.scene === 'control') return 'Press Next step or Run';
-  if (n.scene === 'ic') return CHIPS[n.id].inside ? `${tap} a button to highlight pins, or open Inside the chip` : `${tap} a button to highlight its pins`;
+  const tap = coarse.matches ? 'Tocca' : 'Fai clic su';
+  if (n.scene === 'gate' || n.scene === 'adder' || n.scene === 'mux') return `${tap} gli interruttori per modificare gli ingressi`;
+  if (n.scene === 'alu') return SIM['alu:mode'] === '8086' ? '' : `${tap} i bit e scegli un’operazione`;
+  if (n.scene === 'shifter' || n.scene === 'comparator') return `${tap} i bit per cambiare i numeri`;
+  if (n.scene === 'registers') return 'Imposta gli interruttori D, poi premi Clock';
+  if (n.scene === 'control') return 'Premi Passo successivo o Esegui';
+  if (n.scene === 'ic') return CHIPS[n.id].inside ? `${tap} un pulsante per evidenziare i pin oppure apri la vista interna del chip` : `${tap} un pulsante per evidenziare i pin`;
   if (n.scene === 'i8086') return '';
-  if (n.scene === 'pc' || n.scene === 'board') return coarse.matches ? 'Tap a part, then press Inside' : 'Click any part to go inside it, or drag it to move it';
-  return coarse.matches ? 'Tap a part, then press Inside' : 'Click any part to go inside it';
+  if (n.scene === 'pc' || n.scene === 'board') return coarse.matches ? 'Tocca un componente, poi scegli Esplora' : 'Seleziona o trascina un componente';
+  return coarse.matches ? 'Tocca un componente, poi scegli Esplora' : 'Seleziona un componente per esplorarlo';
 }
 function renderPanel(id){
   inner.innerHTML = panelHTML(id, urlFor);
@@ -466,7 +466,7 @@ function endDrag(e){
     drag.wrap.classList.remove('dragging');
     layer.querySelectorAll('.lbl.dragging').forEach(l => l.classList.remove('dragging'));
     suppressClick = true; setTimeout(() => { suppressClick = false; }, 0);
-    announce.textContent = `${N[drag.wrap.dataset.drag].name} moved.`;
+    announce.textContent = `${N[drag.wrap.dataset.drag].name} si e' mosso.`;
   }
   drag = null;
 }
@@ -478,7 +478,7 @@ $('#btn-reset-layout').addEventListener('click', () => {
   layer.querySelectorAll('.dragwrap').forEach(w => setOffset(w, 0, 0, true));
   SIM['drag:' + curOwner] = {};
   tools.classList.remove('show');
-  announce.textContent = 'All parts moved back.';
+  announce.textContent = 'Tutte le parti sono tornate indietro.';
 });
 
 /* ---------- tooltip & hover ---------- */
@@ -528,7 +528,7 @@ function wireTipScroll(){
 function showTip(el, x, y){
   const n = N[el.dataset.id]; if (!n) return;
   tipFor = el;
-  tip.innerHTML = detailsHTML(n) + '<button class="dp-close" type="button" aria-label="Close details">×</button>';
+  tip.innerHTML = detailsHTML(n) + '<button class="dp-close" type="button" aria-label="Chiudi i dettagli">×</button>';
   tip.querySelector('.dp-close').addEventListener('click', () => { tipPinned = false; hideTip(); });
   wireTipScroll();
   tip.classList.remove('pinned');
@@ -539,7 +539,7 @@ function hideTip(){ if (tipPinned) return; clearTimeout(tipTimer); tipFor = null
 function showActions(el, x, y){
   const n = N[el.dataset.id]; if (!n) return;
   clearTimeout(tipTimer); tipPinned = false; setHover(el); tipFor = el;
-  tip.innerHTML = actionCardHTML(n) + '<button class="dp-close" type="button" aria-label="Close details">×</button>';
+  tip.innerHTML = actionCardHTML(n) + '<button class="dp-close" type="button" aria-label="Chiudi i dettagli">×</button>';
   wireTipScroll();
   tip.classList.add('pinned');
   const section = tip.querySelector('.dp-section');
@@ -651,7 +651,7 @@ function setPanelHidden(hide){
   html.classList.toggle('panel-hidden', hide);
   if (!panelBtn) return;
   panelBtn.setAttribute('aria-expanded', hide ? 'false' : 'true');
-  panelBtn.querySelector('span').textContent = hide ? 'Show details' : 'Hide details';
+  panelBtn.querySelector('span').textContent = hide ? 'Mostra dettagli' : 'Nascondi dettagli';
 }
 window.requestWide = function(on){
   if (on){ if (!html.classList.contains('panel-hidden') && !panelUserChose){ panelAuto = true; setPanelHidden(true); } }
@@ -731,7 +731,7 @@ dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
     $('#vd-yt').href = 'https://www.youtube.com/watch?v=' + id;
     const f = document.createElement('iframe');
     f.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1`;
-    f.title = a.dataset.ytTitle || 'YouTube video';
+    f.title = a.dataset.ytTitle || 'Video di YouTube';
     f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
     f.allowFullscreen = true;
     f.referrerPolicy = 'strict-origin-when-cross-origin';   /* YouTube needs to know which site embeds it */
@@ -877,31 +877,31 @@ var devStop = () => {}, devSync = () => {};                                /* se
     }
 
     function openCamera(){
-      dTitle.textContent = 'Try the camera';
-      dSub.textContent = 'Nothing is saved or sent anywhere — the photo only travels through this page for a few seconds.';
+      dTitle.textContent = 'Prova la webcam';
+      dSub.textContent = 'Nulla viene salvato o inviato ovunque — la foto viaggia solo attraverso questa pagina per alcuni secondi.';
       resetDialog();
       dt.showModal();
-      setActions([{label: 'Cancel', onClick: closeDialog}]);
+      setActions([{label: 'Annulla', onClick: closeDialog}]);
       if (unsupported()){
-        statusEl.textContent = 'The camera needs a secure connection and browser support that isn’t available here.';
+        statusEl.textContent = 'La fotocamera ha bisogno di una connessione sicura e il supporto del browser che non è disponibile qui.';
         return;
       }
-      statusEl.textContent = 'Asking your browser for camera access…';
+      statusEl.textContent = 'Chiedere al tuo browser l\'accesso alla telecamera...';
       navigator.mediaDevices.getUserMedia({video: {width: 320, height: 240}})
         .then(s => {
           if (!dt.open){ s.getTracks().forEach(t => t.stop()); return; }  /* closed while waiting */
           stream = s;
           video.srcObject = s; video.hidden = false;
-          statusEl.textContent = 'Camera on — smile!';
+          statusEl.textContent = 'Fotocamera attiva. Sorridi!';
           setActions([
-            {label: 'Take photo', primary: true, onClick: takePhoto},
-            {label: 'Cancel', onClick: closeDialog},
+            {label: 'Fai la foto', primary: true, onClick: takePhoto},
+            {label: 'Annulla', onClick: closeDialog},
           ]);
         })
         .catch(err => {
           statusEl.textContent = err && err.name === 'NotAllowedError'
-            ? 'Camera access was blocked. Allow it in your browser’s site settings to try this.'
-            : 'Couldn’t reach a camera on this device.';
+            ? 'L\'accesso alla fotocamera è stato bloccato. Permetterlo nelle impostazioni del sito del browser per provare questo.'
+            : 'Non è stato possibile raggiungere una fotocamera su questo dispositivo.';
         });
     }
     function takePhoto(){
@@ -914,25 +914,25 @@ var devStop = () => {}, devSync = () => {};                                /* se
       stopStream();                                        /* camera light off immediately */
       video.hidden = true;
       photoEl.src = dataUrl; photoEl.hidden = false;
-      statusEl.textContent = 'Captured — not saved anywhere.';
+      statusEl.textContent = 'Catturato — non salvato da nessuna parte.';
       setActions([
-        {label: 'Send to the screen', primary: true, onClick: () => { dt.close(); runFlow('webcam', () => showPhotoOnMonitor(dataUrl)); }},
-        {label: 'Retake', onClick: openCamera},
-        {label: 'Cancel', onClick: closeDialog},
+        {label: 'Mostra sul monitor', primary: true, onClick: () => { dt.close(); runFlow('webcam', () => showPhotoOnMonitor(dataUrl)); }},
+        {label: 'Scatta di nuovo', onClick: openCamera},
+        {label: 'Annulla', onClick: closeDialog},
       ]);
     }
 
     function openMic(){
-      dTitle.textContent = 'Try the microphone';
-      dSub.textContent = 'Nothing is saved or sent anywhere — the clip only travels through this page for a few seconds.';
+      dTitle.textContent = 'Prova il microfono';
+      dSub.textContent = 'Nulla viene salvato o inviato ovunque — la clip viaggia solo attraverso questa pagina per alcuni secondi.';
       resetDialog();
       dt.showModal();
-      setActions([{label: 'Cancel', onClick: closeDialog}]);
+      setActions([{label: 'Annulla', onClick: closeDialog}]);
       if (unsupported()){
-        statusEl.textContent = 'The microphone needs a secure connection and browser support that isn’t available here.';
+        statusEl.textContent = 'Il microfono ha bisogno di una connessione sicura e il supporto del browser che non è disponibile qui.';
         return;
       }
-      statusEl.textContent = 'Asking your browser for microphone access…';
+      statusEl.textContent = 'Chiedere al browser di accedere al microfono...';
       navigator.mediaDevices.getUserMedia({audio: true})
         .then(s => {
           if (!dt.open){ s.getTracks().forEach(t => t.stop()); return; }
@@ -952,44 +952,44 @@ var devStop = () => {}, devSync = () => {};                                /* se
             };
             draw();
           } catch(_){}
-          statusEl.textContent = 'Microphone on — say something!';
+          statusEl.textContent = 'Microfono su — dire qualcosa!';
           setActions([
-            {label: 'Start recording', primary: true, onClick: startRecording},
-            {label: 'Cancel', onClick: closeDialog},
+            {label: 'Inizia a registrare', primary: true, onClick: startRecording},
+            {label: 'Annulla', onClick: closeDialog},
           ]);
         })
         .catch(err => {
           statusEl.textContent = err && err.name === 'NotAllowedError'
-            ? 'Microphone access was blocked. Allow it in your browser’s site settings to try this.'
-            : 'Couldn’t reach a microphone on this device.';
+            ? 'L\'accesso al microfono è stato bloccato. Permettilo nelle impostazioni del sito del tuo browser per provare questo.'
+            : 'Non è stato possibile raggiungere un microfono su questo dispositivo.';
         });
     }
     function startRecording(){
       if (!stream) return;
       chunks = [];
       try { recorder = new MediaRecorder(stream); }
-      catch(_){ statusEl.textContent = 'Recording isn’t supported in this browser.'; return; }
+      catch(_){ statusEl.textContent = 'La registrazione non è supportata in questo browser.'; return; }
       recorder.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
       recorder.onstop = () => {
         const blob = new Blob(chunks, {type: recorder.mimeType || 'audio/webm'});
         const url = URL.createObjectURL(blob);
         stopStream();
         meter.hidden = true;
-        statusEl.textContent = 'Recorded — not saved anywhere.';
+        statusEl.textContent = 'Registrato — non salvato da nessuna parte.';
         setActions([
-          {label: 'Send to the speakers', primary: true, onClick: () => { dt.close(); runFlow('mic', () => playAudioAtSpeakers(url)); }},
-          {label: 'Retry', onClick: openMic},
-          {label: 'Cancel', onClick: () => { URL.revokeObjectURL(url); closeDialog(); }},
+          {label: 'Invia agli altoparlanti', primary: true, onClick: () => { dt.close(); runFlow('mic', () => playAudioAtSpeakers(url)); }},
+          {label: 'Recuperare', onClick: openMic},
+          {label: 'Annulla', onClick: () => { URL.revokeObjectURL(url); closeDialog(); }},
         ]);
       };
       recorder.start();
       let t = 5;
       const tick = () => {
-        statusEl.textContent = `Recording… (${t}s left)`;
+        statusEl.textContent = `Registrazione... (${t} s rimanenti)`;
         if (t-- <= 0){ if (recorder && recorder.state !== 'inactive') recorder.stop(); return; }
         recordTimer = setTimeout(tick, 1000);
       };
-      setActions([{label: 'Stop recording', primary: true, onClick: () => { if (recorder.state !== 'inactive') recorder.stop(); }}]);
+      setActions([{label: 'Interrompi la registrazione', primary: true, onClick: () => { if (recorder.state !== 'inactive') recorder.stop(); }}]);
       tick();
     }
 
@@ -1086,41 +1086,6 @@ var devStop = () => {}, devSync = () => {};                                /* se
        cord, the PSU cable and the PWR_SW# wire are lit (`lit` glows the named parts).
        Pressing the button drops that wire LOW (step 2), and the main rails light up
        from step 4. Pause holds after the current step; Step / Back move one. */
-    const T_PSU = ['psu', 'via-cable', 'via-cable2', 'atx-power'];   /* PSU to the 24-pin connector, along its cable */
-    const T_FW = ['bios', 'chipset', 'cpu'];                         /* firmware chip to the CPU, through the chipset */
-    const T_OS = ['ram', 'cpu'];                                     /* the running OS: RAM to the CPU */
-    const POWER_STEPS = [
-      {t: 'AC Power → PSU → +5VSB → Motherboard', say: 'Even when the PC is “off”, the **power supply** sends **+5VSB** standby power, so the motherboard can notice the button.',
-       x: 'The PSU receives AC power from the wall and converts it into DC power. Even when the PC is off, it provides **+5VSB standby power**. The motherboard receives it, so its power-management circuitry stays active and can detect the power button.',
-       routes: [], lit: ['ac', 'psu', 'atx-power', 'chipset'], kind: 'power'},
-      {t: 'Power Button → PWR_SW# → Power Logic', say: 'Pressing the **power button** pulls **PWR_SW#** low. The motherboard’s power logic, in the **chipset**, notices.',
-       x: 'When you press the power button, the switch momentarily connects the **PWR_SW# signal to ground**. The motherboard’s power-control circuitry recognizes the change and decides to start the system.',
-       routes: [['power-button', 'via-w1', 'via-w2', 'via-w3', 'chipset']]},
-      {t: 'Motherboard → PS_ON# → PSU', say: 'The board pulls **PS_ON#** low, the signal that tells the **power supply** to switch on its main outputs.',
-       x: 'The motherboard pulls the **PS_ON# signal LOW**, telling the PSU to turn on its main power outputs.',
-       routes: [['chipset', 'atx-power', 'via-cable2', 'via-cable', 'psu']]},
-      {t: 'PSU → Main Power Rails', say: 'The power supply sends **+12 V, +5 V and +3.3 V** to the board, and on to the CPU, RAM, drives and USB devices.',
-       x: 'The PSU starts supplying **+12V, +5V, and +3.3V** to the motherboard and other components. The CPU gets its power through the motherboard’s voltage regulators (VRM), and the RAM and fans through the board too; the graphics card and drives also have their own cables, and USB devices such as the keyboard and mouse get 5 V through the I/O ports. The monitor, printer and most speakers have their own wall plugs, so the PC does not power them.',
-       routes: [...['motherboard', 'cpu', 'ram', 'chipset', 'bios', 'cooling', 'io'].map(id => [...T_PSU, id]),
-                ...['keyboard', 'mouse', 'webcam', 'mic', 'joystick', 'gamepad'].map(id => [...T_PSU, 'io', id]),
-                ['psu', 'via-gpu1', 'via-gpu2', 'via-gpu3', 'gpu'], ['psu', 'via-sto', 'storage']], kind: 'power'},
-      {t: 'PSU → PWR_OK → CPU Reset Release', say: 'Once the voltages are steady, the PSU sends **PWR_OK**, and the board lets the **CPU** out of reset.',
-       x: 'After the power rails become stable, the PSU sends **PWR_OK** to tell the motherboard that the power is within the required range. The motherboard’s reset circuitry then completes the startup sequence and releases the CPU from **RESET**.',
-       routes: [[...T_PSU, 'chipset', 'cpu']]},
-      {t: 'CPU → Firmware (UEFI)', say: 'The **CPU** starts running its first instructions: the **UEFI** firmware, stored in the **BIOS chip**.',
-       x: 'The CPU starts executing instructions from the system firmware. Modern PCs generally use **UEFI**, although it is commonly still called “BIOS.”',
-       routes: [['cpu', 'chipset', 'bios']]},
-      {t: 'UEFI → Hardware Initialization & POST', say: 'The firmware sets up the RAM, graphics, drives and USB, and runs a self-test, **POST**. The first picture appears.',
-       x: 'UEFI initializes and trains the RAM, then sets up essential hardware such as the GPU, storage controllers, USB controllers, and other devices. The **Power-On Self-Test (POST)** checks that they work well enough to continue booting. Once the graphics card is ready, the first picture (usually the maker’s logo) appears on the monitor.',
-       routes: [...['ram', 'storage', 'io'].map(id => [...T_FW, id]), [...T_FW, 'gpu', 'io', 'monitor']]},
-      {t: 'Boot Device → Bootloader → OS Kernel', say: 'It finds the boot drive and loads the **bootloader**, then the operating system’s **kernel**, into **RAM**.',
-       x: 'UEFI checks the configured boot order and finds a bootable device, such as an NVMe SSD or SATA drive. The firmware loads the bootloader into memory and hands control to it, and the bootloader loads the operating-system kernel and required initial components into RAM.',
-       routes: [[...T_FW, 'storage', 'ram']]},
-      {t: 'CPU → Operating System → Drivers → Desktop', say: 'The **operating system** starts, loads its drivers so that every device works, and shows the **desktop**.',
-       x: 'The CPU begins executing the OS kernel, which initializes memory management, processes, drivers, and other system services. The operating system loads device drivers so it can communicate with the GPU, keyboard, mouse, storage, network hardware, and other devices. Finally, the OS starts the graphical environment and presents the **login screen or desktop** to the user.',
-       routes: [[...T_OS, 'gpu', 'io', 'monitor'], [...T_OS, 'storage'],
-                ...['keyboard', 'mouse', 'webcam', 'mic', 'joystick', 'gamepad', 'printer', 'speakers'].map(id => [...T_OS, 'io', id])]},
-    ];
     /* the sounds of each power-on step (sfx.js), kept short and soft: the button's click; the PSU's relay;
        the power coming on; PWR_OK; the firmware's data; one short POST beep (all is well); the boot drive's data;
        the welcome chime. Step 1 (standby) is silent. */
@@ -1128,20 +1093,20 @@ var devStop = () => {}, devSync = () => {};                                /* se
       ['loop:bits'], ['beep@1.2'], ['loop:bits'], ['chime@0.8']];
     /* one or two words riding on the dots of each step, so the eye can follow what is travelling
        (step 1, standby power, has no dot) */
-    const POWER_TAGS = ['', 'PWR_SW#', 'PS_ON#', 'Main power', 'PWR_OK', 'Firmware', 'POST', 'Loading OS', 'Drivers'];
+    const POWER_TAGS = ['', 'PWR_SW#', 'PS_ON#', 'Alimentazione principale', 'PWR_OK', 'Firmware', 'POST', 'Caricamento del sistema operativo', 'Driver'];
     const SPEED = 0.42;                                              /* diagram units per millisecond */
     const FX_CLASSES = ['pw-standby', 'pw-low', 'pw-rails', 'pw-kind-power', 'pw-screen', 'pw-boot', 'pw-spin'];
     const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
     const fmt = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
 
     /* the step's caption, in the shared step note above the picture (below it on phones), as in "How it works" */
-    const showFlowNote = (i, paused) => stepNote.show(`${i + 1}/${POWER_STEPS.length}${paused ? ' · paused' : ''}`, '', POWER_STEPS[i].say);
+    const showFlowNote = (i, paused) => stepNote.show(`${i + 1}/${POWER_STEPS.length}${paused ? ' · in pausa' : ''}`, '', POWER_STEPS[i].say);
     const hideFlowNote = () => stepNote.hide();
 
     /* its controls on the diagram while it plays, like "How it works": Stop, Back, Pause, Next step and the sound */
     const bar = document.createElement('div');
     bar.className = 'dv-bar pw-bar running'; bar.hidden = true;
-    bar.innerHTML = '<button type="button" class="pw-btn pw-run dv-run is-stop" data-pw="run">Stop</button>' + pwControls(false);
+    bar.innerHTML = '<button type="button" class="pw-btn pw-run dv-run is-stop" data-pw="run">Interrompi</button>' + pwControls(false);
     dockBar(bar);
     if (typeof SFX !== 'undefined') SFX.syncButtons();
 
@@ -1162,9 +1127,9 @@ var devStop = () => {}, devSync = () => {};                                /* se
       if (!root) return;
       root.querySelectorAll('[data-pw]').forEach(b => {
         const a = b.dataset.pw;
-        if (a === 'run') b.textContent = pw ? 'Stop' : pwDone ? 'Replay' : 'Power on';
+        if (a === 'run') b.textContent = pw ? 'Interrompi' : pwDone ? 'Rivedi' : 'Accendi';
         else if (a === 'pause'){
-          const play = !!(pw && pw.paused), label = play ? 'Play' : 'Pause';
+          const play = !!(pw && pw.paused), label = play ? 'Riproduci' : 'Metti in pausa';
           b.classList.toggle('is-play', play); b.setAttribute('aria-label', label); b.title = label; b.disabled = !pw;
         } else if (a === 'back') b.disabled = !pw || pw.i <= 0;
       });
@@ -1502,7 +1467,7 @@ var devStop = () => {}, devSync = () => {};                                /* se
       g.appendChild(mk('rect', {x: px, y: py, width: pw, height: ph, rx: 6, class: 'm-panel'}));
       g.appendChild(mk('rect', {x: px, y: py, width: pw, height: barH, rx: 6, class: 'm-block'}));
       ['#FF5F57', '#FEBC2E', '#28C840'].forEach((c, i) => g.appendChild(mk('circle', {cx: px + 13 + i * 11, cy: py + 11, r: 3.2, fill: c})));
-      const label = mk('text', {x: px + pw / 2, y: py + 15, class: 't t-xs t-inv t-mid'}); label.textContent = 'Photo'; g.appendChild(label);
+      const label = mk('text', {x: px + pw / 2, y: py + 15, class: 't t-xs t-inv t-mid'}); label.textContent = 'Fotografie'; g.appendChild(label);
       const ix = px + 8, iy = py + barH + 8, iw = pw - 16, ih = ph - barH - 16;
       const clipId = 'mp-clip-' + Date.now();
       const clip = mk('clipPath', {id: clipId});
@@ -1541,7 +1506,7 @@ var devStop = () => {}, devSync = () => {};                                /* se
 {
   const bar = document.createElement('div');
   bar.className = 'dv-bar'; bar.hidden = true;
-  bar.innerHTML = '<button type="button" class="pw-btn pw-run dv-run" data-dv="run"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 3l9 5-9 5z"/></svg><span>How it works</span></button>' +
+  bar.innerHTML = '<button type="button" class="pw-btn pw-run dv-run" data-dv="run"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 3l9 5-9 5z"/></svg><span>Come funziona</span></button>' +
     pwControls(false).replace(/data-pw=/g, 'data-dv=');
   dockBar(bar);
   const S = typeof SFX !== 'undefined' ? SFX : {cue(){}, stop(){}, pause(){}, resume(){}, syncButtons(){}};
@@ -1585,7 +1550,7 @@ var devStop = () => {}, devSync = () => {};                                /* se
     dv.fx = g;
     light(st.parts || []);
     S.cue(st.sfx);
-    stepNote.show(`${dv.i + 1}/${steps.length}${dv.paused ? ' · paused' : ''}`, '', st.x);   /* the caption alone: no heading */
+    stepNote.show(`${dv.i + 1}/${steps.length}${dv.paused ? ' · in pausa' : ''}`, '', st.x);   /* the caption alone: no heading */
     /* The step is read aloud (after any demonstration voice, such as the microphone's "Hello!"). The next
        step starts once the narration has ended and the step has been on screen for at least 3 seconds.
        Without a natural voice (or with the sound muted) the narration ends at once, and the step stays
@@ -1651,7 +1616,7 @@ var devStop = () => {}, devSync = () => {};                                /* se
       const tok = dv.tok;
       dv.timer = setTimeout(() => { if (dv && dv.tok === tok){ dv.minDone = true; advance(); } }, 1500);
     }
-    stepNote.step(`${dv.i + 1}/${dv.anim.steps.length}${dv.paused ? ' · paused' : ''}`);
+    stepNote.step(`${dv.i + 1}/${dv.anim.steps.length}${dv.paused ? ' · in pausa' : ''}`);
     sync();
   }
   function stepBy(d){
@@ -1667,13 +1632,13 @@ var devStop = () => {}, devSync = () => {};                                /* se
     bar.hidden = !anim || !layer || layer.tagName !== 'svg';
     if (bar.hidden) return;
     const run = bar.querySelector('[data-dv="run"]');
-    run.querySelector('span').textContent = dv ? 'Stop' : 'How it works';
+    run.querySelector('span').textContent = dv ? 'Interrompi' : 'Come funziona';
     run.classList.toggle('is-stop', !!dv);
-    run.title = dv ? 'Stop the animation' : `Watch step by step: ${anim.name.toLowerCase()}`;
+    run.title = dv ? 'Interrompi l’animazione' : `Guarda passo per passo: ${anim.name.toLowerCase()}`;
     bar.classList.toggle('running', !!dv);
     bar.querySelectorAll('.pw-ic').forEach(b => {
       const a = b.dataset.dv;
-      if (a === 'pause'){ const play = !!(dv && dv.paused), label = play ? 'Play' : 'Pause';
+      if (a === 'pause'){ const play = !!(dv && dv.paused), label = play ? 'Riproduci' : 'Metti in pausa';
         b.classList.toggle('is-play', play); b.setAttribute('aria-label', label); b.title = label; b.disabled = !dv; }
       else if (a === 'back') b.disabled = !dv || dv.i <= 0;
       else if (a === 'step') b.disabled = !!dv && dv.i >= dv.anim.steps.length - 1;
@@ -1700,7 +1665,7 @@ const SUN = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-w
 function setTheme(t){
   html.dataset.theme = t;
   themeBtn.innerHTML = t === 'dark' ? SUN : MOON;
-  themeBtn.setAttribute('aria-label', t === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+  themeBtn.setAttribute('aria-label', t === 'dark' ? 'Passa al tema chiaro' : 'Passa al tema scuro');
   try { localStorage.setItem('itc-theme', t); } catch(_){}
 }
 setTheme(html.dataset.theme || 'light');
@@ -1735,10 +1700,10 @@ if (cur === 'computer' && (introQ.has('intro') || !introSeen())){
   const btnFor = () => layer && layer.querySelector('.hot[data-id="power-button"]');
   const intro = document.createElement('div');
   intro.className = 'intro';
-  intro.setAttribute('role', 'dialog'); intro.setAttribute('aria-modal', 'true'); intro.setAttribute('aria-label', 'Switch the computer on');
-  intro.innerHTML = '<button type="button" class="intro-hole" aria-label="Press the power button to switch the computer on"></button>' +
-    '<div class="intro-msg"><b>Press the power button</b><span>to switch the computer on and watch how it starts</span></div>' +
-    '<button type="button" class="intro-skip">Skip</button>';
+  intro.setAttribute('role', 'dialog'); intro.setAttribute('aria-modal', 'true'); intro.setAttribute('aria-label', 'Accendere il computer');
+  intro.innerHTML = '<button type="button" class="intro-hole" aria-label="Premere il tasto di accensione per attivare il computer"></button>' +
+    '<div class="intro-msg"><b>Premere il tasto di accensione</b><span>per accendere il computer e guardare come inizia</span></div>' +
+    '<button type="button" class="intro-skip">Salta</button>';
   const hole = intro.querySelector('.intro-hole'), msg = intro.querySelector('.intro-msg');
   let open = false;
   function place(){
@@ -1789,7 +1754,7 @@ if (cur === 'computer' && (introQ.has('intro') || !introSeen())){
     requestAnimationFrame(() => requestAnimationFrame(() => film.classList.add('on')));
 
     const skip = document.createElement('button');
-    skip.type = 'button'; skip.className = 'intro-skip cinema-skip'; skip.textContent = 'Skip';
+    skip.type = 'button'; skip.className = 'intro-skip cinema-skip'; skip.textContent = 'Salta';
     document.body.appendChild(skip);
 
     /* the camera: where each shot's parts are, measured once with the diagram full-window and at rest */

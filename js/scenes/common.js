@@ -85,7 +85,7 @@ function dip(x, y, w, h, pins){
 }
 function chipHot(id, x, y){
   const c = CHIPS[id]; if (!c) return '';
-  return hot(id,[x-10,y-26,180,114], `${T(x,y-6,'Real chip','t t-sm t-mut')}${dip(x,y+12,150,50,c.labels.length)}${T(x+75,y+43,c.part,'t t-sm t-inv t-mid')}`, {hit:true, label:`${c.part} chip`});
+  return hot(id,[x-10,y-26,180,114], `${T(x,y-6,'Chip reale','t t-sm t-mut')}${dip(x,y+12,150,50,c.labels.length)}${T(x+75,y+43,c.part,'t t-sm t-inv t-mid')}`, {hit:true, label:`Chip ${c.part}`});
 }
 /* Split text into lines of at most `max` characters */
 function wrap(text, max){

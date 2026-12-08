@@ -21,14 +21,14 @@
 (function(){
   const GROUP_IDS = ['x86-data','x86-arith','x86-logic','x86-string','x86-control','x86-proc'];
   const FLAGS = ['OF','DF','IF','TF','SF','ZF','AF','PF','CF'];
-  const FLAG_NAME_X = {OF:'Overflow',DF:'Direction',IF:'Interrupt enable',TF:'Trap (single step)',SF:'Sign',ZF:'Zero',AF:'Auxiliary carry',PF:'Parity',CF:'Carry'};
+  const FLAG_NAME_X = {OF:'Overflow',DF:'Direzione',IF:'Attivare l\'interruttore',TF:'Trappola (passo singolo)',SF:'Segno',ZF:'Zero',AF:'Riporto ausiliario',PF:'Parità',CF:'Riporto'};
   const GP = ['AX','BX','CX','DX'], PT = ['SP','BP','SI','DI'], SEGR = ['CS','DS','SS','ES','IP'];
   /* animation speed is a single 0-100 slider (0 = instant, 100 = slowest),
      not a handful of fixed presets -- SPEED_MIN/MAX set the ends of that
      range, and "slow" is now a lot slower than the old fixed preset was */
   const SPEED_MIN = 300, SPEED_MAX = 3400;
   const speedMs = v => v <= 0 ? 0 : Math.round(SPEED_MIN + (v/100)*(SPEED_MAX - SPEED_MIN));
-  const speedLabel = v => v <= 0 ? 'Instant' : v < 25 ? 'Fast' : v < 60 ? 'Normal' : v < 90 ? 'Slow' : 'Slowest';
+  const speedLabel = v => v <= 0 ? 'Istantaneo immediato' : v < 25 ? 'Veloce' : v < 60 ? 'Normale' : v < 90 ? 'Piano' : 'Rallenta';
   const MAXINS = 22;                       /* instructions planned ahead */
   const hx = (v, n) => I8086.hex(v, n);
   const h2 = v => hx(v & 255, 2), h4 = v => hx(v & 0xFFFF, 4), h5 = v => hx(v & 0xFFFFF, 5);
@@ -39,66 +39,66 @@
 
   /* ---------- the programs offered first ---------- */
   const FEATURED = [
-    {n:'Add a number from memory', d:'Every stage once: fetch, decode, operand read, add, store.',
+    {id:"memory-add", n:"Somma un numero letto dalla memoria", d:"Mostra le fasi di lettura dell’istruzione, decodifica, lettura dell’operando, somma e scrittura.",
      s:"value  DW 000Ah\nresult DW 0000h\n\n       MOV AX, 0005h\n       ADD AX, [value]\n       MOV [result], AX\n       HLT"},
-    {n:'Count down with a loop', d:'The queue is thrown away and refilled every time the jump is taken.',
+    {id:"loop", n:"Conta alla rovescia con un ciclo", d:"Ogni salto svuota e ricarica la coda delle istruzioni.",
      s:"      MOV CX, 3\n      MOV AX, 0\nsum:  ADD AX, CX\n      LOOP sum\n      HLT"},
-    {n:'Compare and branch', d:'CMP sets the flags and the conditional jump reads them.',
+    {id:"branch", n:"Confronto e salto condizionale", d:"CMP imposta i flag. Il salto condizionale li legge.",
      s:"      MOV AX, 7\n      CMP AX, 9\n      JL  less\n      MOV BX, 1\n      HLT\nless: MOV BX, 0FFFFh\n      HLT"},
-    {n:'The two halves of a register', d:'AH and AL make up AX, and each can be written on its own.',
+    {id:"register-halves", n:"Le due metà di un registro", d:"AH e AL formano AX e possono essere scritti separatamente.",
      s:"      MOV AX, 0000h\n      MOV AH, 12h\n      MOV AL, 34h\n      HLT"},
-    {n:'Multiply', d:'MUL makes a 32-bit product, so DX and AX both change.',
+    {id:"multiply", n:"Moltiplica", d:"MUL produce un risultato a 32 bit distribuito tra DX e AX.",
      s:"      MOV AX, 0190h\n      MOV BX, 0100h\n      MUL BX\n      HLT"},
-    {n:'Use the stack', d:'PUSH and POP move SP and write into the stack segment. The stack fills downward, toward lower addresses, from a high starting point.',
+    {id:"stack", n:"Usa lo stack", d:"PUSH scrive nello stack, che cresce verso indirizzi più bassi. POP legge dallo stack. Entrambe le istruzioni aggiornano SP.",
      s:"      MOV AX, 1234h\n      PUSH AX\n      MOV AX, 0\n      POP BX\n      HLT"},
-    {n:'Copy a byte through memory', d:'SI holds the offset, so the adder works on DS and SI.',
+    {id:"byte-copy", n:"Copia un byte in memoria", d:"L’8086 combina il segmento DS e l’offset SI per individuare il byte da leggere.",
      s:"src DB 41h\ndst DB 00h\n\n    MOV SI, OFFSET src\n    MOV AL, [SI]\n    MOV [dst], AL\n    HLT"},
-    {n:'Print with DOS', d:'INT 21h hands the string to the operating system, which prints it.',
-     s:"msg DB 'Hello$'\n\n    MOV DX, OFFSET msg\n    MOV AH, 09h\n    INT 21h\n    HLT"},
-    {n:'A stack frame with BP', d:'BP addresses the stack directly, without moving SP — the same trick every compiler uses for local variables.',
+    {id:"dos-print", n:"Stampa con DOS", d:"INT 21h passa la stringa a DOS, che la stampa.",
+     s:"msg DB 'Ciao$'\n\n    MOV DX, OFFSET msg\n    MOV AH, 09h\n    INT 21h\n    HLT"},
+    {id:"stack-frame", n:"Accedi allo stack con BP", d:"BP indirizza lo stack senza spostare SP. I compilatori usano questo meccanismo per accedere alle variabili locali.",
      s:"      MOV AX, 1234h\n      PUSH AX\n      MOV BP, SP\n      MOV BX, [BP]\n      HLT"},
-    {n:'Copy a string with MOVSB', d:'MOVSB moves SI and DI together, one byte at a time, using DS:SI and ES:DI.',
+    {id:"string-copy", n:"Copia una stringa con MOVSB", d:"MOVSB copia un byte da DS:SI a ES:DI e aggiorna SI e DI.",
      s:"src DB 'AB'\ndst DB '  '\n\n    MOV SI, OFFSET src\n    MOV DI, OFFSET dst\n    MOVSB\n    MOVSB\n    HLT"},
-    {n:'Shift, rotate and the flags', d:'SHR and ROL both move bits through the carry flag, but only ROL keeps every bit that leaves.',
+    {id:"shift-rotate", n:"Scorrimento, rotazione e flag", d:"SHR e ROL portano il bit espulso nel flag di riporto. ROL lo reinserisce all’estremità opposta.",
      s:"      MOV AL, 0F0h\n      SHR AL, 1\n      ROL AL, 1\n      HLT"},
-    {n:'Call a subroutine', d:'CALL pushes the return address just like PUSH would, and RET pops it back into IP.',
+    {id:"subroutine", n:"Chiama una subroutine", d:"CALL mette nello stack l’indirizzo di ritorno. RET lo recupera in IP.",
      s:"      MOV AX, 5\n      CALL double\n      HLT\ndouble:\n      ADD AX, AX\n      RET"},
   ];
 
   /* ---------- opcode encoding reference ---------- */
   const OPC = [
     {k:'B8', b:'B8+r', m:'MOV r16, imm16', e:'1011 w reg (w=1)', x:'B8 05 00 → MOV AX, 0005h',
-     n:'The register is encoded inside the opcode byte itself, so no ModR/M byte is needed. The low three bits are the register code: 000 AX, 001 CX, 010 DX, 011 BX, 100 SP, 101 BP, 110 SI, 111 DI. Two immediate bytes follow, low byte first.'},
+     n:'Il registro è codificato all\'interno del byte opcode stesso, quindi non è necessario alcun byte ModR/M. I tre bit bassi sono il codice di registro: 000 AX, 001 CX, 010 DX, 011 BX, 100 SP, 101 BP, 110 SI, 111 DI. Due byte immediate seguono, byte basso prima.'},
     {k:'B0', b:'B0+r', m:'MOV r8, imm8', e:'1011 w reg (w=0)', x:'B4 09 → MOV AH, 09h',
-     n:'The same family with the width bit cleared, so the operand is one byte and the register field names a byte register: 000 AL, 001 CL, 010 DL, 011 BL, 100 AH, 101 CH, 110 DH, 111 BH.'},
+     n:'La stessa famiglia con la larghezza leggermente sgomberata, quindi l\'operando è un byte e i nomi dei campi di registro un registro byte: 000 AL, 001 CL, 010 DL, 011 BL, 100 AH, 101 CH, 110 DH, 111 BH.'},
     {k:'03', b:'03 /r', m:'ADD r16, r/m16', e:'0000 00dw (d=1, w=1)', x:'03 06 00 00 → ADD AX, [0000h]',
-     n:'000000 selects ADD. The d bit gives the direction: d=1 means the register named in the ModR/M byte is the destination. The w bit gives the width: w=1 means 16-bit. A ModR/M byte always follows to name the two operands.'},
-    {k:'MODRM', b:'mod r/m', m:'operand byte', e:'mod(2) reg(3) r/m(3)', x:'06h = 00 000 110',
-     n:'mod=11 means r/m is a register; mod=00 means memory with no displacement; 01 adds a signed byte displacement; 10 adds a word displacement. The one special case: mod=00 with r/m=110 means a direct 16-bit address, so two displacement bytes follow.'},
+     n:'000000 seleziona ADD. Il bit d dà la direzione: d=1 significa che il registro denominato nel byte ModR/M è la destinazione. Il bit w dà la larghezza: w=1 significa 16-bit. Un byte ModR/M segue sempre per nominare i due operandi.'},
+    {k:'MODRM', b:'mod r/m', m:'byte dell’operando', e:'mod(2) reg(3) r/m(3)', x:'06h = 00 000 110',
+     n:'mod=11 significa r/m è un registro; mod=00 significa memoria senza spostamento; 01 aggiunge un byte displacement firmato; 10 aggiunge una parola di spostamento. L\'unico caso speciale: mod=00 con r/m=110 significa un indirizzo diretto a 16 bit, quindi due byte di spostamento seguono.'},
     {k:'01', b:'01 /r', m:'ADD r/m16, r16', e:'0000 00dw (d=0)',
-     n:'The same ADD opcode with the direction bit cleared, so the memory or r/m operand becomes the destination and the register supplies the value.'},
+     n:'Lo stesso opcode ADD con la direzione leggermente sgomberata, quindi la memoria o operando r/m diventa la destinazione e il registro fornisce il valore.'},
     {k:'2B', b:'2B /r', m:'SUB r16, r/m16', e:'0010 10dw',
-     n:'Arithmetic opcodes share the layout 00 xxx dw, where xxx picks the operation: 000 ADD, 001 OR, 010 ADC, 011 SBB, 100 AND, 101 SUB, 110 XOR, 111 CMP.'},
+     n:'Gli opcode aritmetici condividono il layout 00 xxx dw, dove xxx sceglie l\'operazione: 000 ADD, 001 O, 010 ADC, 011 SBB, 100 E, 101 SUB, 110 XOR, 111 CMP.'},
     {k:'8B', b:'8B /r', m:'MOV r16, r/m16', e:'1000 10dw',
-     n:'The general-purpose MOV. Unlike B8 it needs a ModR/M byte, because either operand may be memory or a register.'},
+     n:'A differenza di B8 ha bisogno di un byte ModR/M, perché o operando può essere la memoria o un registro.'},
     {k:'A1', b:'A1', m:'MOV AX, [addr]', e:'1010 000w',
-     n:'An accumulator-only load from a direct address. Shorter than 8B because AX is implied by the opcode: two offset bytes follow and the BIU adds them to DS × 10h.'},
+     n:'Più corto di 8B perché AX è implicito nell\'opcode: due byte offset seguono e il BIU li aggiunge a DS × 10h.'},
     {k:'A3', b:'A3', m:'MOV [addr], AX', e:'1010 001w', x:'A3 02 00 → MOV [0002h], AX',
-     n:'The store counterpart of A1. The two bytes after the opcode are the offset inside the data segment; the BIU forms DS × 10h + offset and runs a write cycle.'},
+     n:'È l’equivalente in scrittura di A1. I due byte dopo il codice operativo rappresentano l’offset nel segmento dati. La BIU calcola DS × 10h + offset ed esegue un ciclo di scrittura.'},
     {k:'40', b:'40+r', m:'INC r16', e:'0100 0reg',
-     n:'A one-byte increment, with the register packed into the low three bits exactly as in B8. It leaves the carry flag alone, which is what separates it from ADD 1.'},
+     n:'Un incremento di un byte, con il registro imballato nel basso tre bit esattamente come in B8. Lascia il flag di trasporto da sola, che è ciò che lo separa da ADD 1.'},
     {k:'F7', b:'F7 /4', m:'MUL r/m16', e:'1111 011w',
-     n:'A group opcode: the reg field of the ModR/M byte picks the operation rather than a register. 100 is MUL, 101 IMUL, 110 DIV, 111 IDIV, 010 NOT, 011 NEG.'},
+     n:'Un opcode di gruppo: il campo reg del byte ModR/M seleziona l\'operazione piuttosto che un registro. 100 è MUL, 101 IMUL, 110 DIV, 111 IDIV, 010 NOT, 011 NEG.'},
     {k:'EB', b:'EB cb', m:'JMP short', e:'1110 1011 + rel8',
-     n:'Adds a signed byte displacement to IP. Any taken jump makes the BIU flush the queue, because the bytes it prefetched came from the path not taken.'},
+     n:'Aggiunge uno spostamento di byte firmato a IP. Qualsiasi salto preso rende il BIU a filo la coda, perché i byte prefetched provenivano dal percorso non preso.'},
     {k:'75', b:'75 cb', m:'JNZ rel8', e:'0111 tttn',
-     n:'Conditional jumps share 0111 tttn, where tttn names the condition tested in the flags: 74 JZ, 75 JNZ, 7C JL, 7F JG, and so on.'},
+     n:'I salti condizionali condividono 0111 tttn, dove tttn nomina la condizione testata nelle flag: 74 JZ, 75 JNZ, 7C JL, 7F JG, e così via.'},
     {k:'E2', b:'E2 cb', m:'LOOP rel8', e:'1110 0010',
-     n:'Takes CX down by one and jumps if the result is not zero. One byte does the work of a decrement, a test and a conditional jump.'},
+     n:'Prende CX giù da uno e salta se il risultato non è zero. Un byte fa il lavoro di un decremento, un test e un salto condizionale.'},
     {k:'CD', b:'CD ib', m:'INT n', e:'1100 1101',
-     n:'Pushes the flags and the return address, then loads CS:IP from entry n of the interrupt vector table at the bottom of memory.'},
+     n:'Spinge i flag e l\'indirizzo di ritorno, quindi carica CS:IP dall\'ingresso n della tabella vettoriale interrotta in fondo alla memoria.'},
     {k:'F4', b:'F4', m:'HLT', e:'1111 0100',
-     n:'Stops instruction execution. The queue is abandoned and the processor idles until a reset or an unmasked interrupt arrives.'},
+     n:'La coda è abbandonata e il processore si blocca fino a quando non arriva un reset o un interruzione non mascherata.'},
   ];
   const OPMAP = {0xB8:'B8',0xB9:'B8',0xBA:'B8',0xBB:'B8',0xBC:'B8',0xBD:'B8',0xBE:'B8',0xBF:'B8',
     0xB0:'B0',0xB1:'B0',0xB2:'B0',0xB3:'B0',0xB4:'B0',0xB5:'B0',0xB6:'B0',0xB7:'B0',
@@ -277,23 +277,23 @@
       const put = o => ST.push(Object.assign({qtake:0, cu:'', alu:'', hi:{}}, base, o));
 
       /* 1 — the address adder makes a 20-bit address out of CS and IP */
-      put({title:'BIU · physical address calculation',
+      put({title:'BIU · calcolo dell\'indirizzo fisico',
         desc: first
-          ? 'A segment register holds only 16 bits, so the BIU sends CS and IP into the Σ adder. CS is shifted left four bits and IP is added, which is how 16-bit registers reach a 20-bit address.'
-          : 'The BIU forms the address of the next instruction the same way: CS shifted left four bits, plus the current IP.',
+          ? 'Un registro di segmento detiene solo 16 bit, quindi il BIU invia CS e IP nella scala Σ. CS viene spostato a sinistra quattro bit e viene aggiunto l\'IP, che è il modo in cui i registri a 16 bit raggiungono un indirizzo a 20 bit.'
+          : 'Il BIU forma l\'indirizzo della prossima istruzione allo stesso modo: CS spostato a sinistra quattro bit, più l\'IP corrente.',
         formula:`PA = CS×10h + IP = ${h5(cs << 4)} + ${h4(at)} = ${h5(pa)}h`,
         bus:'addr', path:P_SEG2SUM, label:'CS:IP', hi:{seg:['CS','IP'], sum:true}});
 
       /* 2 — the address goes out */
-      put({title:'Address bus · instruction address out',
-        desc:'The address leaves the adder, crosses the memory interface and is driven onto the twenty address lines, which pick this instruction out of RAM.',
-        formula:`address bus ← ${h5(pa)}h`,
+      put({title:'Indirizzo bus · indirizzo di istruzione out',
+        desc:'L\'indirizzo lascia la scala, attraversa l\'interfaccia di memoria ed è guidato su venti linee di indirizzo, che scelgono questa istruzione da RAM.',
+        formula:`indirizzo bus ← ${h5(pa)}h`,
         bus:'addr', path:pAddr(boxAnchor(COD)), label:h5(pa), hi:{memif:true, sum:true, code:[k]}, rowBox:'CS', rowKey:k, rowEnd:'end'});
 
       /* 3 — the control bus says "read" */
-      if (first || flushed) put({title:'Control bus · memory read',
-        desc:'The control unit asserts the memory-read signal. Address and control are now both valid, so RAM drives the bytes it holds onto the data bus.',
-        formula:'MEMR asserted',
+      if (first || flushed) put({title:'Control bus · lettura della memoria',
+        desc:'L\'unità di controllo afferma il segnale di lettura della memoria. L\'indirizzo e il controllo sono ora entrambi validi, quindi RAM guida gli byte che tiene sul databus.',
+        formula:'MEMR ha affermato',
         bus:'ctrl', path:pCtrl(boxAnchor(COD)), label:'MEMR', hi:{cu:true, code:[k]}, rowBox:'CS', rowKey:k, rowEnd:'end'});
 
       /* 4 — the bytes come back and fill the queue, one instruction at a time —
@@ -303,17 +303,17 @@
       q = ins.bytes.map(b => [b[0], b[1]]).slice(0, 6);
       const mid = Object.assign({}, before, {ip:(at + ins.size) & 0xFFFF});
       put({snap:mid, q:q.slice(),
-        title:'Data bus · bytes into the queue',
-        desc:`All ${ins.size} byte${ins.size > 1 ? 's' : ''} of the instruction come back on the data bus and are latched into the 6-byte queue. IP moves past them at once, so the EU never waits for memory.`,
-        formula:`${hexb}  →  queue  ·  IP = ${h4((at + ins.size) & 0xFFFF)}h`,
+        title:'Data bus · byte nella coda',
+        desc:`Tutti gli ${ins.size} byte${ins.size > 1 ? 's' : ''} dell'istruzione ritornano sul databus e vengono inseriti nella coda di 6 byte.`,
+        formula:`${hexb} → coda · IP = ${h4((at + ins.size) & 0xFFFF)}h`,
         bus:'data', path:pData2Q(5), label:hexb, hi:{code:[k], queue:ins.size, memif:true}, rowBox:'CS', rowKey:k, rowEnd:'start'});
       flushed = false;
 
       /* 5 — decode */
       const tail = ins.bytes.slice(1).map(b => role(b[1])).join(', ');
       put({snap:mid, q:q.slice(), qtake:ins.size, cu,
-        title:'EU · decode',
-        desc:`The control unit takes ${hexb} out of the queue. ${h2(bytes[0])}h is the opcode${tail ? `, and what follows is the ${tail}` : ''}.`,
+        title:'Ue · decodifica',
+        desc:`L'unità di controllo elimina ${hexb} dalla coda. ${h2(bytes[0])}h è l'opcode${tail ? `, e ciò che segue è la ${tail}` : ''}.`,
         formula:`${full}  ·  ${DESC[ins.mn] || ''}`,
         path:P_Q2CU, label:h2(bytes[0]), hi:{queue:ins.size, cu:true}});
 
@@ -382,21 +382,21 @@
         const off = rd[0] - (sval << 4);
         const P = mkpa(sname, sval, 'EA', off);
         put(Object.assign({}, rest, {pa:P,
-          title:'BIU · effective address → physical address',
+          title:'BIU · indirizzo efficace → indirizzo fisico',
           desc: sname === 'SS' && stackMn
-            ? 'A pop reads before it moves anything: SP still points at the value being taken off the stack, at the lowest address currently in use. Only after the read does SP move back up, to a higher address, since the stack empties upward as it shrinks.'
-            : `This is a data access, so the same adder pairs the effective address with ${sname} instead of CS. One adder, a different segment register.`,
+            ? 'Un pop legge prima che muovi qualcosa: SP indica ancora il valore che viene tolto dalla pila, all\'indirizzo più basso attualmente in uso. Solo dopo che la lettura si sposta indietro, a un indirizzo più alto, dal momento che la pila svuota verso l\'alto mentre si restringe.'
+            : `Questo è un accesso ai dati, quindi la stessa adder accoppia l'indirizzo efficace con ${sname} invece di CS. Una scala, un registro di segmento diverso.`,
           formula:`PA = ${sname}×10h + EA = ${h5(sval << 4)} + ${h4(off)} = ${h5(rd[0])}h`,
           bus:'addr', path:P_EA, label:h4(off), hi:{seg:[sname], sum:true}}));
         put(Object.assign({}, rest, {pa:P,
-          title:'Address bus · operand address out',
-          desc:`The data address goes out on the address bus and picks the operand out of the ${sname === 'SS' ? 'stack' : sname === 'ES' ? 'extra' : 'data'} segment.`,
-          formula:`address bus ← ${h5(rd[0])}h`,
+          title:'Indirizzo bus · indirizzo dell’operando in uscita',
+          desc:`L'indirizzo dei dati esce sul bus dell'indirizzo e sceglie l'operando dal segmento ${sname === 'SS' ? 'stack' : sname === 'ES' ? 'extra' : 'data'}.`,
+          formula:`indirizzo bus ← ${h5(rd[0])}h`,
           bus:'addr', path:pAddr(segBoxY(sname), segX(sname)), label:h5(rd[0]), hi:{memif:true, sum:true, [sname.toLowerCase()]:rdOff}, rowBox:sname, rowKey:rdOff[0], rowEnd:'end'}));
         put(Object.assign({}, rest, {pa:P,
-          title:'Control bus · memory read',
-          desc:'MEMR again, this time for data rather than for code. RAM cannot tell the difference: it simply drives the addressed bytes onto the data bus.',
-          formula:'MEMR asserted',
+          title:'Control bus · lettura della memoria',
+          desc:'MEMR di nuovo, questa volta per i dati piuttosto che per il codice. RAM non può dire la differenza: semplicemente guida gli byte indirizzati sul databus.',
+          formula:'MEMR ha affermato',
           bus:'ctrl', path:pCtrl(segBoxY(sname), segX(sname)), label:'MEMR', hi:{cu:true, [sname.toLowerCase()]:rdOff}, rowBox:sname, rowKey:rdOff[0], rowEnd:'end'}));
         const val = rd.map(a => h2(cpu.mem[a])).join(' ');
         /* a plain (non-ALU) load's own dot already travels all the way into
@@ -406,9 +406,9 @@
            file stays untouched here and waits for its own write-back step */
         put(Object.assign({}, rest, {pa:P, alu:aluIns ? 'operand' : '',
           snap: deliveredReg ? withheld(regs.filter(r => r !== deliveredReg), wr) : mid,
-          title:'Data bus · operand into the EU',
-          desc:'The bytes return on the data bus, cross the memory interface and run down the internal bus into the execution unit.',
-          formula:`operand ← ${val}`,
+          title:'Data bus · operando nell\'UE',
+          desc:'I byte ritornano sul databus, attraversano l\'interfaccia di memoria ed eseguono il bus interno nell\'unità di esecuzione.',
+          formula:`← ${val}`,
           bus:'data', path:aluIns ? pData2EU(segBoxY(sname), segX(sname)) : pData2Reg(segBoxY(sname), opReg, segX(sname)), label:val,
           hi:{[sname.toLowerCase()]:rdOff, memif:true, alu:aluIns, regs:deliveredReg ? [deliveredReg] : undefined},
           rowBox:sname, rowKey:rdOff[0], rowEnd:'start'}));
@@ -417,15 +417,15 @@
       /* 7 — the ALU */
       if (aluIns){
         put(Object.assign({}, rest, {alu:ins.mn,
-          title:'Register file → ALU',
-          desc:'The other operand comes out of the register file over the internal bus. Both ALU inputs are now latched.',
-          formula:`${ins.mn} inputs ready`,
+          title:'File di registrazione → ALU',
+          desc:'L\'altro operando esce dal file di registro sull\'bus interno, entrambi gli ingressi ALU sono ora bloccati.',
+          formula:`Ingressi ${ins.mn} pronti`,
           path:pReg2ALU(opReg), label:ins.mn,
           hi:{alu:true, regs:(ins.ops || []).filter(o => o && o.t === 'r').map(o => o.name.replace(/^([A-D])[HL]$/, '$1X'))}}));
         put(Object.assign({}, rest, {snap:withheld(regs, wr), alu:ins.mn,
-          title:'ALU · execute',
-          desc:`The ALU performs ${ins.mn}${res.flagsChanged.length ? ' and writes the flags it changed' : ', which leaves the flags alone'}.`,
-          formula:`${full}${res.flagsChanged.length ? '  ·  flags ' + res.flagsChanged.join(' ') : ''}`,
+          title:'ALU · eseguire',
+          desc:`L'ALU esegue ${ins.mn}${res.flagsChanged.length ? ' e scrive i flag cambiate' : ', che lascia i flag da sole'}.`,
+          formula:`${full}${res.flagsChanged.length ? '  · flag ' + res.flagsChanged.join(' ') : ''}`,
           path:P_ALU, label:ins.mn, hi:{alu:true, flags:res.flagsChanged}}));
       }
 
@@ -441,8 +441,8 @@
       const wbRegs = regs.filter(r => r !== deliveredReg);
       wbRegs.forEach((r, i) => {
         put(Object.assign({}, rest, {snap:withheld(wbRegs.slice(i + 1), wr), alu:aluIns ? ins.mn : '',
-          title:'Write back to the register file',
-          desc:`The result travels back along the internal bus into ${r}.`,
+          title:'Scrivi di nuovo al file di registro',
+          desc:`Il risultato torna lungo l'bus interno in ${r}.`,
           formula:`${r} = ${h4(after.r[r])}h`,
           path:aluIns ? pWB(r) : pToReg(r), label:h4(after.r[r]), hi:{regs:[r]}}));
       });
@@ -460,20 +460,20 @@
            one. Every register write-back has already happened by now, so
            only memory is still held back here. */
         put(Object.assign({}, rest, {snap:withheld([], wr), pa:P,
-          title:'BIU · address for the store',
-          desc:'The destination offset is added to the shifted segment to give the physical address the write will use.',
+          title:'BIU · indirizzo per il negozio',
+          desc:'L\'offset di destinazione viene aggiunto al segmento spostato per dare l\'indirizzo fisico che la scrittura userà.',
           formula:`PA = ${sname}×10h + EA = ${h5(sval << 4)} + ${h4(off)} = ${h5(wr[0])}h`,
           bus:'addr', path:pAddr(segBoxY(sname), segX(sname)), label:h5(wr[0]), hi:{seg:[sname], sum:true, memif:true}, rowBox:sname, rowKey:wrOff[0], rowEnd:'end'}));
         put(Object.assign({}, rest, {snap:withheld([], wr), pa:P,
-          title:'Control bus · memory write',
-          desc:'For a store the control unit asserts memory-write instead, telling RAM to latch whatever appears on the data bus at the addressed place.',
-          formula:'MEMW asserted',
+          title:'Bus di controllo · scrittura di memoria',
+          desc:'Per un negozio l\'unità di controllo afferma invece la memoria-scrittura, dicendo a RAM di chiudere ciò che appare sul databus al posto indirizzato.',
+          formula:'MEMW ha affermato',
           bus:'ctrl', path:pCtrl(segBoxY(sname), segX(sname)), label:'MEMW', hi:{cu:true, [sname.toLowerCase()]:wrOff}, rowBox:sname, rowKey:wrOff[0], rowEnd:'end'}));
         put(Object.assign({}, rest, {snap:after, pa:P,
-          title: sname === 'SS' ? 'Data bus · out to the stack' : 'Data bus · out to memory',
+          title: sname === 'SS' ? 'Data bus · fuori alla pila' : 'Bus dati · scrittura in memoria',
           desc: sname === 'SS'
-            ? 'A push moves SP first: down by two, to a lower address than anything already on the stack, since the stack fills downward from a high starting point. Only once SP has moved does the value get written, at the new, lower address it now points to.'
-            : 'Now the data bus carries information outward. The bytes leave the register file, cross the memory interface and are written into RAM, low byte first.',
+            ? 'Una spinta sposta SP prima: giù per due, ad un indirizzo più basso di qualsiasi cosa già sulla pila, dal momento che lo stack si riempie verso il basso da un punto di partenza alto. Solo una volta che SP si è spostato, il valore viene scritto, al nuovo, l\'indirizzo più basso a cui ora punta.'
+            : 'I byte lasciano il file di registro, attraversano l\'interfaccia di memoria e sono scritti in RAM, a basso byte prima.',
           formula:wr.map(a => `[${h5(a)}] ← ${h2(cpu.mem[a])}h`).join('  ·  '),
           bus:'data', path:pDataOut(segBoxY(sname), wReg, segX(sname)), label:wr.map(a => h2(cpu.mem[a])).join(' '),
           hi:{[sname.toLowerCase()]:wrOff, memif:true, regs:stackMn ? ['SP'] : undefined},
@@ -482,8 +482,8 @@
         display windows don't currently cover (e.g. a far segment jump/return target) --
         keep the run narratable without pretending it landed in a visible row */
         put(Object.assign({}, rest, {snap:after,
-          title:'Data bus · out to memory',
-          desc:'The value is written to memory outside the windows shown here.',
+          title:'Bus dati · scrittura in memoria',
+          desc:'Il valore è scritto a memoria al di fuori delle finestre mostrate qui.',
           formula:wr.map(a => `[${h5(a)}] ← ${h2(cpu.mem[a])}h`).join('  ·  '),
           bus:'data', path:pDataOut(boxAnchor(SSW), 'SP', SSW.x), label:h4(after.r.SP),
           pa:mkpa('SS', after.s.SS, 'SP', after.r.SP), hi:{regs:['SP'], memif:true}}));
@@ -491,8 +491,8 @@
 
       /* 10 — text printed by DOS */
       if (cpu.out.length > outBefore) put(Object.assign({}, rest, {snap:after,
-        title:'INT 21h · the operating system prints',
-        desc:'The interrupt hands control to a DOS routine, which reads the string out of memory one byte at a time and sends it to the screen.',
+        title:'INT 21h · le stampe del sistema operativo',
+        desc:'Le mani interrotte controllano una routine DOS, che legge la stringa di memoria un byte alla volta e lo invia allo schermo.',
         formula:`output ← ${JSON.stringify(cpu.out.slice(outBefore))}`,
         path:P_OUT, label:'text', hi:{out:true}}));
 
@@ -500,9 +500,9 @@
       if (res.jumped){
         q = []; flushed = true;
         put(Object.assign({}, rest, {snap:after, q:[],
-          title:'Jump taken · the queue is flushed',
-          desc:'IP no longer points at the bytes the BIU prefetched, so the queue is thrown away and filled again from the new address.',
-          formula:`IP = ${h4(after.ip)}h  ·  queue emptied`,
+          title:'Salta presa · la coda è arrossata',
+          desc:'L\'IP non indica più i byte prefetti dalla BIU, quindi la coda viene buttata via e riempita nuovamente dal nuovo indirizzo.',
+          formula:`IP = ${h4(after.ip)}h · file svuotato`,
           path:P_IPNEW, label:h4(after.ip), hi:{seg:['IP'], queue:'flush'}}));
       }
       first = false;
@@ -514,9 +514,9 @@
     const last = ST.length ? ST[ST.length - 1] : null;
     ST.push({ins:null, insIdx:n, snap:snapOf(cpu, cpu.phys(cpu.s.DS, 0), cpu.phys(cpu.s.SS, 0), cpu.phys(cpu.s.ES, 0)), q:[], qtake:0, cu:'', alu:'', hi:{},
       pa:last ? last.pa : {sn:'CS', sv:cpu.s.CS, on:'IP', ov:cpu.ip},
-      title: capped ? 'Still running' : cpu.halted ? 'Program complete' : 'End of the program',
-      desc: capped ? `The flow shows the first ${MAXINS} instructions of this program. It runs on past this point, so pick a shorter example to see a whole story.`
-        : (cpu.note || 'The processor has stopped. Press Reset to run the whole cycle again.'),
+      title: capped ? 'Ancora in corsa' : cpu.halted ? 'Programma completo' : 'Fine del programma',
+      desc: capped ? `Il flusso mostra le prime istruzioni ${MAXINS} di questo programma, che si esegue oltre questo punto, quindi scegli un esempio più breve per vedere un'intera storia.`
+        : (cpu.note || 'Il processore si è fermato. Premere Reset per eseguire nuovamente l\'intero ciclo.'),
       formula:`AX = ${h4(cpu.r.AX)}h · BX = ${h4(cpu.r.BX)}h · CX = ${h4(cpu.r.CX)}h · DX = ${h4(cpu.r.DX)}h`,
       path:null});
     return ST;
@@ -556,41 +556,41 @@
        UI around the simulation, not the processor itself. Its bottom is
        stretched to land level with the RAM+description column's own bottom
        (see NOTE below), instead of stopping well short of it. ---------- */
-    s += T(30, 40, 'Example program', 'ttl');
-    s += `<foreignObject x="30" y="52" width="${LCOLW}" height="64"><div xmlns="http://www.w3.org/1999/xhtml" class="x86-cur" data-excur tabindex="0" role="button" aria-haspopup="listbox" aria-label="Choose an example program"></div></foreignObject>`;
-    s += T(30, 148, 'Flow of this program', 'ttl') + T(30 + LCOLW, 148, '', 'lab t-end', 'data-txt="count"');
+    s += T(30, 40, 'Esempio di programma', 'ttl');
+    s += `<foreignObject x="30" y="52" width="${LCOLW}" height="64"><div xmlns="http://www.w3.org/1999/xhtml" class="x86-cur" data-excur tabindex="0" role="button" aria-haspopup="listbox" aria-label="Scegli un programma di esempio"></div></foreignObject>`;
+    s += T(30, 148, 'Flusso di questo programma', 'ttl') + T(30 + LCOLW, 148, '', 'lab t-end', 'data-txt="count"');
     s += `<foreignObject x="30" y="160" width="${LCOLW}" height="${LCOLW_EXTRA + 488}"><div xmlns="http://www.w3.org/1999/xhtml" class="x86-flow" data-flow=""></div></foreignObject>`;
     const LY = y => y + LCOLW_EXTRA;
-    s += btnS(30, LY(664), 111, 40, 'Play', 'data-a="play" aria-label="Play the whole flow"');
-    s += btnS(149, LY(664), 111, 40, 'Step', 'data-a="step" aria-label="Show the next move"');
-    s += btnS(268, LY(664), 112, 40, 'Reset', 'data-a="reset" aria-label="Go back to the first move"');
-    s += T(30, LY(736), 'Animation speed', 'lab') + T(30 + LCOLW, LY(736), '', 'lab t-end', 'data-txt="speedlab"');
-    s += `<foreignObject x="30" y="${LY(744)}" width="${LCOLW}" height="34"><div xmlns="http://www.w3.org/1999/xhtml" class="x86-speed"><input type="range" min="0" max="100" step="1" data-speed aria-label="Animation speed, 0 is instant and 100 is slowest"></div></foreignObject>`;
-    s += btnS(30, LY(798), 171, 40, 'Instruction set', 'data-a="ops" aria-label="Open the opcode reference" style="font-size:17px"');
-    s += btnS(209, LY(798), 171, 40, 'Write your own', 'data-a="edit" aria-label="Write your own program" style="font-size:17px"');
-    s += btnS(30, LY(846), LCOLW, 40, 'Segments & memory', 'data-a="segs" aria-label="Open the segment register and memory map reference" style="font-size:17px"');
+    s += btnS(30, LY(664), 111, 40, 'Riproduci', 'data-a="play" aria-label="Gioca a tutto il flusso"');
+    s += btnS(149, LY(664), 111, 40, 'Avanza', 'data-a="step" aria-label="Mostra il passo successivo"');
+    s += btnS(268, LY(664), 112, 40, 'Ripristina', 'data-a="reset" aria-label="Torna alla prima mossa"');
+    s += T(30, LY(736), 'Velocità di animazione', 'lab') + T(30 + LCOLW, LY(736), '', 'lab t-end', 'data-txt="speedlab"');
+    s += `<foreignObject x="30" y="${LY(744)}" width="${LCOLW}" height="34"><div xmlns="http://www.w3.org/1999/xhtml" class="x86-speed"><input type="range" min="0" max="100" step="1" data-speed aria-label="Velocità di animazione, 0 è istantaneo e 100 è più lento"></div></foreignObject>`;
+    s += btnS(30, LY(798), 171, 40, 'Set di istruzioni', 'data-a="ops" aria-label="Aprire il riferimento opcode" style="font-size:17px"');
+    s += btnS(209, LY(798), 171, 40, 'Scrivi la tua', 'data-a="edit" aria-label="Scrivi il tuo programma" style="font-size:17px"');
+    s += btnS(30, LY(846), LCOLW, 40, 'Segmenti e memoria', 'data-a="segs" aria-label="Aprire il registro del segmento e la mappa di memoria di riferimento" style="font-size:17px"');
 
     /* ---------- 2. the chip ---------- */
     s += T(CHIP.x, 44, 'Intel 8086', 'ttl') + lbl(CHIP.x + 155, 44, 'inside the chip');
     s += R(CHIP.x, CHIP.y, CHIP.w, CHIP.h, 18, 'm-panel');
     s += R(BIU.x, BIU.y, BIU.w, BIU.h, 14, 'band-biu');
-    s += T(BIU.x + sc(12), cy(96), 'BIU', 'ttl biu-t') + lbl(BIU.x + sc(62), cy(96), 'Bus interface unit');
+    s += T(BIU.x + sc(12), cy(96), 'BIU', 'ttl biu-t') + lbl(BIU.x + sc(62), cy(96), 'Unità di interfaccia bus');
     s += R(EU.x, EU.y, EU.w, EU.h, 14, 'band-eu');
-    s += T(EU.x + sc(12), cy(428), 'EU', 'ttl eu-t') + lbl(EU.x + sc(54), cy(428), 'Execution unit');
+    s += T(EU.x + sc(12), cy(428), 'EU', 'ttl eu-t') + lbl(EU.x + sc(54), cy(428), 'Unità di esecuzione');
 
     s += R(MEMIF.x, MEMIF.y, MEMIF.w, MEMIF.h, 15, 'm-acc-soft', 'data-act="memif"');
-    s += T(MEMIF.x + MEMIF.w/2, MEMIF.y + sc(20), 'Memory interface', 'sn t-mid');
+    s += T(MEMIF.x + MEMIF.w/2, MEMIF.y + sc(20), 'Interfaccia di memoria', 'sn t-mid');
 
-    s += lbl(SUM.l, SUM.t - sc(8), 'Address adder');
+    s += lbl(SUM.l, SUM.t - sc(8), 'Indirizzo adder');
     s += P(`M${SUM.l} ${SUM.b}H${SUM.r}L${SUM.r - sc(24)} ${SUM.t}H${SUM.l + sc(24)}Z`, 'm-acc-soft', 'data-act="sum"');
     s += T(SUM.l + sc(38), SUM.b - sc(15), 'Σ', 'sig t-mid');
     s += T(SUM.l + sc(118), SUM.b - sc(16), '—', 'val t-mid', 'data-txt="sum"');
 
-    s += lbl(SEG.x, cy(236), 'Segment registers');
+    s += lbl(SEG.x, cy(236), 'Segment registri');
     SEGR.forEach((r, i) => { const y = SEG.y + i*SEG.dy;
       s += `<g data-seg="${r}">${R(SEG.x, y, SEG.w, SEG.h, 5, 'm-block')}${T(SEG.x + sc(10), y + sc(17), r, 'sn')}${T(SEG.x + SEG.w - sc(10), y + sc(17), '0000', 'val t-end', 'data-sv')}</g>`; });
 
-    s += lbl(QUE.x, QUE.y - sc(4), 'Instruction queue');
+    s += lbl(QUE.x, QUE.y - sc(4), 'La coda d\'istruzione');
     /* drawn top to bottom, but numbered 6 down to 1 — byte 1 (the one closest to
        decode) sits at the bottom, next to where the data bus feeds it in */
     for (let i = 0; i < 6; i++){ const y = QUE.y + i*QUE.dy;
@@ -598,9 +598,9 @@
         `${T(QUE.x + sc(64), y + sc(17), '', 'val', 'data-qb')}${T(QUE.x + QUE.w - sc(10), y + sc(17), '', 'lab t-end', 'data-qr')}</g>`; }
 
     s += R(CU.x, CU.y, CU.w, CU.h, 8, 'm-block', 'data-act="cu"');
-    s += T(CU.x + sc(12), CU.y + sc(19), 'Control unit', 'sn') + T(CU.x + sc(12), CU.y + sc(38), 'idle', 'val', 'data-txt="cu"');
+    s += T(CU.x + sc(12), CU.y + sc(19), 'Unità di controllo', 'sn') + T(CU.x + sc(12), CU.y + sc(38), 'idle', 'val', 'data-txt="cu"');
 
-    s += lbl(EU.x + sc(10), IBUS - sc(10), 'Internal data bus · 16 bits');
+    s += lbl(EU.x + sc(10), IBUS - sc(10), 'Data bus interno · 16 bit');
     s += `<path class="bus86" d="M${EU.x + sc(10)} ${IBUS}H${EU.x + EU.w - sc(4)}"/>`;
 
     s += T(REG.x + sc(64), cy(531), 'AH', 'lab t-mid') + T(REG.x + sc(144), cy(531), 'AL', 'lab t-mid');
@@ -611,19 +611,19 @@
       s += `<g data-reg="${r}">${T(REG.x + sc(2), y + sc(17), r, 'sn')}${R(REG.x + sc(26), y, sc(156), REG.h, 4, 'm-block')}${T(REG.x + sc(176), y + sc(17), '0000', 'val t-end', 'data-lv')}</g>`; });
 
     s += P(`M${ALU.l} ${ALU.t}H${ALU.r}L${ALU.br} ${ALU.b}H${ALU.bl}Z`, 'm-acc-soft alu86', 'data-act="alu"');
-    s += T(cx(766), cy(594), 'Arithmetic', 'sn t-mid') + T(cx(766), cy(612), 'logic unit', 'sn t-mid');
+    s += T(cx(766), cy(594), 'Aritmetica', 'sn t-mid') + T(cx(766), cy(612), 'logic unit', 'sn t-mid');
     s += T(cx(766), cy(636), '—', 'val t-mid', 'data-txt="alu"');
 
     s += R(OPB.x, OPB.y, OPB.w, OPB.h, 8, 'm-block', 'data-act="opb"');
-    s += T(OPB.x + sc(12), OPB.y + sc(25), 'Result', 'sn') + T(OPB.x + OPB.w - sc(12), OPB.y + sc(25), '—', 'val t-end', 'data-txt="res"');
+    s += T(OPB.x + sc(12), OPB.y + sc(25), 'Risultato', 'sn') + T(OPB.x + OPB.w - sc(12), OPB.y + sc(25), '—', 'val t-end', 'data-txt="res"');
 
-    s += T(FLG.x + FLG.w, FLG.y - sc(8), 'Flags', 'lab t-end');
+    s += T(FLG.x + FLG.w, FLG.y - sc(8), 'Flag', 'lab t-end');
     FLAGS.forEach((f, i) => { const x = FLG.x + i*FLG.dx;
-      s += `<g class="flag" data-flag="${f}"><title>${FLAG_NAME_X[f]} flag</title>${R(x, FLG.y, FLG.cw, FLG.h, 5, '')}` +
+      s += `<g class="flag" data-flag="${f}"><title>Bandiera ${FLAG_NAME_X[f]}</title>${R(x, FLG.y, FLG.cw, FLG.h, 5, '')}` +
         `<text class="fn" x="${x + FLG.cw/2}" y="${FLG.y + sc(15)}">${f}</text><text class="fv" x="${x + FLG.cw/2}" y="${FLG.y + sc(33)}" data-fv>0</text></g>`; });
 
     s += R(OUT.x, OUT.y, OUT.w, OUT.h, 8, 'm-block');
-    s += T(OUT.x + sc(10), OUT.y + sc(20), 'Output', 'sn') + T(OUT.x + OUT.w - sc(10), OUT.y + sc(20), 'INT 21h', 'lab t-end');
+    s += T(OUT.x + sc(10), OUT.y + sc(20), 'Uscita', 'sn') + T(OUT.x + OUT.w - sc(10), OUT.y + sc(20), 'INT 21h', 'lab t-end');
     s += `<foreignObject x="${OUT.x + sc(8)}" y="${OUT.y + sc(28)}" width="${OUT.w - sc(16)}" height="${sc(42)}"><div xmlns="http://www.w3.org/1999/xhtml" class="x86-outbox" data-out=""></div></foreignObject>`;
 
     /* wiring inside the chip */
@@ -649,9 +649,9 @@
     s += wire([[CU.x + CU.w, cy(463)], [BUSX.ctrl, cy(463)]], 'c');
 
     /* ---------- 3. the three buses ---------- */
-    [['addr','Address bus','20 lines, one way: the 8086 says which byte it wants'],
-     ['data','Data bus','16 lines, both ways: the bytes themselves'],
-     ['ctrl','Control bus','read or write, memory or I/O, and the other timing signals']].forEach(([k, name, what], i) => {
+    [['addr','Indirizzo bus','20 linee, un modo: l\'8086 dice quale byte vuole'],
+     ['data','Data bus','16 linee, entrambi i modi: i byte stessi'],
+     ['ctrl','Bus di controllo','leggere o scrivere, memoria o I/O, e gli altri segnali di temporizzazione']].forEach(([k, name, what], i) => {
       s += `<g class="busline" data-bus="${k}" tabindex="0" role="img" aria-label="${name}: ${what}"><title>${name} — ${what}</title>` +
         `<rect class="bus-hit" x="${BUSX[k] - 16}" y="${BUS_LINE_TOP - sc(4)}" width="32" height="${BUS_LINE_BOT - BUS_LINE_TOP + sc(8)}"/>` +
         `<path class="bus-line b-${k}" d="M${BUSX[k]} ${BUS_LINE_TOP}V${BUS_LINE_BOT}"/></g>`;
@@ -671,7 +671,7 @@
        it scrolls, exactly like the flow list on the left already does. */
     s += T(RAM.x, 44, 'RAM', 'ttl ram-t') + lbl(RAM.x + 62, 44, 'outside the chip');
     s += R(RAM.x, RAM.y, RAM.w, RAM.h, 14, 'm-panel ram-panel');
-    const boxFrame = (G, cls) => R(G.x - 8, G.y - 8, G.w + 16, G.h + 16, 10, 'm-block seg-box ' + cls);
+    const boxFrame = (G, cls) => R(G.x - 8, G.y - 8, G.w + 16, G.h + 16, 10, 'm-blocco seg-box ' + cls);
     const segBox = (G, seg, cls) => boxFrame(G, cls) +
       `<foreignObject x="${G.x}" y="${G.y}" width="${G.w}" height="${G.h}"><div xmlns="http://www.w3.org/1999/xhtml" class="x86-segbox" data-segbox="${seg}"></div></foreignObject>`;
 
@@ -682,7 +682,7 @@
 
     /* shaded darker than the chip blocks — this is the running narration, not a real part of the processor */
     s += R(NOTE.x, NOTE.y, NOTE.w, NOTE.h, 12, 'm-block meta');
-    s += T(NOTE.x + 16, NOTE.y + 30, 'Ready', 'ttl', 'data-txt="title"');
+    s += T(NOTE.x + 16, NOTE.y + 30, 'Pronto', 'ttl', 'data-txt="title"');
     s += T(NOTE.x + 16, NOTE.y + 58, '', 'story', 'data-txt="desc"');
     s += `<path class="rule86" d="M${NOTE.x + 16} ${NOTE.y + 198}H${NOTE.x + NOTE.w - 16}"/>`;
     s += T(NOTE.x + 16, NOTE.y + 226, '', 'val acc', 'data-txt="form"');
@@ -768,8 +768,8 @@
         if (!st || !st.path || !ms || REDUCED){ hideDot(); return done(); }
         const path = pathFor(st);
         const m = measure(path), dur = Math.max(340, m.L*1.5) * (ms/850);
-        dot.setAttribute('class', 'flow-dot b-' + (st.bus || 'int'));
-        track.setAttribute('class', 'flow-track b-' + (st.bus || 'int'));
+        dot.setAttribute('class', 'flusso-dot b-' + (st.bus || 'int'));
+        track.setAttribute('class', 'flusso-traccia b-' + (st.bus || 'int'));
         dotL.textContent = st.label || '';
         dot.setAttribute('opacity', '1'); dotL.setAttribute('opacity', '1'); track.setAttribute('opacity', '1');
         let t0 = null;
@@ -801,14 +801,14 @@
         if (p) p.ins.forEach((I, k) => {
           const at = I.text.trim(), mc = I.bytes.map(b => h2(b[0]));
           const cls = ['x86-crow', lit.includes(k) && 'lit', k === cur && 'cur', cur >= 0 && k < cur && 'done'].filter(Boolean).join(' ');
-          rows += `<div class="${cls}" data-ins="${k}" tabindex="0" role="button" aria-label="Show how this instruction is encoded">` +
+          rows += `<div class="${cls}" data-ins="${k}" tabindex="0" role="button" aria-label="Mostra come questa istruzione è codificata">` +
             `<span class="a">${h5((csv << 4) + I.addr)}</span><span class="t">${esc(at.length > 24 ? at.slice(0, 23) + '…' : at)}</span>` +
             `<span class="m">${esc(mc.length > 4 ? mc.slice(0, 4).join(' ') + ' …' : mc.join(' '))}</span></div>`;
         });
         const el = $('[data-segbox="CS"]');
-        el.innerHTML = `<div class="x86-seghead"><b>Code segment</b><span>CS = ${h4(csv)}h</span></div>` +
-          '<div class="x86-segcols"><span>address</span><span>assembly</span><span>machine code</span></div>' +
-          `<div class="x86-segrows">${rows || '<p class="x86-segempty">No instructions to show.</p>'}</div>`;
+        el.innerHTML = `<div class="x86-seghead"><b>Segnale di codice</b><span>CS = ${h4(csv)}h</span></div>` +
+          '<div class="x86-segcols"><span>indirizzo</span><span>montaggio</span><span>codice macchina</span></div>' +
+          `<div class="x86-segrows">${rows || '<p class="x86-segempty">Non ci sono istruzioni da mostrare.</p>'}</div>`;
         el.querySelectorAll('[data-ins]').forEach(g => onPress(g, () => { const I = p.ins[+g.dataset.ins]; if (I) openOps(OPKEY(I.bytes[0][0])); }));
         const cur86 = el.querySelector('.cur') || el.querySelector('.lit'); if (cur86) cur86.scrollIntoView({block:'nearest'});
       };
@@ -828,13 +828,13 @@
         }
         const el = $(`[data-segbox="${seg}"]`);
         el.innerHTML = `<div class="x86-seghead"><b>${name}</b><span>${seg} = ${h4(sv)}h</span></div>` +
-          `<div class="x86-segcols"><span>address</span><span>value</span>${seg === 'DS' ? '<span>name</span>' : ''}</div>` +
+          `<div class="x86-segcols"><span>indirizzo</span><span>valore</span>${seg === 'DS' ? '<span>nome</span>' : ''}</div>` +
           `<div class="x86-segrows">${rows}</div>`;
         const litEl = el.querySelector('.lit'); if (litEl) litEl.scrollIntoView({block:'nearest'});
       };
-      const drawData = drawSeg('DS', 'Data segment', 'DS', 'dmem');
-      const drawSS = drawSeg('SS', 'Stack segment', 'SS', 'smem');
-      const drawES = drawSeg('ES', 'Extra segment', 'ES', 'emem');
+      const drawData = drawSeg('DS', 'Segmento dei dati', 'DS', 'dmem');
+      const drawSS = drawSeg('SS', 'Segmento di stack', 'SS', 'smem');
+      const drawES = drawSeg('ES', 'Extra segmenti', 'ES', 'emem');
       const drawChip = st => {
         const sn = st && st.snap ? st.snap : {r:S.cpu.r, s:S.cpu.s, ip:S.cpu.ip, flags:S.cpu.flags, out:S.cpu.out};
         const hi = (st && st.hi) || {};
@@ -875,7 +875,7 @@
       };
       const drawNote = st => {
         if (S.err){
-          txt('title', 'This program cannot be assembled');
+          txt('title', 'Questo programma non può essere assemblato');
           txt('desc', tspans(wrap(esc(S.err), 44).slice(0, 6), NOTE.x + 16, 24));
           txt('form', ''); return;
         }
@@ -894,7 +894,7 @@
       const draw = () => {
         const st = S.story[S.idx] || null;
         drawCode(st); drawData(st); drawSS(st); drawES(st); drawChip(st); drawNote(st); markFlow();
-        $('[data-a="play"]').querySelector('text').textContent = playing ? 'Pause' : 'Play';
+        $('[data-a="play"]').querySelector('text').textContent = playing ? 'Metti in pausa' : 'Riproduci';
         const speedEl = $('[data-speed]'); if (speedEl && speedEl.value != S.speed) speedEl.value = S.speed;
         txt('speedlab', speedLabel(S.speed));
         $('[data-a="step"]').classList.toggle('dis', S.idx >= S.story.length - 1);
@@ -936,7 +936,7 @@
 
       /* ---------- the example picker, collapsed to the current pick ---------- */
       const exampleList = () => {
-        let h = '<div class="x86-exg"><b>Complete stories</b>';
+        let h = '<div class="x86-exg"><b>Storie complete</b>';
         FEATURED.forEach((p, i) => { h += `<button type="button" class="big" data-ex="f${i}"><span>${esc(p.n)}</span><em>${esc(p.d)}</em></button>`; });
         h += '</div>';
         GROUP_IDS.forEach(g => {
@@ -957,7 +957,7 @@
       };
       const openExamples = () => {
         ov.style.display = ''; grp.appendChild(ov);   /* repaint above the travelling dot/wire */
-        ovb.innerHTML = `<div class="ovh"><h3>Choose an example</h3>${CLOSE_BTN}</div>` +
+        ovb.innerHTML = `<div class="ovh"><h3>Scegli un esempio</h3>${CLOSE_BTN}</div>` +
           `<div class="x86-exs-ov">${exampleList()}</div>`;
         onPress(ovb.querySelector('[data-ovx]'), closeOv);
         ovb.querySelectorAll('[data-ex]').forEach(b => {
@@ -972,7 +972,7 @@
           if (st.insIdx !== last){ last = st.insIdx;
             h += st.ins
               ? `<div class="fg"><span class="fn">${st.insIdx + 1}</span><code>${esc(st.ins.text.trim())}</code><i>${h4(st.ins.addr)}h</i></div>`
-              : '<div class="fg end"><span class="fn">✓</span><code>result</code></div>'; }
+              : '<div class="fg end"><span class="fn">✓</span><code>risultato</code></div>'; }
           h += `<button type="button" class="fl" data-fl="${i}"><span class="fb b-${st.bus || 'int'}"></span>${esc(st.title.replace(/^[^·]+· /, ''))}</button>`;
         });
         $('[data-flow]').innerHTML = h;
@@ -989,11 +989,11 @@
       /* the same cross-sign close button everywhere on the site (the details
          card, the overview dialog) uses, instead of a text "Close" that only
          these five overlays had */
-      const CLOSE_BTN = '<button type="button" data-ovx aria-label="Close"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button>';
+      const CLOSE_BTN = '<button type="button" data-ovx aria-label="Chiudi"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button>';
       const openOps = key => {
         ov.style.display = ''; grp.appendChild(ov);   /* repaint above the travelling dot/wire */
-        ovb.innerHTML = `<div class="ovh"><h3>8086 opcode encoding</h3>${CLOSE_BTN}</div>` +
-          '<div class="orow head"><span>Bytes</span><span>Instruction</span><span>Bit pattern</span></div>' +
+        ovb.innerHTML = `<div class="ovh"><h3>8086 codifica opcode</h3>${CLOSE_BTN}</div>` +
+          '<div class="orow head"><span>Bytes</span><span>Istruzione</span><span>Modello di bit</span></div>' +
           '<div class="olist">' + OPC.map((o, i) => `<button type="button" class="orow" data-op="${i}"><span class="mono">${esc(o.b)}</span><span>${esc(o.m)}</span><span class="mono dim">${esc(o.e)}</span></button>`).join('') + '</div>' +
           '<div class="odet" data-odet></div>';
         const sel = i => { const o = OPC[i];
@@ -1006,14 +1006,14 @@
       };
       const openEdit = () => {
         ov.style.display = ''; grp.appendChild(ov);   /* repaint above the travelling dot/wire */
-        ovb.innerHTML = `<div class="ovh"><h3>Write your own program</h3>${CLOSE_BTN}</div>` +
-          `<textarea class="x86-ta" spellcheck="false" aria-label="Assembly program">${esc(S.src)}</textarea>` +
-          '<div class="ovf"><button type="button" class="prim" data-ovrun>Assemble and load</button>' +
-          '<span>8086 assembly: DB and DW data, labels, and every documented instruction. The textbook style works too: .MODEL, .STACK, .DATA, .CODE, main PROC / ENDP, MOV AX, @DATA and END main.</span></div>';
+        ovb.innerHTML = `<div class="ovh"><h3>Scrivi il tuo programma</h3>${CLOSE_BTN}</div>` +
+          `<textarea class="x86-ta" spellcheck="false" aria-label="Programma di assemblaggio">${esc(S.src)}</textarea>` +
+          '<div class="ovf"><button type="button" class="prim" data-ovrun>Assemblare e caricare</button>' +
+          '<span>8086 montaggio: dati DB e DW, etichette e ogni istruzione documentata. Lo stile del libro di testo funziona anche: .MODEL, .STACK, .DATA, .CODE, PROC principale / ENDP, MOV AX, @DATA e END principale.</span></div>';
         onPress(ovb.querySelector('[data-ovx]'), closeOv);
         onPress(ovb.querySelector('[data-ovrun]'), () => {
           const v = ovb.querySelector('.x86-ta').value;
-          closeOv(); reload(v, 'Your program', 'own');
+          closeOv(); reload(v, 'Il tuo programma', 'own');
         });
       };
       const openSegs = () => {
@@ -1023,17 +1023,17 @@
           const base = S.cpu.s[n] << 4, left = base / 0x100000 * 100, w = 0x10000 / 0x100000 * 100;
           return `<div class="x86-segtrack"><b>${n}</b><div class="x86-segrail"><span class="x86-segbar seg-${n.toLowerCase()}" style="left:${left}%;width:${w}%"></span></div><em>${h5(base)}h–${h5(base + 0xFFFF)}h</em></div>`;
         }).join('');
-        ovb.innerHTML = `<div class="ovh"><h3>Segments and the 1 MB memory map</h3>${CLOSE_BTN}</div>` +
+        ovb.innerHTML = `<div class="ovh"><h3>Segmenti e la mappa di memoria di 1 MB</h3>${CLOSE_BTN}</div>` +
           '<div class="x86-segref">' +
-          '<table class="x86-segtab"><thead><tr><th>Segment</th><th>Offset registers</th><th>Function</th></tr></thead><tbody>' +
-          '<tr><td>CS</td><td>IP</td><td>Address of the next instruction</td></tr>' +
-          '<tr><td>DS</td><td>BX, DI, SI</td><td>Address of data</td></tr>' +
-          '<tr><td>SS</td><td>SP, BP</td><td>Address in the stack</td></tr>' +
-          '<tr><td>ES</td><td>BX, DI, SI</td><td>Address of destination data (string operations)</td></tr>' +
+          '<table class="x86-segtab"><thead><tr><th>Segmento</th><th>Registri di offset</th><th>Funzione</th></tr></thead><tbody>' +
+          '<tr><td>CS</td><td>IP</td><td>Indirizzo della prossima istruzione</td></tr>' +
+          '<tr><td>DS</td><td>BX, DI, SI</td><td>Indirizzo dei dati</td></tr>' +
+          '<tr><td>SS</td><td>SP, BP</td><td>Indirizzo nella pila</td></tr>' +
+          '<tr><td>ES</td><td>BX, DI, SI</td><td>Indirizzo dei dati di destinazione (operazioni stringhe)</td></tr>' +
           '</tbody></table>' +
-          '<p class="x86-segnote">Every physical address is <b>segment × 10h + offset</b>. A segment register holds only the upper 16 bits of a 20-bit address, so each segment is a 64 KB window that can start on any 16-byte boundary in the 1 MB space — in a real program these four windows often overlap, or even sit exactly on top of each other.</p>' +
-          '<p class="x86-segnote">The stack segment is the one exception to "offsets start at zero and grow up." SP starts high in its segment and <b>PUSH moves it down first, then writes</b> — so the stack fills toward lower addresses as more goes onto it, and POP reads first, then moves SP back up as things come off.</p>' +
-          '<p class="x86-segnote">Where this program’s four segments currently sit, drawn to scale across 00000h–FFFFFh:</p>' +
+          '<p class="x86-segnote">Ogni indirizzo fisico è <b>segmento × 10h + offset</b>. Un registro di segmento detiene solo i 16 bit superiori di un indirizzo a 20 bit, quindi ogni segmento è una finestra di 64 KB che può iniziare su qualsiasi confine di 16 byte nello spazio di 1 MB — in un programma reale queste quattro finestre spesso si sovrappongono, o anche sedersi esattamente sopra l\'un l\'altro.</p>' +
+          '<p class="x86-segnote">Il segmento di stack è l\'unica eccezione per "le offset iniziano a zero e crescono". SP inizia ad alto nel suo segmento e <b>PUSH lo sposta prima, poi scrive</b> — così la pila si riempie verso indirizzi più bassi come più va su di esso, e POP legge prima, poi sposta SP indietro come le cose si staccano.</p>' +
+          '<p class="x86-segnote">Dove i quattro segmenti di questo programma attualmente siedono, attratti a scala attraverso 00000h–FFFFFh:</p>' +
           `<div class="x86-segmap">${rows}</div>` +
           `<p class="x86-segfoot">CS = ${h4(S.cpu.s.CS)}h &nbsp; DS = ${h4(S.cpu.s.DS)}h &nbsp; SS = ${h4(S.cpu.s.SS)}h &nbsp; ES = ${h4(S.cpu.s.ES)}h</p>` +
           '</div>';

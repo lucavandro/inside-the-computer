@@ -54,7 +54,7 @@ function cpuChip(K, o = {}){
   const lidTop = K.print(13, 13, (x, w, h, s) => {
     const gr = x.createLinearGradient(0, 0, w, h); gr.addColorStop(0, '#d7dce1'); gr.addColorStop(1, '#b4bbc2'); x.fillStyle = gr; x.fillRect(0, 0, w, h);
     x.fillStyle = 'rgba(40,46,54,.75)'; x.font = K.font(1.2 * s, 800); x.fillText('CPU', 1.2 * s, 3 * s);
-    x.font = K.font(.75 * s, 600); x.fillText('8 CORES · 16 THREADS', 1.2 * s, 4.4 * s); x.fillText('4.5 GHz · 32 MB CACHE', 1.2 * s, 5.5 * s);
+    x.font = K.font(.75 * s, 600); x.fillText('8 CORE · 16 THREAD', 1.2 * s, 4.4 * s); x.fillText('4.5 GHz · 32 MB CACHE', 1.2 * s, 5.5 * s);
     x.font = K.font(.6 * s, 600, true); x.fillText('X1A7-2026  0042', 1.2 * s, 7.2 * s);
     for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++) if ((i * 7 + j * 3) % 5 < 2) x.fillRect(9.5 * s + i * .35 * s, 9 * s + j * .35 * s, .32 * s, .32 * s);
   }, { mat: { metalness: .85, roughness: .32 } });
@@ -155,7 +155,7 @@ export function ram(K){
   /* heat spreaders on both sides */
   const spread = K.print(13.2, 2.9, (x, w, h, sc) => { const gr = x.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#3a4048'); gr.addColorStop(1, '#24282e');
     x.fillStyle = gr; x.fillRect(0, 0, w, h); x.fillStyle = '#34d399'; x.fillRect(0, h * .12, w, .12 * sc);
-    x.fillStyle = '#d7dde3'; x.font = K.font(.5 * sc, 800); x.fillText('DDR5  ·  16 GB  ·  6000 MT/s', .6 * sc, 1.6 * sc);
+    x.fillStyle = '#d7dde3'; x.font = K.font(.5 * sc, 800); x.fillText('DDR5 · 16 GB · 6000 MT/s', .6 * sc, 1.6 * sc);
     x.fillStyle = '#8a939c'; x.font = K.font(.32 * sc, 600); x.fillText('CL30  1.35 V', .6 * sc, 2.2 * sc); }, { mat: { metalness: .75, roughness: .35 } });
   const sideM = K.metal(0x2c3138, .4);
   const plate = z => at(K.mesh(new T.BoxGeometry(13.2, 2.9, .12), [sideM, sideM, sideM, sideM, spread, spread]), 0, 1.85, z);
@@ -255,8 +255,8 @@ export function ssd(K){
   const dram = at(K.chip(.9, .12, 1.1, 'DRAM'), -.65, .14, 0);
   const nand = [.95, 2.75].map(x => at(K.chip(1.6, .14, 1.6, 'NAND\n1TB'), x, .15, 0));
   const sticker = at(box(6.4, .02, 1.9, K.print(6.4, 1.9, (x, w, h, sc) => { x.fillStyle = '#15171a'; x.fillRect(0, 0, w, h);
-    x.fillStyle = '#34d399'; x.fillRect(0, 0, .25 * sc, h); x.fillStyle = '#e7eef5'; x.font = K.font(.36 * sc, 800); x.fillText('NVMe SSD  1 TB', .5 * sc, .75 * sc);
-    x.fillStyle = '#93a3b4'; x.font = K.font(.22 * sc, 600); x.fillText('PCIe 4.0 x4  ·  M.2 2280', .5 * sc, 1.2 * sc); x.fillText('7000 MB/s', .5 * sc, 1.6 * sc); })), -.2, .245, 0);
+    x.fillStyle = '#34d399'; x.fillRect(0, 0, .25 * sc, h); x.fillStyle = '#e7eef5'; x.font = K.font(.36 * sc, 800); x.fillText('NVMe SSD 1 TB', .5 * sc, .75 * sc);
+    x.fillStyle = '#93a3b4'; x.font = K.font(.22 * sc, 600); x.fillText('PCIe 4.0 x4 · M.2 2280', .5 * sc, 1.2 * sc); x.fillText('7000 MB/s', .5 * sc, 1.6 * sc); })), -.2, .245, 0);
   K.ex(sticker, 0, 1.6, 0);
   K.label('ssd', sticker, 1.6, .02, -.4);
   K.label('m2-connector', pcb, -3.8, .75, -.1);
@@ -294,7 +294,7 @@ export function hdd(K, o = {}){
   const cover = at(K.mesh(new T.BoxGeometry(10.2, .15, 14.7), [cast, cast, K.print(10.2, 14.7, (x, w, h, sc) => {
     x.fillStyle = '#c4cad0'; x.fillRect(0, 0, w, h); x.fillStyle = '#f4f6f8'; x.fillRect(.8 * sc, 1.2 * sc, 8.6 * sc, 7.4 * sc);
     x.fillStyle = '#0f1a24'; x.font = K.font(.8 * sc, 800); x.fillText('HARD DRIVE', 1.3 * sc, 2.6 * sc);
-    x.font = K.font(.5 * sc, 600); x.fillText('4 TB  ·  7200 RPM  ·  SATA 6 Gb/s', 1.3 * sc, 3.6 * sc); x.fillText('3.5 inch  ·  256 MB cache', 1.3 * sc, 4.4 * sc);
+    x.font = K.font(.5 * sc, 600); x.fillText('4 TB · 7200 RPM · SATA 6 Gb/s', 1.3 * sc, 3.6 * sc); x.fillText('3,5 pollici · 256 MB di cache', 1.3 * sc, 4.4 * sc);
     for (let i = 0; i < 40; i++) x.fillRect(1.3 * sc + i * .17 * sc, 5.4 * sc, (i % 3 ? .06 : .11) * sc, 1.4 * sc);
     x.fillStyle = '#9aa2aa'; [[.6, .6], [9.6, .6], [.6, 14.1], [9.6, 14.1]].forEach(([a, b]) => { x.beginPath(); x.arc(a * sc, b * sc, .25 * sc, 0, 7); x.fill(); });
   }, { mat: { metalness: .5, roughness: .45 } }), cast, cast, cast]), 0, 2.58, 0);
@@ -333,7 +333,7 @@ export function psu(K, o = {}){
   const rearTex = K.print(W, H, (x, w, h, s) => { x.fillStyle = '#1c1f23'; x.fillRect(0, 0, w, h); x.fillStyle = '#060708';
     for (let j = 0; j < 14; j++) for (let i = 0; i < 26; i++){ const cx = (5.6 + i * .34 + (j % 2) * .17) * s, cy = (.8 + j * .5) * s; if (cx < (W - .5) * s) { x.beginPath();
       for (let k = 0; k < 6; k++) x.lineTo(cx + Math.cos(k * PI / 3) * .14 * s, cy + Math.sin(k * PI / 3) * .14 * s); x.fill(); } }
-    x.fillStyle = '#e7eef5'; x.font = K.font(.32 * s, 700); x.fillText('100-240V~  50/60Hz  8A', .6 * s, (H - .5) * s); }, { mat: { metalness: .6, roughness: .5 } });
+    x.fillStyle = '#e7eef5'; x.font = K.font(.32 * s, 700); x.fillText('100-240V~ 50/60Hz 8A', .6 * s, (H - .5) * s); }, { mat: { metalness: .6, roughness: .5 } });
   const rear = at(K.mesh(new T.BoxGeometry(W, H, .15), [caseM, caseM, caseM, caseM, rearTex, caseM]), 0, H / 2, D / 2 - .075);
   const socket = g(at(box(2.8, 1.8, .4, K.plastic(0x101113, .5), .15), 0, 0, 0), K.inst(new T.BoxGeometry(.2, .5, .1), K.plastic(0x000000), [[-.7, -.1, .2], [0, -.1, .2], [.7, -.1, .2]]));
   socket.position.set(-4.6, H / 2 - .6, D / 2 + .15);

@@ -1,7 +1,8 @@
 {
-  "name": "Inside the Computer",
-  "short_name": "Inside Computer",
-  "description": "An interactive guide to how a computer works, from the case down to logic gates, real chips and a working 8086.",
+  "name": "Dentro il computer",
+  "short_name": "Dentro il PC",
+  "lang": "it",
+  "description": "Guida interattiva al funzionamento del computer, dal case alle porte logiche, ai chip reali e a un emulatore 8086.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

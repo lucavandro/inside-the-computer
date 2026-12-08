@@ -21,18 +21,18 @@ const check = (ok, msg) => { if (!ok) { fails++; console.log('FAIL ' + msg); } }
 const expect = (text, want) => { const got = say(text); check(got === want, `${JSON.stringify(text)}\n     said: ${JSON.stringify(got)}\n     want: ${JSON.stringify(want)}`); };
 
 /* the cases that went wrong, and others like them */
-expect('Full **12 V, 5 V and 3.3 V** power flows in.', 'Full 12 volts, 5 volts and 3.3 volts power flows in.');
-expect('Reading back takes about **0.1 ms**. The controller spreads writes.', 'Reading back takes about 0.1 milliseconds. The controller spreads writes.');
-expect('through the gold contacts of the **M.2 connector**.', 'through the gold contacts of the M dot 2 connector.');
-expect('The VRM turns 12 V into about 1 V, for the CPU.', 'The VRM turns 12 volts into about 1 volt, for the CPU.');
-expect('the power supply sends **+5VSB** standby power, so', 'the power supply sends 5 volt standby power, so');
-expect('how far the mouse moved: **dx** and **dy**.', 'how far the mouse moved: D X and D Y.');
-expect('the fast **DRAM cache**, SRAM and VRAM chips', 'the fast D RAM cache, S RAM and V RAM chips');
-expect('over **PCIe**, the rear I/O ports, the **UEFI** firmware and the LED', 'over P C I Express, the rear I O ports, the U E F I firmware and the L E D');
-expect('hundreds of GB a second, sent as 0s and 1s.', 'hundreds of gigabytes a second, sent as zeros and ones.');
-expect('open the **Intel 8086**, or the 8088.', 'open the Intel 80 86, or the 80 88.');
-expect('pulls **PWR_SW#** low, then **PS_ON#**; then **PWR_OK**.', 'pulls power switch low, then P S on; then power OK.');
-expect('A 3.5 mm jack. USB 3.0 and PCIe 4.0 slots! Version 1.2? Yes.', 'A 3.5 millimetres jack. USB 3.0 and P C I Express 4.0 slots! Version 1.2? Yes.');
+expect('Arrivano le tensioni di **12 V, 5 V e 3,3 V**.', 'Arrivano le tensioni di 12 volt, 5 volt e 3,3 volt.');
+expect('La lettura richiede circa **0,1 ms**. Il controller distribuisce le scritture.', 'La lettura richiede circa 0,1 millisecondi. Il controller distribuisce le scritture.');
+expect('Attraverso i contatti del **connettore M.2**.', 'Attraverso i contatti del connettore M punto 2.');
+expect('Il VRM converte 12 V in circa 1 V per la CPU.', 'Il VRM converte 12 volt in circa 1 volt per la CPU.');
+expect('L’alimentatore fornisce **+5VSB** in standby.', 'L’alimentatore fornisce 5 volt di standby.');
+expect('Il mouse si sposta lungo **dx** e **dy**.', 'Il mouse si sposta lungo D X e D Y.');
+expect('La cache **DRAM** e i chip SRAM e VRAM.', 'La cache D RAM e i chip S RAM e V RAM.');
+expect('La porta **PCIe**, le porte I/O, il firmware **UEFI** e il LED', 'La porta P C I Express, le porte ingresso e uscita, il firmware U E F I e il L E D');
+expect('Centinaia di GB al secondo, come 0s e 1s.', 'Centinaia di gigabyte al secondo, come zeri e uno.');
+expect('Apri l’**Intel 8086** o l’8088.', 'Apri l’Intel 80 86 o l’80 88.');
+expect('Prima **PWR_SW#**, poi **PS_ON#** e infine **PWR_OK**.', 'Prima segnale del pulsante di accensione, poi P S on e infine alimentazione stabile.');
+expect('Un jack da 3,5 mm. USB 3.0 e PCIe 4.0! Versione 1.2? Sì.', 'Un jack da 3,5 millimetri. USB 3.0 e P C I Express 4.0! Versione 1.2? Sì.');
 /* a long text is still cut at the ends of sentences, never inside a number */
 const long = 'The first sentence talks about 3.3 volts and 0.1 milliseconds at some length, so that it is long. '.repeat(4).trim();
 const ps = SFX.pieces(long);
@@ -44,7 +44,8 @@ vm.runInContext(read('js/scenes/device-anims.js'), dctx, { filename: 'js/scenes/
 const { DEVICE_ANIMS } = vm.runInContext('({DEVICE_ANIMS})', dctx);
 const captions = [];
 for (const [k, a] of Object.entries(DEVICE_ANIMS)) a.steps.forEach((st, i) => captions.push([`${k} step ${i + 1}`, st.x]));
-[...read('js/engine.js').matchAll(/say: '((?:[^'\\]|\\.)*)'/g)].forEach((m, i) => captions.push([`power-on step ${i + 1}`, m[1]]));
+vm.runInContext(read('js/data/power-on.js'), dctx, { filename: 'js/data/power-on.js' });
+dctx.POWER_STEPS.forEach((step, i) => captions.push([`power-on step ${i + 1}`, step.say]));
 check(captions.length > 80, 'found the captions (' + captions.length + ')');
 for (const [where, text] of captions) {
   const ps = SFX.pieces(text), all = ps.join(' ');

@@ -18,20 +18,20 @@ SCENES.logic = () => {
     s += hot(id,[x,y,190,236], R(x,y,190,236,14,'m-panel') + wires + `<line class="ln" x1="${sym.o[0]}" y1="${sym.o[1]}" x2="${x+172}" y2="${sym.o[1]}"/>` + sym.svg +
       T(x+95,y+172,g,'t t-lg t-mid') + T(x+95,y+206,'Y = '+EXPR_SVG[g],'t t-sm t-mid t-mut'),{rx:18});
   });
-  s += `<g class="bg">${T(500,650,'Each bit of the ALU has gates like these working in parallel. Choose one to try it.','t t-sm t-mut t-mid')}</g>`;
+  s += `<g class="bg">${T(500,650,'Ogni parte dell\'ALU ha porte come questi che lavorano in parallelo. Scegliere uno per provarlo.','t t-sm t-mut t-mid')}</g>`;
   return {svg:s};
 };
 
 /* ---------------- Single gate ---------------- */
 SCENES.gate = (n) => {
   const g = n.gate, one = g === 'NOT', sym = gsym(g,400,262,2.2,3,1);
-  let s = `<g class="bg">${T(505,566,'Y = '+EXPR_SVG[g],'t t-expr t-mid')}${T(505,604,'Conceptual logic symbol (ANSI style)','t t-sm t-mut t-mid')}</g>`;
+  let s = `<g class="bg">${T(505,566,'Y = '+EXPR_SVG[g],'t t-expr t-mid')}${T(505,604,'Simbolo di logica concettuale (stile ANSI)','t t-sm t-mut t-mid')}</g>`;
   if (one) s += W([[168,350],sym.i],'a');
   else s += W([[168,250],[330,250],[330,sym.a[1]],sym.a],'a') + W([[168,450],[330,450],[330,sym.b[1]],sym.b],'b');
   s += W([sym.o,[808,350]],'y',1) + sym.svg;
   s += one ? sw(110,334,'a','A') : sw(110,234,'a','A') + sw(110,434,'b','B');
-  s += led(830,350,'y','Output Y',1);
-  s += n.chip ? chipHot(n.chip,720,572) : `<g class="bg">${T(890,590,'Real chip: 74LS266','t t-sm t-end')}${T(890,612,'details in the panel','t t-xs t-mut t-end')}</g>`;
+  s += led(830,350,'y','Uscita Y',1);
+  s += n.chip ? chipHot(n.chip,720,572) : `<g class="bg">${T(890,590,'Chip reale: 74LS266','t t-sm t-end')}${T(890,612,'dettagli nel pannello','t t-xs t-mut t-end')}</g>`;
   /* the drawing (switches, gate, formula, real chip) sits in the lower part of the usual 1000×700,
      so the view is moved down to centre it */
   return {svg:s, vb: [0, one ? 118 : 98, 1000, 700], init: el => bindSim(el, n.id, {a:0,b:0}, st => {
@@ -44,7 +44,7 @@ SCENES.gate = (n) => {
 SCENES.adder = (n) => {
   const x1 = gsym('XOR',300,146,1.2,2.5,1), a1 = gsym('AND',300,330,1.2,2.5,1),
         x2 = gsym('XOR',560,170,1.2,2.5,2), a2 = gsym('AND',560,450,1.2,2.5,2), o1 = gsym('OR',720,396,1.2,2.5,3);
-  let s = `<g class="bg">${T(360,118,'delay 1','t t-xs t-mut t-mid')}${T(620,118,'delay 2','t t-xs t-mut t-mid')}${T(780,118,'delay 3','t t-xs t-mut t-mid')}
+  let s = `<g class="bg">${T(360,118,'ritardo 1','t t-xs t-mut t-mid')}${T(620,118,'ritardo 2','t t-xs t-mut t-mid')}${T(780,118,'ritardo 3','t t-xs t-mut t-mid')}
     <path class="ln-dash" d="M490 104V560M700 104V380" style="opacity:.5"/></g>`;
   s += W([[148,170],x1.a],'a') + W([[225,170],[225,a1.a[1]],a1.a],'a') + J(225,170,'a');
   s += W([[148,218],x1.b],'b') + W([[255,218],[255,a1.b[1]],a1.b],'b') + J(255,218,'b');
@@ -54,16 +54,16 @@ SCENES.adder = (n) => {
   s += W([x2.o,[878,x2.o[1]]],'s',2) + W([o1.o,[878,o1.o[1]]],'co',3);
   s += x1.svg + x2.svg + a1.svg + a2.svg + o1.svg;
   s += `<g class="bg">${T(360,260,'XOR','t t-xs t-mut t-mid')}${T(620,284,'XOR','t t-xs t-mut t-mid')}${T(355,444,'AND','t t-xs t-mut t-mid')}${T(615,564,'AND','t t-xs t-mut t-mid')}${T(780,510,'OR','t t-xs t-mut t-mid')}
-    ${T(90,604,'','t t-lg','data-txt="sum" data-d="3"')}${T(90,636,'Sum = A ⊕ B ⊕ C<tspan class="t-xs" dy="4">in</tspan>','t t-sm t-mut')}${T(90,662,'Carry out = A·B + C<tspan class="t-xs" dy="4">in</tspan><tspan dy="-4">·(A ⊕ B)</tspan>','t t-sm t-mut')}</g>`;
+    ${T(90,604,'','t t-lg','data-txt="sum" data-d="3"')}${T(90,636,'Somma = A ⊕ B ⊕ C<tspan class="t-xs" dy="4">in</tspan>','t t-sm t-mut')}${T(90,662,'Riporto = A·B + C<tspan class="t-xs" dy="4">in</tspan><tspan dy="-4">·(A ⊕ B)</tspan>','t t-sm t-mut')}</g>`;
   s += sw(90,154,'a','A') + sw(90,202,'b','B') + sw(90,506,'c','C','in');
-  s += led(900,x2.o[1],'s','Sum',2) + led(900,o1.o[1],'co','Carry out',3);
-  s += btnS(806,66,160,40,'Slow motion','id="slow-btn" aria-pressed="false"');
+  s += led(900,x2.o[1],'s','Somma',2) + led(900,o1.o[1],'co','Riporto in uscita',3);
+  s += btnS(806,66,160,40,'Movimento lento','id="slow-btn" aria-pressed="false"');
   s += chipHot('ic-74283',720,578);
   return {svg:s, init: el => {
     const sim = bindSim(el, n.id, {a:1,b:1,c:0,slow:0}, st => {
       const x = st.a^st.b, p = st.a&st.b, q = x&st.c, sm = x^st.c, co = p|q;
       return {a:st.a,b:st.b,c:st.c,x,p,q,s:sm,co,key:`${st.a}${st.b}${st.c}`,
-        sum:`${st.a} + ${st.b} + ${st.c} = ${co}${sm}<tspan class="t-sm" dy="5">two</tspan><tspan class="t-sm t-mut" dy="-5">  (${st.a+st.b+st.c} in decimal)</tspan>`};
+        sum:`${st.a} + ${st.b} + ${st.c} = ${co}${sm}<tspan class="t-sm" dy="5">due</tspan><tspan class="t-sm t-mut" dy="-5">  (${st.a+st.b+st.c} in decimale)</tspan>`};
     }, {step: st => st.slow ? 650 : GATE_STEP, after: (sig, st) => { const b = el.querySelector('#slow-btn'); b.classList.toggle('on', !!st.slow); b.setAttribute('aria-pressed', st.slow ? 'true' : 'false'); }});
     onPress(el.querySelector('#slow-btn'), () => { sim.st.slow ^= 1; sim.upd(true); });
   }};
@@ -91,17 +91,17 @@ SCENES.mux = (n) => {
   s += W([[xR,oY],[690,oY]],'y');
   s += `${P(path,'m-acc-soft','data-act="mux"')}${T(430,oY - 8,'&#8805;1','sig t-mid')}${T(430,oY + 16,'MUX','t t-xs t-mut t-mid')}`;
   rowY.forEach((y,i) => s += T(xL + 16, y + 5, i, 't t-sm t-mut'));
-  s += `<g class="bg">${T(88,110,'Inputs','t t-sm t-mut')}${T((selX[0]+selX[1])/2,578,'Select','t t-sm t-mut t-mid')}
-    ${T(90,656,'','t t-lg','data-txt="msg"')}${T(90,36,'A 4-to-1 mux: two select bits, a, b, choose which of D0–D3 reaches Y.','t t-sm t-mut')}</g>`;
+  s += `<g class="bg">${T(88,110,'Ingressi','t t-sm t-mut')}${T((selX[0]+selX[1])/2,578,'Seleziona','t t-sm t-mut t-mid')}
+    ${T(90,656,'','t t-lg','data-txt="msg"')}${T(90,36,'Mux 4 a 1: i bit a e b scelgono quale ingresso tra D0 e D3 raggiunge Y.','t t-sm t-mut')}</g>`;
   s += sw(48,rowY[0]-16,'d0','D','0') + sw(48,rowY[1]-16,'d1','D','1') + sw(48,rowY[2]-16,'d2','D','2') + sw(48,rowY[3]-16,'d3','D','3');
   s += sw(swX[0],610,'s0','a','',false) + sw(swX[1],610,'s1','b','',false);
   s += T(selX[0],602,'a','t t-sm t-mid') + T(selX[1],602,'b','t t-sm t-mid');
-  s += led(690,oY,'y','Output Y');
+  s += led(690,oY,'y','Uscita Y');
   s += chipHot('ic-74157',700,90);
   return {svg:s, vb:[900,700], init: el => bindSim(el, n.id, {d0:1,d1:0,d2:0,d3:1,s0:0,s1:0}, st => {
     const idx = st.s1*2 + st.s0, y = st['d'+idx];
     return {d0:st.d0,d1:st.d1,d2:st.d2,d3:st.d3,s0:st.s0,s1:st.s1,y,key:`${st.s1}${st.s0}`,
-      msg:`a b = ${st.s0}${st.s1}, so Y follows D${idx}`};
+      msg:`a b = ${st.s0}${st.s1}, così Y segue D${idx}`};
   })};
 };
 
@@ -124,8 +124,8 @@ SCENES.mux8 = (n) => {
   s += W([[selX[0],820],[selX[0],selT(selX[0])]],'a') + W([[selX[1],820],[selX[1],selT(selX[1])]],'b') + W([[selX[2],820],[selX[2],selT(selX[2])]],'c');
   s += `<path class="bus86" data-s="y" d="M${xR} ${oY}H770"/>`;
   s += `${P(path,'m-acc-soft','data-act="mux"')}${T(465,oY - 8,'&#8805;1','sig t-mid')}${T(465,oY + 16,'8-TO-1','t t-xs t-mut t-mid')}`;
-  s += `<g class="bg">${T(150,90,'Inputs · 16 bits each','t t-sm t-mut t-end')}${T((selX[0]+selX[1]+selX[2])/3,798,'Select','t t-sm t-mut t-mid')}${T(770,oY + 30,'Output Y · 16 bits','t t-sm t-mut')}
-    ${T(90,896,'','t t-lg','data-txt="msg"')}${T(90,36,'The 8086 ALU’s mux: three select bits, a, b, c, choose which of 8 unit results (16 bits each) reaches Y.','t t-sm t-mut')}</g>`;
+  s += `<g class="bg">${T(150,90,'Ingressi · 16 bit ciascuno','t t-sm t-mut t-end')}${T((selX[0]+selX[1]+selX[2])/3,798,'Seleziona','t t-sm t-mut t-mid')}${T(770,oY + 30,'Uscita Y · 16 bit','t t-sm t-mut')}
+    ${T(90,896,'','t t-lg','data-txt="msg"')}${T(90,36,'Mux dell’ALU 8086: i bit a, b e c selezionano uno degli 8 risultati a 16 bit per l’uscita Y.','t t-sm t-mut')}</g>`;
   s += T(790,oY - 10,'','val t-mid','data-txt="yhex"');
   s += sw(swX[0],820,'a','a','',false) + sw(swX[1],820,'b','b','',false) + sw(swX[2],820,'c','c','',false);
   s += T(selX[0],812,'a','t t-sm t-mid') + T(selX[1],812,'b','t t-sm t-mid') + T(selX[2],812,'c','t t-sm t-mid');
@@ -136,7 +136,7 @@ SCENES.mux8 = (n) => {
     sig.y = true;
     const hex = I8086.hex(MUX8_DEMO[idx], 4) + 'h';
     sig.yhex = hex;
-    sig.msg = `c b a = ${st.c}${st.b}${st.a}, so Y follows ${ALU86_UNITS[idx][1]} (${hex})`;
+    sig.msg = `c b a = ${st.c}${st.b}${st.a}, così Y segue ${ALU86_UNITS[idx][1]} (${hex})`;
     return sig;
   })};
 };

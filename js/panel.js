@@ -5,8 +5,8 @@
    can use exactly the same code to pre-render every page.
    `href(id)` must return the URL for a part.
    ========================================================== */
-var ACCURACY = 'Modern CPUs do not contain 74xx chips. Their gates are transistors only a few nanometres wide, etched directly into the silicon die, with billions on one chip. A 74-series chip shows the same logic at a size you can hold and wire up yourself.';
-var SITE_NAME = 'Inside the Computer';
+var ACCURACY = 'Nelle CPU moderne le porte logiche sono realizzate con transistor larghi pochi nanometri, incisi direttamente nel die di silicio. In un singolo chip ce ne sono miliardi. I chip della serie 74 riproducono la stessa logica in componenti che puoi maneggiare e collegare.';
+var SITE_NAME = 'Dentro il computer';
 
 function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 function plain(s){ return String(s).replace(/<[^>]+>/g,''); }
@@ -15,14 +15,14 @@ function link(href, id, cls, inner){ return '<a class="' + cls + '" href="' + hr
 function pwControls(run){
   var svg = function(inner, cls){ return '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"' + (cls ? ' class="' + cls + '"' : '') + '>' + inner + '</svg>'; };
   var ic = function(act, label, inner, dis){ return '<button type="button" class="pw-btn pw-ic" data-pw="' + act + '" aria-label="' + label + '" title="' + label + '"' + (dis ? ' disabled' : '') + '>' + inner + '</button>'; };
-  return '<div class="pw-ctrl">' + (run ? '<button type="button" class="pw-btn pw-run" data-pw="run">Power on</button>' : '') +
-    ic('back', 'Previous step', svg('<rect x="3" y="3" width="2" height="10"/><path d="M13 3 6 8l7 5z"/>'), true) +
-    ic('pause', 'Pause', svg('<rect x="4" y="3" width="3" height="10"/><rect x="9" y="3" width="3" height="10"/>', 'i-pause') + svg('<path d="M5 3l8 5-8 5z"/>', 'i-play'), true) +
-    ic('step', 'Next step', svg('<path d="M3 3l7 5-7 5z"/><rect x="11" y="3" width="2" height="10"/>')) +
-    '<button type="button" class="pw-btn pw-ic sfx-btn" data-sfx="toggle" aria-label="Sound on or off" title="Sound on or off"></button></div>';   /* icon filled in by sfx.js */
+  return '<div class="pw-ctrl">' + (run ? '<button type="button" class="pw-btn pw-run" data-pw="run">Accendi</button>' : '') +
+    ic('back', 'Passo precedente', svg('<rect x="3" y="3" width="2" height="10"/><path d="M13 3 6 8l7 5z"/>'), true) +
+    ic('pause', 'Metti in pausa', svg('<rect x="4" y="3" width="3" height="10"/><rect x="9" y="3" width="3" height="10"/>', 'i-pause') + svg('<path d="M5 3l8 5-8 5z"/>', 'i-play'), true) +
+    ic('step', 'Passo successivo', svg('<path d="M3 3l7 5-7 5z"/><rect x="11" y="3" width="2" height="10"/>')) +
+    '<button type="button" class="pw-btn pw-ic sfx-btn" data-sfx="toggle" aria-label="Attiva o disattiva l’audio" title="Attiva o disattiva l’audio"></button></div>';   /* icon filled in by sfx.js */
 }
 /* what the two dot colours mean in the power-on walkthrough */
-function pwKey(){ return '<div class="pw-key"><i class="k-pow"></i>Power<i class="k-sig"></i>Signals and data</div>'; }
+function pwKey(){ return '<div class="pw-key"><i class="k-pow"></i>Potenza<i class="k-sig"></i>Segnali e dati</div>'; }
 function sec(t, h){ return h ? '<section class="p-sec"><h3>' + t + '</h3>' + h + '</section>' : ''; }
 /* "Learn more": a video and/or an article that explains this part (data/learn.js).
    Each entry is ['v', title, channel, YouTube id, length] or ['w', Wikipedia article title].
@@ -39,47 +39,49 @@ function thumb(id){
 /* Videos whose owners don't allow them to be played on other websites (YouTube's embed check
    answers 401): these stay ordinary links that open YouTube. Checked for every video on 2026-09-28. */
 var NO_EMBED = {'bwRe7JxuNHw': 1};
-function learnItems(id){
+function learnItems(id, ebook){
   var L = typeof LEARN !== 'undefined' && LEARN[id];
   if (!L || !L.length) return '';
   return L.map(function(l){
     var isVideo = l[0] === 'v';
     /* a video plays in a window on this page (engine.js); the link still works without JavaScript */
-    if (isVideo && !NO_EMBED[l[3]]){
+    if (isVideo && !ebook && !NO_EMBED[l[3]]){
       return '<li><a class="lk lk-v" href="https://www.youtube.com/watch?v=' + l[3] + '" target="_blank" rel="noopener noreferrer" data-yt="' + l[3] + '"' +
         ' data-yt-title="' + escapeHtml(l[1]) + '" data-yt-by="' + escapeHtml(l[2]) + '">' +
         thumb(l[3]) +
         '<span class="lk-t">' + escapeHtml(l[1]) + '<em>Video · ' + escapeHtml(l[2]) + (l[4] ? ' · ' + l[4] : '') + '</em></span>' +
-        '<span class="sr-only"> (plays in a window on this page)</span></a></li>';
+        '<span class="sr-only"> (si riproduce in una finestra su questa pagina)</span></a></li>';
     }
     var url = isVideo ? 'https://www.youtube.com/watch?v=' + l[3]
       : 'https://en.wikipedia.org/wiki/' + encodeURIComponent(l[1].replace(/ /g, '_')).replace(/%28/g, '(').replace(/%29/g, ')');
-    var title = isVideo ? l[1] : l[1];
-    var meta = isVideo ? 'Video on YouTube · ' + escapeHtml(l[2]) + (l[4] ? ' · ' + l[4] : '') : 'Article on Wikipedia';
+    var title = isVideo ? l[1] : l[2] || l[1];
+    var meta = isVideo ? 'Video su YouTube · ' + escapeHtml(l[2]) + (l[4] ? ' · ' + l[4] : '') : 'Voce di Wikipedia · in inglese';
+    if (ebook) return '<li><a href="' + url + '">' + escapeHtml(title) + '</a> <small>' + meta + '</small></li>';
     return '<li><a class="lk ' + (isVideo ? 'lk-v' : 'lk-w') + '" href="' + url + '" target="_blank" rel="noopener noreferrer">' +
       (isVideo ? thumb(l[3]) : '<span class="lk-ic" aria-hidden="true">' + PAGE_ICON + '</span>') +
       '<span class="lk-t">' + escapeHtml(title) + '<em>' + meta + '</em></span>' + OPEN_ICON +
-      '<span class="sr-only"> (opens in a new tab)</span></a></li>';
+      '<span class="sr-only"> (si apre in una nuova scheda)</span></a></li>';
   }).join('');
 }
-function learnHTML(id){
-  var items = learnItems(id);
-  return items ? sec('Learn more', '<ul class="learn">' + items + '</ul><p class="note learn-note">Videos play here, from YouTube; articles open Wikipedia in a new tab.</p>') : '';
+function learnHTML(id, ebook){
+  var items = learnItems(id, ebook);
+  if (ebook) return items ? sec('Approfondisci', '<ul class="ebook-sources">' + items + '</ul>') : '';
+  return items ? sec('Approfondisci', '<ul class="learn">' + items + '</ul><p class="note learn-note">I video di YouTube si riproducono qui. Le voci di Wikipedia si aprono in un’altra scheda.</p>') : '';
 }
 
 function metaTitle(id){
   var n = N[id];
-  return id === 'computer' ? 'Inside the Computer: Interactive Explorer from PC Parts to Logic Gates'
+  return id === 'computer' ? 'Dentro il computer: esplora i componenti del PC e le porte logiche'
     : n.name + ': ' + plain(n.short).replace(/\.$/,'') + ' | ' + SITE_NAME;
 }
 function metaDesc(id){
   var n = N[id];
-  if (id === 'computer') return 'Explore a computer layer by layer. Zoom from the case into the CPU, ALU, adders and logic gates, down to real 74xx logic chips, with truth tables and real hardware examples.';
+  if (id === 'computer') return 'Esplora un computer a più livelli, dal case alla CPU, all’ALU, ai sommatori e alle porte logiche, fino ai chip 74xx. Usa le tabelle di verità e gli esempi di hardware reale.';
   var s = plain(n.short + ' ' + n.what);
   return s.length > 158 ? s.slice(0,157).replace(/\s+\S*$/,'') + '…' : s;
 }
 
-var DATASHEET = 'Pin diagrams follow the classic manufacturer datasheets, and the inside views are simplified block diagrams. Always check the datasheet for your exact part before wiring a circuit.';
+var DATASHEET = 'Le piedinature seguono le schede tecniche dei produttori. Le viste interne sono schemi a blocchi semplificati. Prima di cablare un circuito, consulta la scheda tecnica del componente esatto.';
 function miniDip(pins, to220){
   if (to220) return '<svg viewBox="0 0 92 52" aria-hidden="true"><rect x="30" y="2" width="32" height="12" rx="2" fill="var(--i-metal)"/><rect x="28" y="10" width="36" height="24" rx="3" fill="var(--i-chip)"/>' +
     [36,46,56].map(function(x){ return '<rect x="'+(x-2)+'" y="34" width="4" height="16" rx="1" fill="var(--i-metal)"/>'; }).join('') + '</svg>';
@@ -89,7 +91,7 @@ function miniDip(pins, to220){
 }
 function icCard(id, href){
   var c = CHIPS[id], pins = c.labels.length, pkg = c.pkg || ('DIP-' + pins);
-  return link(href, id, 'ic-card', miniDip(pins, c.to220) + '<div><b>' + c.part + '</b><span>' + c.desc + (c.gate && c.gate !== 'NOT' ? ' gates' : '') + ' · ' + pkg + '</span><em>' + (c.inside ? 'Pinout and inside view' : 'View the pinout') + '</em></div>');
+  return link(href, id, 'ic-card', miniDip(pins, c.to220) + '<div><b>' + c.part + '</b><span>' + c.desc + ' · ' + pkg + '</span><em>' + (c.inside ? 'Piedinatura e vista interna' : 'Mostra la piedinatura') + '</em></div>');
 }
 function truthTable(n){
   var g = n.gate, one = g === 'NOT', rows = one ? [[0],[1]] : [[0,0],[0,1],[1,0],[1,1]];
@@ -102,7 +104,7 @@ function adderTable(){
   var rows = '';
   for (var i=0;i<8;i++){ var a=i>>2&1, b=i>>1&1, c=i&1, t=a+b+c;
     rows += '<tr data-row="'+a+b+c+'"><td>'+a+'</td><td>'+b+'</td><td>'+c+'</td><td class="out'+(t&1?' one':'')+'">'+(t&1)+'</td><td class="'+(t>>1?'one':'')+'">'+(t>>1)+'</td></tr>'; }
-  return '<table class="tt"><thead><tr><th>A</th><th>B</th><th>C<sub>in</sub></th><th class="out">Sum</th><th>C<sub>out</sub></th></tr></thead><tbody>' + rows + '</tbody></table>';
+  return '<table class="tt"><thead><tr><th>A</th><th>B</th><th>C<sub>in</sub></th><th class="out">Somma</th><th>C<sub>out</sub></th></tr></thead><tbody>' + rows + '</tbody></table>';
 }
 
 /* Most levels share one name (LEVELS[n.level]), but a node can set its own
@@ -111,25 +113,25 @@ function adderTable(){
    or adder is, even though they sit at the same depth in the tree. */
 function levelName(n){ return n.levelLabel || LEVELS[n.level]; }
 function detailsHeadHTML(n){
-  return '<div class="dp-head"><p class="dp-lvl">Level ' + n.level + ': ' + levelName(n) + '</p>' +
+  return '<div class="dp-head"><p class="dp-lvl">Livello ' + n.level + ': ' + levelName(n) + '</p>' +
     '<h4 class="dp-title">' + n.name + '</h4></div>';
 }
 function detailsHTML(n){
   return detailsHeadHTML(n) +
     '<div class="dp-scroll">' + photoStrip(n) + '<p class="dp-short">' + n.short + '</p>' +
     '<div class="dp-body"><p>' + n.does + '</p></div>' +
-    '<p class="dp-hint">' + (n.scene ? icon('zoom') + '<b>Click to go inside</b>' : '<b>Click for the full details</b>') + '<span>Right-click for more options</span></p></div>';
+    '<p class="dp-hint">' + (n.scene ? icon('zoom') + '<b>Clicca per entrare</b>' : '<b>Clicca per i dettagli completi</b>') + '<span>Fare clic con il pulsante destro del mouse per ulteriori opzioni</span></p></div>';
 }
 function detailsFullHTML(n){
   var h = '<p>' + n.what + '</p><p>' + n.does + '</p><p>' + n.why + '</p>';
   if (n.specs.length) h += '<dl class="dp-specs">' + n.specs.map(function(s){ return '<dt>' + s[0] + '</dt><dd>' + s[1] + '</dd>'; }).join('') + '</dl>';
-  if (n.fact) h += '<p class="dp-fact"><b>Fun fact.</b> ' + n.fact + '</p>';
+  if (n.fact) h += '<p class="dp-fact"><b>Curiosità.</b> ' + n.fact + '</p>';
   var learn = learnItems(n.id);
-  if (learn) h += '<p class="dp-learn-h"><b>Learn more</b></p><ul class="learn">' + learn + '</ul>';
+  if (learn) h += '<p class="dp-learn-h"><b>Approfondisci</b></p><ul class="learn">' + learn + '</ul>';
   return h;
 }
 function detailsExamplesHTML(n){
-  if (!n.ex.length) return '<p class="dp-empty">No real-life examples listed.</p>';
+  if (!n.ex.length) return '<p class="dp-empty">Nessun esempio di vita reale elencato.</p>';
   return '<ul class="ex">' + n.ex.map(function(e){ return '<li><b>' + e[0] + '</b><span>' + e[1] + '</span></li>'; }).join('') + '</ul>';
 }
 /* The right-click action card: concise text plus buttons that reveal one
@@ -137,18 +139,18 @@ function detailsExamplesHTML(n){
 function actionCardHTML(n){
   var h = detailsHeadHTML(n) +
     '<div class="dp-scroll">' + photoStrip(n) + '<p class="dp-short">' + n.short + '</p>' +
-    '<div class="dp-actions"><button type="button" class="dp-act" data-act="full">Details</button>';
+    '<div class="dp-actions"><button type="button" class="dp-act" data-act="full">Dettagli</button>';
   /* "Inside" only makes sense when going there actually shows something new:
      a part with its own dedicated diagram (n.scene) -- including every real
      IC chip, which all have scene:'ic'. A part whose only "child" is a real
      chip it happens to be built from (e.g. Clock -> the NE555) has no
      diagram of its own, so the button would just re-focus the same box you
      already clicked -- not worth offering. */
-  if (n.scene) h += '<button type="button" class="dp-act" data-act="inside">Inside</button>';
-  if (n.ex.length) h += '<button type="button" class="dp-act" data-act="examples">Examples</button>';
-  if (n.id === 'webcam') h += '<button type="button" class="dp-act" data-act="try">Try camera</button>';
-  else if (n.id === 'mic') h += '<button type="button" class="dp-act" data-act="try">Try mic</button>';
-  else if (n.id === 'power-button') h += '<button type="button" class="dp-act" data-act="try">Power on</button>';
+  if (n.scene) h += '<button type="button" class="dp-act" data-act="inside">Esplora</button>';
+  if (n.ex.length) h += '<button type="button" class="dp-act" data-act="examples">Esempi</button>';
+  if (n.id === 'webcam') h += '<button type="button" class="dp-act" data-act="try">Prova la fotocamera</button>';
+  else if (n.id === 'mic') h += '<button type="button" class="dp-act" data-act="try">Prova a fare il microfono</button>';
+  else if (n.id === 'power-button') h += '<button type="button" class="dp-act" data-act="try">Accendi</button>';
   h += '</div><div class="dp-section"></div></div>';
   return h;
 }
@@ -172,22 +174,22 @@ function icon(name, cls){ return '<svg class="' + (cls || 'ico') + '" viewBox="0
 function photoBase(href){ return href ? href('computer').replace(/index\.html$/, '') + 'img/photos/' : (typeof PHOTO_BASE !== 'undefined' ? PHOTO_BASE : 'img/photos/'); }
 function photosFor(id){ return typeof PHOTOS !== 'undefined' && PHOTOS[id] ? PHOTOS[id] : null; }
 function photoCredit(p){
-  return 'Photo: ' + esc(p[4]) + ', ' + (p[6] ? '<a href="' + p[6] + '" target="_blank" rel="noopener">' + p[5] + '</a>' : p[5]) +
+  return 'Foto: ' + esc(p[4]) + ', ' + (p[6] ? '<a href="' + p[6] + '" target="_blank" rel="noopener">' + p[5] + '</a>' : p[5]) +
     ', <a href="' + p[7] + '" target="_blank" rel="noopener">Wikimedia Commons</a>';
 }
 function photosHTML(id, href){
   var ps = photosFor(id); if (!ps) return '';
   var base = photoBase(href), p = ps[0];
-  return '<figure class="ph"><button type="button" class="ph-main" data-photo="' + id + '" data-i="0" aria-label="See the real photos of the ' + esc(N[id].name) + '">' +
+  return '<figure class="ph"><button type="button" class="ph-main" data-photo="' + id + '" data-i="0" aria-label="Mostra le foto di ' + esc(N[id].name) + '">' +
       '<img src="' + base + p[0] + '" width="' + p[1] + '" height="' + p[2] + '" alt="' + esc(p[3]) + '" loading="lazy" decoding="async">' +
-      '<span class="ph-tag">' + icon('camera') + 'Real photo' + (ps.length > 1 ? 's · ' + ps.length : '') + '</span></button>' +
+      '<span class="ph-tag">' + icon('camera') + (ps.length > 1 ? 'Foto reali · ' + ps.length : 'Foto reale') + '</span></button>' +
     (ps.length > 1 ? '<div class="ph-row">' + ps.slice(1).map(function(q, i){
-      return '<button type="button" class="ph-th" data-photo="' + id + '" data-i="' + (i + 1) + '" aria-label="Photo ' + (i + 2) + ': ' + esc(q[3]) + '"><img src="' + base + q[0] + '" alt="" loading="lazy" decoding="async"></button>'; }).join('') + '</div>' : '') +
+      return '<button type="button" class="ph-th" data-photo="' + id + '" data-i="' + (i + 1) + '" aria-label="Foto ' + (i + 2) + ': ' + esc(q[3]) + '"><img src="' + base + q[0] + '" alt="" loading="lazy" decoding="async"></button>'; }).join('') + '</div>' : '') +
     '<figcaption>' + p[3] + '<span class="ph-by">' + photoCredit(p) + '</span></figcaption></figure>';
 }
 function photoStrip(n){
   var ps = photosFor(n.id); if (!ps) return '';
-  return '<button type="button" class="dp-photo" data-photo="' + n.id + '" data-i="0" aria-label="See the real photos"><img src="' + photoBase() + ps[0][0] + '" alt="" decoding="async"><span>' + icon('camera') + 'Real photo</span></button>';
+  return '<button type="button" class="dp-photo" data-photo="' + n.id + '" data-i="0" aria-label="Vedi le foto reali"><img src="' + photoBase() + ps[0][0] + '" alt="" decoding="async"><span>' + icon('camera') + 'Foto reale</span></button>';
 }
 
 /* The home page's "start here" card: what the site is, what to do, and the way down
@@ -198,18 +200,18 @@ function welcomeHTML(href){
   var chips = ORDER.filter(function(c){ return N[c].ic; }).length;
   var steps = JOURNEY.filter(function(c){ return N[c]; }).map(function(c, i){
     return '<li style="--c:var(--lv-' + N[c].level + ')">' + link(href, c, 'wl-step' + (i ? '' : ' here'),
-      '<i>' + icon(JOURNEY_ICON[c]) + '</i><b>' + N[c].name + '</b><small>' + (i ? 'Level ' + N[c].level : 'You are here') + '</small>') + '</li>'; }).join('');
-  return '<section class="welcome" aria-label="Start here">' +
-    '<p class="wl-eyebrow">Interactive · free · no sign-up</p>' +
-    '<p class="wl-title">Open up a real computer and zoom inside, all the way down to a single chip</p>' +
-    '<p class="wl-sub"><b>Every part in the picture is clickable.</b> Click one to go inside it, then keep going: ' +
-    '5 levels deep, ' + ORDER.length + ' parts, ' + chips + ' real chips and a working Intel 8086.</p>' +
+      '<i>' + icon(JOURNEY_ICON[c]) + '</i><b>' + N[c].name + '</b><small>' + (i ? 'Livello ' + N[c].level : 'Tu sei qui') + '</small>') + '</li>'; }).join('');
+  return '<section class="welcome" aria-label="Inizia qui">' +
+    '<p class="wl-eyebrow">Interattivo · libero · nessun segnale</p>' +
+    '<p class="wl-title">Aprire un vero computer e zoom all\'interno, fino a un singolo chip</p>' +
+    '<p class="wl-sub"><b>Ogni parte dell\'immagine è cliccabile.</b> Fare clic su uno per entrare in esso, quindi continuare a andare: ' +
+    '5 livelli, ' + ORDER.length + ' componenti, ' + chips + ' chip reali e una Intel 8086 funzionante.</p>' +
     '<div class="wl-acts">' +
-      '<button type="button" class="btn btn-p wl-go" data-guide="tour"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M6 4.2v11.6a.6.6 0 0 0 .9.5l9-5.8a.6.6 0 0 0 0-1L6.9 3.7a.6.6 0 0 0-.9.5Z"/></svg>Take the 30-second tour</button>' +
-      '<button type="button" class="btn" data-guide="power"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 2.8v6.4M6 5.3a6.2 6.2 0 1 0 8 0"/></svg>Watch it boot</button>' +
-      link(href, 'i8086', 'btn', '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="10" height="10" rx="1.5"/><path d="M8 2.5V5M12 2.5V5M8 15v2.5M12 15v2.5M2.5 8H5M2.5 12H5M15 8h2.5M15 12h2.5"/></svg>Run real 8086 code') +
+      '<button type="button" class="btn btn-p wl-go" data-guide="tour"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M6 4.2v11.6a.6.6 0 0 0 .9.5l9-5.8a.6.6 0 0 0 0-1L6.9 3.7a.6.6 0 0 0-.9.5Z"/></svg>Avvia la visita guidata di 30 secondi</button>' +
+      '<button type="button" class="btn" data-guide="power"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 2.8v6.4M6 5.3a6.2 6.2 0 1 0 8 0"/></svg>Guarda il boot</button>' +
+      link(href, 'i8086', 'btn', '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="10" height="10" rx="1.5"/><path d="M8 2.5V5M12 2.5V5M8 15v2.5M12 15v2.5M2.5 8H5M2.5 12H5M15 8h2.5M15 12h2.5"/></svg>Esegui codice 8086') +
     '</div>' +
-    '<p class="wl-path-h">The way down: each click zooms one level deeper</p><ol class="wl-path">' + steps + '</ol>' +
+    '<p class="wl-path-h">Il percorso dal computer al singolo chip</p><ol class="wl-path">' + steps + '</ol>' +
   '</section>';
 }
 /* "Go inside": the parts you can click in this part's own picture, near the top of the panel */
@@ -218,69 +220,73 @@ function goInsideHTML(n, href){
   var kids = n.children.filter(function(c){ return !N[c].ic; });
   if (!kids.length) return '';
   var more = kids.length - 4;
-  return '<div class="go-in"><p><b>' + (n.scene === 'ic' ? 'Look closer:' : 'Go deeper:') + '</b> click a part in the picture, or start with</p><div class="chips">' +
+  return '<div class="go-in"><p><b>' + (n.scene === 'ic' ? 'Guarda più da vicino:' : 'Vai più a fondo:') + '</b> fare clic su una parte nell\'immagine, o iniziare con</p><div class="chips">' +
     kids.slice(0, 4).map(function(c){ return link(href, c, 'chip', '<i></i>' + N[c].name); }).join('') +
-    (more > 0 ? '<span class="go-more">+' + more + ' more</span>' : '') + '</div></div>';
+    (more > 0 ? '<span class="go-more">+' + more + ' di più</span>' : '') + '</div></div>';
 }
 function panelHTML(id, href){
   var n = N[id];
   var h = (id === 'computer' ? welcomeHTML(href) : '') +
-    '<p class="p-level">Level ' + n.level + ': ' + levelName(n) + '</p><h1 class="p-title">' + n.name + '</h1><p class="p-short">' + n.short + '</p>' + goInsideHTML(n, href);
-  if (n.device) h += '<span class="p-badge"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="5" fill="var(--' + (n.device === 'input' ? 'accent' : 'out') + ')"/></svg>' + (n.device === 'input' ? 'Input device' : 'Output device') + '</span>';
+    '<p class="p-level">Livello ' + n.level + ': ' + levelName(n) + '</p><h1 class="p-title">' + n.name + '</h1><p class="p-short">' + n.short + '</p>' + goInsideHTML(n, href);
+  if (n.device) h += '<span class="p-badge"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="5" fill="var(--' + (n.device === 'input' ? 'accent' : 'out') + ')"/></svg>' + (n.device === 'input' ? 'Dispositivo di ingresso' : 'Dispositivo di uscita') + '</span>';
   h += photosHTML(id, href);
-  h += sec('What is it?', '<p>' + n.what + '</p>');
-  h += sec('What does it do?', '<p>' + n.does + '</p>');
-  h += sec('Why it matters', '<p>' + n.why + '</p>');
+  return h + componentSectionsHTML(n, href);
+}
+function componentSectionsHTML(n, href, ebook){
+  var id = n.id, h = '';
+  h += sec('Che cos’è?', '<p>' + n.what + '</p>');
+  h += sec('Che cosa fa?', '<p>' + n.does + '</p>');
+  h += sec('Perché è importante', '<p>' + n.why + '</p>');
   /* the power-on walkthrough plays on the whole computer's diagram, so its steps collect on the Computer page;
      the power button's own page (its inside view, with its own "How it works") links to it */
-  if (n.id === 'computer') h += '<section class="p-sec pw-sec"><div class="pw-head"><h3>Power-on steps</h3>' + pwControls(true) + '</div>' +
-    '<p class="pw-hint">Press the power button in the diagram, or use these controls.</p>' + pwKey() + '<ol class="pw-log" data-pw-log aria-live="polite"></ol></section>';
-  else if (n.id === 'power-button') h += sec('The whole start-up', '<p>The button only starts things off. Watch every step that follows, from standby power to the desktop, on the whole computer.</p>' +
-    '<p><button type="button" class="btn" data-guide="power">Watch the computer start up</button></p>');
+  if (!ebook && id === 'computer') h += '<section class="p-sec pw-sec"><div class="pw-head"><h3>Sequenza di accensione</h3>' + pwControls(true) + '</div>' +
+    '<p class="pw-hint">Premi il pulsante di accensione nello schema o usa questi controlli.</p>' + pwKey() + '<ol class="pw-log" data-pw-log aria-live="polite"></ol></section>';
+  else if (!ebook && id === 'power-button') h += sec('Tutto l\'inizio', '<p>Guarda ogni passo che segue, dall\'alimentazione standby al desktop, su tutto il computer.</p>' +
+    '<p><button type="button" class="btn" data-guide="power">Guarda l\'avvio del computer</button></p>');
 
   /* interactive "Try it" sections */
-  if (n.gate) h += sec('Try it', '<p class="expr">' + n.expr + '</p><p class="hintline">' + TT + '</p>' + truthTable(n));
-  else if (n.scene === 'adder') h += sec('Try it', '<p>' + n.try + '</p>' + adderTable());
-  else if (n.scene === 'mux') h += sec('Try it', '<p class="expr">Y = D<sub>S1S0</sub></p><p class="hintline">Flip S0 and S1 to choose which of the four inputs reaches the output.</p>' +
+  if (n.gate) h += sec(ebook ? 'Tabella di verità' : 'Prova', '<p class="expr">' + n.expr + '</p>' + (ebook ? '' : '<p class="hintline">' + TT + '</p>') + truthTable(n));
+  else if (n.scene === 'adder') h += sec(ebook ? 'Tabella di verità' : 'Prova', '<p>' + n.try + '</p>' + adderTable());
+  else if (n.scene === 'mux') h += sec(ebook ? 'Selezione degli ingressi' : 'Prova', '<p class="expr">Y = D<sub>S1S0</sub></p><p class="hintline">S0 e S1 selezionano uno dei quattro ingressi.</p>' +
     '<table class="tt"><thead><tr><th>S1</th><th>S0</th><th class="out">Y</th></tr></thead><tbody>' +
     '<tr data-row="00"><td>0</td><td>0</td><td class="out">D0</td></tr>' +
     '<tr data-row="01"><td>0</td><td>1</td><td class="out">D1</td></tr>' +
     '<tr data-row="10"><td>1</td><td>0</td><td class="out">D2</td></tr>' +
     '<tr data-row="11"><td>1</td><td>1</td><td class="out">D3</td></tr></tbody></table>');
-  else if (n.scene === 'control') h += sec('Try it', '<p>' + n.try + '</p><div class="live" data-live="control" aria-live="polite">Press <b>Next step</b> to begin.</div>');
-  else if (n.try) h += sec('Try it', '<p>' + n.try + '</p>' + (n.scene === 'alu' ? '<div class="live" data-live="alu" aria-live="polite"></div>' : ''));
+  else if (!ebook && n.scene === 'control') h += sec('Prova', '<p>' + n.try + '</p><div class="live" data-live="control" aria-live="polite">Premi <b>Passo successivo</b> per cominciare.</div>');
+  else if (n.try) h += sec(ebook ? 'Attività' : 'Prova', '<p>' + n.try + (ebook ? '' : n.try8086 || '') + '</p>' + (!ebook && n.scene === 'alu' ? '<div class="live" data-live="alu" aria-live="polite"></div>' : ''));
 
   var kids = n.children.filter(function(c){ return !N[c].ic && !N[c].device; });
-  if (kids.length) h += sec('Inside it', '<div class="chips">' + kids.map(function(c){ return link(href, c, 'chip', '<i></i>' + N[c].name); }).join('') + '</div>');
+  if (kids.length) h += sec('Dentro', '<div class="chips">' + kids.map(function(c){ return link(href, c, 'chip', '<i></i>' + N[c].name); }).join('') + '</div>');
   var devs = n.children.filter(function(c){ return N[c].device; });
   if (devs.length){
     var grp = function(kind, title){ var d = devs.filter(function(c){ return N[c].device === kind; });
       return d.length ? '<p class="p-sub">' + title + '</p><div class="chips">' + d.map(function(c){ return link(href, c, 'chip', '<i class="' + (kind === 'input' ? 'in' : 'out') + '"></i>' + N[c].name); }).join('') + '</div>' : ''; };
-    h += sec('Connected devices', grp('input', 'Input: information goes into the computer') + grp('output', 'Output: results come out of the computer'));
+    h += sec('Dispositivi collegati', grp('input', 'Input: le informazioni entrano nel computer') + grp('output', 'Uscita: i risultati escono dal computer'));
   }
   var chipKids = n.children.filter(function(c){ return N[c].ic; });
   if (chipKids.length){
     var logicOnly = chipKids.every(function(c){ return /^74/.test(CHIPS[c].part); });
-    h += sec(chipKids.length > 1 ? 'Real chips' : 'Real chip', '<div class="ic-list">' + chipKids.map(function(c){ return icCard(c, href); }).join('') + '</div>' +
-      '<p class="note"><b>Real-world illustration.</b> ' + (logicOnly ? ACCURACY : DATASHEET) + '</p>');
+    h += sec(chipKids.length > 1 ? 'Chips reali' : 'Chip reale', '<div class="ic-list">' + chipKids.map(function(c){ return icCard(c, href); }).join('') + '</div>' +
+      '<p class="note"><b>Esempio pratico.</b> ' + (logicOnly ? ACCURACY : DATASHEET) + '</p>');
   }
   if (n.instr){
-    h += sec('Instructions in this group', '<table class="instr"><thead><tr><th>Instruction</th><th>What it does</th></tr></thead><tbody>' +
+    h += sec('Istruzioni in questo gruppo', '<table class="instr"><thead><tr><th>Istruzione</th><th>Che cosa fa</th></tr></thead><tbody>' +
       INSTR[n.instr].map(function(r){ return '<tr><td><code>' + r[0] + '</code></td><td>' + r[1] + '</td></tr>'; }).join('') + '</tbody></table>');
   }
-  if (n.chipNote) h += sec('Real chip', '<p>' + n.chipNote + '</p><p class="note"><b>Real-world illustration.</b> ' + ACCURACY + '</p>');
+  if (n.chipNote) h += sec('Chip reale', '<p>' + n.chipNote + '</p><p class="note"><b>Esempio pratico.</b> ' + ACCURACY + '</p>');
   if (n.ic){
     var c = CHIPS[id], par = N[n.parent], concept = par.name.toLowerCase(), isGate = !!par.gate;
-    h += sec('Concept vs. physical chip', '<div class="cmp"><div><b>The concept</b>' + (isGate ? 'A ' + concept + ' is an idea: a rule you can write as a truth table or draw as a symbol.' : 'The ' + concept + ' is a job inside a computer, described by what goes in and what comes out.') +
-      '</div><div><b>The physical part</b>The ' + c.part + ' is a real component with pins, a supply voltage, a speed limit and a price.</div></div>' +
-      '<p class="note"><b>Accuracy note.</b> ' + (/^74/.test(c.part) ? ACCURACY + ' ' : '') + DATASHEET + '</p>');
+    h += sec('Dal concetto al chip', '<div class="cmp"><div><b>Il concetto</b>' + concept + (isGate ? ' è una regola logica che puoi rappresentare con una tabella di verità o con un simbolo.' : ' è una funzione del computer, definita dai suoi ingressi e dalle sue uscite.') +
+      '</div><div><b>Il componente fisico</b>Il ' + c.part + ' è un chip con pin, una tensione di alimentazione, un limite di velocità e un prezzo.</div></div>' +
+      '<p class="note"><b>Nota tecnica.</b> ' + (/^74/.test(c.part) ? ACCURACY + ' ' : '') + DATASHEET + '</p>');
   }
-  if (n.ex.length) h += sec('Real-life examples', '<ul class="ex">' + n.ex.map(function(e){ return '<li><b>' + e[0] + '</b><span>' + e[1] + '</span></li>'; }).join('') + '</ul>');
-  if (n.specs.length) h += sec('Key specifications', '<dl class="specs">' + n.specs.map(function(s){ return '<dt>' + s[0] + '</dt><dd>' + s[1] + '</dd>'; }).join('') + '</dl>');
+  if (n.ex.length) h += sec('Esempi pratici', '<ul class="ex">' + n.ex.map(function(e){ return '<li><b>' + e[0] + '</b><span>' + e[1] + '</span></li>'; }).join('') + '</ul>');
+  if (n.specs.length) h += sec('Specifiche principali', '<dl class="specs">' + n.specs.map(function(s){ return '<dt>' + s[0] + '</dt><dd>' + s[1] + '</dd>'; }).join('') + '</dl>');
   var rel = n.rel.filter(function(r){ return N[r[0]]; });
-  if (rel.length) h += sec('How it connects', '<ul class="rel">' + rel.map(function(r){ return '<li>' + link(href, r[0], '', '<b>' + N[r[0]].name + '</b><span>' + r[1] + '</span>') + '</li>'; }).join('') + '</ul>');
-  if (n.fact) h += '<div class="fact"><h3>Fun fact</h3><p>' + n.fact + '</p></div>';
-  h += learnHTML(id);
+  if (rel.length) h += sec('Come si collega', '<ul class="rel">' + rel.map(function(r){ return '<li>' + link(href, r[0], '', '<b>' + N[r[0]].name + '</b><span>' + r[1] + '</span>') + '</li>'; }).join('') + '</ul>');
+  if (n.fact) h += '<div class="fact"><h3>Curiosità</h3><p>' + n.fact + '</p></div>';
+  h += learnHTML(id, ebook);
   return h;
 }
 function crumbsHTML(id, href){
@@ -297,24 +303,24 @@ function stripHTML(id, href){
   var own = ownerOf(id), kids = N[own].children.filter(function(c){ return !N[c].ic; }), chip = N[own].children.filter(function(c){ return N[c].ic; });
   kids = kids.concat(chip);
   if (!kids.length) return '';
-  return '<span class="strip-label">In this view</span>' + kids.map(function(c){ return '<a class="chip' + (c === id ? ' cur' : '') + '" href="' + href(c) + '" data-go="' + c + '"><i></i>' + N[c].name + '</a>'; }).join('');
+  return '<span class="strip-label">In questa vista</span>' + kids.map(function(c){ return '<a class="chip' + (c === id ? ' cur' : '') + '" href="' + href(c) + '" data-go="' + c + '"><i></i>' + N[c].name + '</a>'; }).join('');
 }
 
 /* ---------- structured data (schema.org JSON-LD) for a part page ---------- */
 function pageURL(id, site){ return site + (id === 'computer' ? '' : 'parts/' + id + '.html'); }
 function jsonLD(id, site){
   var n = N[id], url = pageURL(id, site), graph = [
-    {'@type':'WebSite','@id':site + '#website','url':site,'name':SITE_NAME,'inLanguage':'en'}
+    {'@type':'WebSite','@id':site + '#website','url':site,'name':SITE_NAME,'inLanguage':'it'}
   ];
   var res = {'@type': id === 'computer' ? ['LearningResource','WebApplication'] : 'LearningResource',
-    '@id':url + '#resource','url':url,'name': id === 'computer' ? 'Inside the Computer: Interactive Component Explorer' : n.name,
-    'description':metaDesc(id),'inLanguage':'en','isAccessibleForFree':true,
-    'learningResourceType':['Interactive resource','Diagram'],'interactivityType':'active',
-    'educationalLevel':['High school','Undergraduate'],
+    '@id':url + '#resource','url':url,'name': id === 'computer' ? SITE_NAME : n.name,
+    'description':metaDesc(id),'inLanguage':'it','isAccessibleForFree':true,
+    'learningResourceType':['Risorsa interattiva','Schema'],'interactivityType':'active',
+    'educationalLevel':['Scuola secondaria di secondo grado','Università'],
     'audience':{'@type':'EducationalAudience','educationalRole':'student'},
     'about':{'@type':'Thing','name':n.name},'isPartOf':{'@id':site + '#website'},
     'image':site + 'og-image.png'};
-  if (id === 'computer'){ res.applicationCategory = 'EducationalApplication'; res.operatingSystem = 'Any (web browser)';
+  if (id === 'computer'){ res.applicationCategory = 'EducationalApplication'; res.operatingSystem = 'Qualsiasi (browser web)';
     res.offers = {'@type':'Offer','price':'0','priceCurrency':'USD'}; }
   if (n.children.length) res.hasPart = n.children.map(function(c){ return {'@type':'LearningResource','name':N[c].name,'url':pageURL(c, site)}; });
   graph.push(res);

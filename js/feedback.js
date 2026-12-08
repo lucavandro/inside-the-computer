@@ -98,15 +98,15 @@
   const dlg = document.createElement('dialog');
   dlg.className = 'fbk-dlg'; dlg.setAttribute('aria-labelledby', 'fbk-title');
   dlg.innerHTML = `
-<div class="fbk-head"><div><h2 id="fbk-title">Send feedback</h2><p>Found a mistake, or have an idea? Tell me.</p></div>
-  <button type="button" class="fbk-x" aria-label="Close"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg></button></div>
+<div class="fbk-head"><div><h2 id="fbk-title">Invia un feedback</h2><p>Ho trovato un errore, o hai un'idea?</p></div>
+  <button type="button" class="fbk-x" aria-label="Chiudi"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg></button></div>
 <form class="fbk-form" novalidate>
-  <label class="fbk-sr" for="fbk-msg">Your message</label>
-  <textarea id="fbk-msg" maxlength="${MAX}" placeholder="Write your message here…"></textarea>
+  <label class="fbk-sr" for="fbk-msg">Il tuo messaggio</label>
+  <textarea id="fbk-msg" maxlength="${MAX}" placeholder="Scrivi il tuo messaggio…"></textarea>
   <input class="fbk-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-  <div class="fbk-meta"><span>Please don’t include personal details.</span><span class="fbk-count">0/${MAX}</span></div>
+  <div class="fbk-meta"><span>Si prega di non includere i dati personali.</span><span class="fbk-count">0/${MAX}</span></div>
   <p class="fbk-status" role="status"></p>
-  <div class="fbk-actions"><button type="submit" class="fbk-send" disabled>Send</button><button type="button" class="fbk-cancel">Cancel</button></div>
+  <div class="fbk-actions"><button type="submit" class="fbk-send" disabled>Invia</button><button type="button" class="fbk-cancel">Annulla</button></div>
 </form>`;
 
   const form = dlg.querySelector('form'), ta = dlg.querySelector('textarea'), hp = dlg.querySelector('.fbk-hp'),
@@ -146,7 +146,7 @@
     dlg.showModal(); ta.focus();
     checkSupport().then(ok => {
       if (!dlg.open) return;
-      if (ok) send.disabled = false; else say('Feedback isn’t available right now. Please try again later.', 'err');
+      if (ok) send.disabled = false; else say('Feedback non è disponibile in questo momento. Si prega di riprovare più tardi.', 'err');
     });
   });
   dlg.querySelector('.fbk-x').addEventListener('click', close);
@@ -160,16 +160,16 @@
   form.addEventListener('submit', async e => {
     e.preventDefault();
     const message = ta.value.trim();
-    if (!message){ say('Please write a message first.', 'err'); ta.focus(); return; }
-    if (cooling()){ say('Please wait a few seconds before sending another message.', 'err'); return; }
-    send.disabled = true; say('Sending…');
+    if (!message){ say('Prima scrivi un messaggio.', 'err'); ta.focus(); return; }
+    if (cooling()){ say('Attendere qualche secondo prima di inviare un altro messaggio.', 'err'); return; }
+    send.disabled = true; say('Invio...');
     if (await post({message, website: hp.value})) {
       sent();
       ta.value = ''; count.textContent = '0/' + MAX;
-      say('Thank you! Your message was sent.', 'ok');
+      say('Il tuo messaggio e\' stato inviato.', 'ok');
       setTimeout(close, 1600);
     } else {
-      say('Sorry, your message could not be sent. Please try again later.', 'err');
+      say('Mi dispiace, il tuo messaggio non potrebbe essere inviato.', 'err');
       send.disabled = false;
     }
   });
@@ -240,25 +240,25 @@
     function open(asked) {
       save(KEY, {later: Date.now()});      /* asked: not again for 30 days, and never once a rating is sent */
       track('shown after ' + asked);
-      const WORDS = ['Poor', 'Fair', 'Good', 'Very good', 'Excellent'];
+      const WORDS = ['Scarso', 'Sufficiente', 'Buono', 'Molto buono', 'Ottimo'];
       const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9Z"/></svg>';
       const name = NAME.replace(/&/g, '&amp;').replace(/</g, '&lt;');
       /* a modal dialog in the middle of the screen; everything behind it is dimmed and blurred (::backdrop) */
       const card = document.createElement('dialog');
       card.className = 'fbk-rate'; card.setAttribute('aria-labelledby', 'fbk-rate-t');
       card.innerHTML = `
-<button type="button" class="fbk-x" aria-label="Close the rating question"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg></button>
-<h2 id="fbk-rate-t">How would you rate ${name}?</h2>
-<p>A quick rating helps me make it better.</p>
-<div class="fbk-stars" role="group" aria-label="Your rating, from 1 to 5 stars">${WORDS.map((w, i) =>
-  `<button type="button" class="fbk-star" aria-pressed="false" aria-label="${i + 1} star${i ? 's' : ''}: ${w}">${STAR}</button>`).join('')}</div>
+<button type="button" class="fbk-x" aria-label="Chiudere la domanda di valutazione"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg></button>
+<h2 id="fbk-rate-t">Come valuti ${name}?</h2>
+<p>Una valutazione rapida mi aiuta a migliorare.</p>
+<div class="fbk-stars" role="group" aria-label="La tua valutazione, da 1 a 5 stelle">${WORDS.map((w, i) =>
+  `<button type="button" class="fbk-star" aria-pressed="false" aria-label="${i + 1} ${i ? 'stelle' : 'stella'}: ${w}">${STAR}</button>`).join('')}</div>
 <p class="fbk-word" aria-hidden="true"></p>
 <form novalidate>
-  <label class="fbk-sr" for="fbk-rate-msg">Anything to add? (optional)</label>
-  <textarea id="fbk-rate-msg" maxlength="${MAX}" placeholder="What did you like, or what would make it better? (optional)" hidden></textarea>
+  <label class="fbk-sr" for="fbk-rate-msg">C'è qualcosa da aggiungere? (opzionale)</label>
+  <textarea id="fbk-rate-msg" maxlength="${MAX}" placeholder="Cosa ti è piaciuto, o che cosa lo renderebbe meglio? (opzionale)" hidden></textarea>
   <input class="fbk-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
   <p class="fbk-status" role="status"></p>
-  <div class="fbk-actions"><button type="submit" class="fbk-send" disabled>Send rating</button><button type="button" class="fbk-later">Not now</button></div>
+  <div class="fbk-actions"><button type="submit" class="fbk-send" disabled>Invia la valutazione</button><button type="button" class="fbk-later">Non ora</button></div>
 </form>`;
       const stars = [...card.querySelectorAll('.fbk-star')], word = card.querySelector('.fbk-word'), note = card.querySelector('textarea'),
             trap = card.querySelector('.fbk-hp'), status = card.querySelector('.fbk-status'), go = card.querySelector('.fbk-send');
@@ -286,14 +286,14 @@
       card.querySelector('form').addEventListener('submit', async e => {
         e.preventDefault();
         if (!value) return;
-        if (cooling()){ tell('Please wait a few seconds, then try again.', 'err'); return; }
-        go.disabled = true; tell('Sending…');
+        if (cooling()){ tell('Attendere qualche secondo, poi riprovare.', 'err'); return; }
+        go.disabled = true; tell('Invio in corso…');
         if (await post({rating: value, message: note.value.trim(), asked, website: trap.value})) {
           sent(); save(KEY, {rated: Date.now()}); track('sent ' + value);
-          card.classList.add('fbk-done'); tell('Thank you! Your rating was sent.', 'ok');
+          card.classList.add('fbk-done'); tell('La tua valutazione è stata inviata.', 'ok');
           setTimeout(() => close(), 2400);
         } else {
-          tell('Sorry, your rating could not be sent. Please try again later.', 'err');
+          tell('Spiacenti, la tua valutazione non potrebbe essere inviata. Si prega di riprovare più tardi.', 'err');
           go.disabled = false;
         }
       });

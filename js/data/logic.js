@@ -1,88 +1,83 @@
-/* ==========================================================
-   data/logic.js
-   Level 4: logic gates and the D flip-flop.
-   Edit the text here, then run: node build/build.mjs
-   ========================================================== */
-/* ---------------- Level 4: logic gates ---------------- */
-def('and-gate',{name:'AND gate',parent:'logic-unit',level:4,scene:'gate',gate:'AND',chip:'ic-7408',tip:'1 only if both inputs are 1',
- short:'Outputs 1 only when all of its inputs are 1.', expr:'Y = A · B',
- what:'AND is one of the basic logic gates. Its symbol has a flat back and a round front. In CMOS it is built from a NAND gate followed by an inverter: 6 transistors.',
- does:'The output is 1 only if A is 1 and B is 1; otherwise it is 0. Think of two switches in series: the lamp lights only when both are closed.',
- why:'AND gates make decisions that need several conditions. They form the carry logic in adders and the masking logic in the ALU.',
- ex:[['Adders','Carry-out uses AND gates'],['Bit masking','Keeps only selected bits'],['Enable signals','Let data through only when enabled'],['Safety interlock','Machine runs only if the door is shut AND the button is pressed']],
- specs:[['Expression','Y = A · B'],['CMOS transistors','6'],['Real chip','74LS08 (quad 2-input AND)']],
- fact:'The idea predates electronics: in 1886 the logician Charles Peirce suggested that logical operations could be carried out by electrical switching circuits.',
- rel:[['nand-gate','AND followed by NOT'],['adder','Uses AND for carries']]});
+/* Modifica i testi qui, poi esegui node build/build.mjs. */
 
-def('or-gate',{name:'OR gate',parent:'logic-unit',level:4,scene:'gate',gate:'OR',chip:'ic-7432',tip:'1 if at least one input is 1',
- short:'Outputs 1 when at least one input is 1.', expr:'Y = A + B',
- what:'OR is a basic gate with a curved back and a pointed front. In CMOS it is built from a NOR gate followed by an inverter: 6 transistors.',
- does:'The output is 0 only when both inputs are 0. Think of two switches side by side (in parallel): either one lights the lamp.',
- why:'OR combines alternatives, such as “interrupt the CPU if the timer OR the keyboard needs attention”. It also merges the two carry paths in a full adder.',
- ex:[['Full adder carry','Combines the two carry paths'],['Interrupt requests','Any source can trigger'],['Setting bits','x OR 0x80 sets the top bit']],
- specs:[['Expression','Y = A + B'],['CMOS transistors','6'],['Real chip','74LS32 (quad 2-input OR)']],
- fact:'In Boolean algebra, + means OR, so 1 + 1 = 1. That is different from binary addition, where 1 + 1 = 10.',
- rel:[['nor-gate','OR followed by NOT'],['xor-gate','Like OR, but 0 when both are 1']]});
+def('and-gate',{name:'Porta AND',parent:'logic-unit',level:4,scene:'gate',gate:'AND',chip:'ic-7408',tip:'1 solo se entrambi gli ingressi sono 1',
+ short:'Restituisce 1 solo quando tutti gli ingressi valgono 1.', expr:'Y = A · B',
+ what:'Il simbolo ha un lato piatto verso gli ingressi e un lato arrotondato verso l’uscita. In tecnologia CMOS, una NAND seguita da un invertitore realizza una AND con 6 transistor.',
+ does:'L’uscita vale 1 solo se A e B valgono entrambi 1. È come una lampadina collegata a due interruttori in serie: si accende solo quando entrambi sono chiusi.',
+ why:'Le porte AND servono quando più condizioni devono verificarsi insieme. Si usano per calcolare il riporto nei sommatori e per applicare maschere di bit nell’ALU.',
+ ex:[['Sommatori','Calcolano il riporto'],['Maschere di bit','Mantengono solo i bit selezionati'],['Segnali di abilitazione','Lasciano passare i dati quando il circuito è abilitato'],['Interblocco di sicurezza','La macchina funziona se la porta è chiusa e il pulsante è premuto']],
+ specs:[['Espressione','Y = A · B'],['Transistor CMOS','6'],['Chip reale','74LS08 (quattro porte AND a due ingressi)']],
+ fact:'Nel 1886 il logico Charles Peirce suggerì che circuiti elettrici a interruttori potessero eseguire operazioni logiche.',
+ rel:[['nand-gate','Equivale a una AND seguita da una NOT'],['adder','Usa porte AND per calcolare il riporto']]});
 
-def('not-gate',{name:'NOT gate',parent:'logic-unit',level:4,scene:'gate',gate:'NOT',chip:'ic-7404',tip:'Inverter: flips 0 and 1',
- short:'Flips its single input: 0 becomes 1, and 1 becomes 0.', expr:`Y = ${OL('A')}`,
- what:'NOT, also called an inverter, has one input and one output. Its symbol is a triangle with a small circle, the “bubble”, which means inversion. In CMOS it takes just 2 transistors.',
- does:'The output is always the opposite of the input.',
- why:'Inverters are everywhere: they turn NAND into AND, create the inverted select line in multiplexers, and chains of them form oscillators.',
- ex:[['Ring oscillator','An odd number of inverters in a loop'],['Mux select','Creates the inverted select signal'],['Subtraction','Inverts the bits of B']],
- specs:[['Expression',`Y = ${OL('A')}`],['Inputs','1'],['CMOS transistors','2 (one PMOS, one NMOS)'],['Real chip','74LS04 (hex inverter)']],
- fact:'Connect an odd number of inverters in a loop and the circuit can never settle, so it oscillates. Chip makers use these “ring oscillators” to measure how fast their transistors are.',
- rel:[['nand-gate','AND plus NOT'],['sram','Two inverters in a loop store a bit']]});
+def('or-gate',{name:'Porta OR',parent:'logic-unit',level:4,scene:'gate',gate:'OR',chip:'ic-7432',tip:'1 se almeno un ingresso è 1',
+ short:'Restituisce 1 se almeno un ingresso vale 1.', expr:'Y = A + B',
+ what:'Il simbolo ha una curva verso gli ingressi e una punta verso l’uscita. In tecnologia CMOS, una NOR seguita da un invertitore realizza una OR con 6 transistor.',
+ does:'L’uscita vale 0 solo se entrambi gli ingressi valgono 0. È come una lampadina con due interruttori in parallelo: basta chiuderne uno per accenderla.',
+ why:'Una porta OR combina condizioni alternative. Per esempio, può interrompere la CPU quando il timer o la tastiera richiedono attenzione. In un sommatore completo combina i due contributi al riporto.',
+ ex:[['Sommatore completo','Combina i percorsi del riporto'],['Richieste di interrupt','Una qualsiasi sorgente può inviare la richiesta'],['Impostazione dei bit','x OR 0x80 imposta il bit più significativo di un byte']],
+ specs:[['Espressione','Y = A + B'],['Transistor CMOS','6'],['Chip reale','74LS32 (quattro porte OR a due ingressi)']],
+ fact:'In algebra booleana il simbolo + indica OR e vale 1 + 1 = 1. Nella somma binaria, la stessa scrittura dà 10.',
+ rel:[['nor-gate','Equivale a una OR seguita da una NOT'],['xor-gate','Restituisce 0 anche quando entrambi gli ingressi valgono 1']]});
 
-def('nand-gate',{name:'NAND gate',parent:'logic-unit',level:4,scene:'gate',gate:'NAND',chip:'ic-7400',tip:'0 only if both inputs are 1',
- short:'Outputs 0 only when all inputs are 1: an AND followed by NOT.', expr:`Y = ${OL('A · B')}`,
- what:'NAND means NOT-AND. Its symbol is the AND shape with a bubble on the output. In CMOS it is the simplest two-input gate, using only 4 transistors.',
- does:'The output is 1 unless both inputs are 1.',
- why:'NAND is “universal”: any logic circuit, including a whole CPU, can be built from NAND gates alone. The flash memory in SSDs is also called NAND, because its cells are chained in a similar way.',
- ex:[['Universal gate','NOT, AND and OR can all be made from NAND'],['NAND flash','Memory in SSDs and USB sticks'],['SR latch','Two cross-coupled NANDs store a bit']],
- specs:[['Expression',`Y = ${OL('A · B')}`],['CMOS transistors','4'],['Real chip','74LS00 (quad 2-input NAND)']],
- fact:'The popular course “From NAND to Tetris” has students build a complete working computer, starting from nothing but NAND gates.',
- rel:[['and-gate','NAND without the bubble'],['d-flip-flop','Can be built from NAND gates'],['ssd','Uses NAND flash']]});
+def('not-gate',{name:'Porta NOT',parent:'logic-unit',level:4,scene:'gate',gate:'NOT',chip:'ic-7404',tip:'Invertitore: scambia 0 e 1',
+ short:'Inverte il valore dell’unico ingresso: 0 diventa 1 e 1 diventa 0.', expr:`Y = ${OL('A')}`,
+ what:'La porta NOT, detta anche invertitore, ha un ingresso e un’uscita. Il simbolo è un triangolo con un piccolo cerchio che indica l’inversione. In CMOS bastano 2 transistor.',
+ does:'L’uscita è il complemento dell’ingresso.',
+ why:'Gli invertitori trasformano una NAND in una AND, generano segnali di selezione complementari e, collegati in un anello, formano oscillatori.',
+ ex:[['Oscillatore ad anello','Un numero dispari di invertitori collegati in anello'],['Selezione nel multiplexer','Genera il complemento del segnale di selezione'],['Sottrazione','Inverte i bit di B']],
+ specs:[['Espressione',`Y = ${OL('A')}`],['Ingressi','1'],['Transistor CMOS','2 (un PMOS e un NMOS)'],['Chip reale','74LS04 (sei invertitori)']],
+ fact:'Un anello con un numero dispari di invertitori oscilla perché il circuito non può stabilizzarsi. I produttori usano questi oscillatori per misurare la velocità dei transistor.',
+ rel:[['nand-gate','Una AND seguita da una NOT'],['sram','Due invertitori incrociati memorizzano un bit']]});
 
-def('nor-gate',{name:'NOR gate',parent:'logic-unit',level:4,scene:'gate',gate:'NOR',chip:'ic-7402',tip:'1 only if both inputs are 0',
- short:'Outputs 1 only when all inputs are 0: an OR followed by NOT.', expr:`Y = ${OL('A + B')}`,
- what:'NOR means NOT-OR. Its symbol is the OR shape with a bubble. Like NAND, it uses 4 transistors in CMOS and is universal.',
- does:'The output is 1 only when both inputs are 0.',
- why:'NOR can build any other gate. Two cross-coupled NOR gates make an SR latch, the simplest circuit that remembers a bit.',
- ex:[['SR latch','A basic memory element'],['Apollo Guidance Computer','Logic built from NOR gates'],['Zero detection','Output is 1 only when all bits are 0']],
- specs:[['Expression',`Y = ${OL('A + B')}`],['CMOS transistors','4'],['Real chip','74LS02 (quad 2-input NOR)']],
- fact:'The Apollo Guidance Computer that flew to the Moon used about 2,800 integrated circuits, each containing two 3-input NOR gates.',
- rel:[['or-gate','NOR without the bubble'],['d-flip-flop','Latches can be built from NOR gates']]});
+def('nand-gate',{name:'Porta NAND',parent:'logic-unit',level:4,scene:'gate',gate:'NAND',chip:'ic-7400',tip:'0 solo se entrambi gli ingressi sono 1',
+ short:'Restituisce 0 solo se tutti gli ingressi valgono 1. Equivale a una AND seguita da una NOT.', expr:`Y = ${OL('A · B')}`,
+ what:'Il simbolo è quello della AND con un cerchio sull’uscita, a indicare l’inversione. In CMOS bastano 4 transistor.',
+ does:'L’uscita vale 1 se almeno un ingresso vale 0.',
+ why:'La NAND è una porta universale: si può realizzare qualsiasi circuito logico, persino una CPU, usando solo porte NAND. La memoria flash NAND prende il nome dal modo in cui sono collegate le sue celle.',
+ ex:[['Porta universale','Realizza NOT, AND e OR usando solo NAND'],['Memoria flash NAND','Usata in SSD e chiavette USB'],['Latch SR','Due NAND incrociate memorizzano un bit']],
+ specs:[['Espressione',`Y = ${OL('A · B')}`],['Transistor CMOS','4'],['Chip reale','74LS00 (quattro porte NAND a due ingressi)']],
+ fact:'Nel corso «From NAND to Tetris» gli studenti costruiscono un computer funzionante a partire da porte NAND.',
+ rel:[['and-gate','Ha l’uscita complementare'],['d-flip-flop','Si può realizzare con porte NAND'],['ssd','Usa memoria flash NAND']]});
 
-def('xor-gate',{name:'XOR gate',parent:'logic-unit',level:4,scene:'gate',gate:'XOR',chip:'ic-7486',tip:'1 if the inputs are different',
- short:'Outputs 1 when the inputs are different.', expr:'Y = A ⊕ B',
- what:'XOR means exclusive OR. Its symbol is the OR shape with an extra curved line at the back. A typical CMOS XOR uses about 8 to 12 transistors.',
- does:'The output is 1 if exactly one input is 1, and 0 if both inputs are the same.',
- why:'XOR is the heart of binary addition, where it produces the sum bit. It is also used for parity checks, error detection and encryption.',
- ex:[['Adder sum bit','Sum = A ⊕ B ⊕ Cin'],['Parity and RAID','Detect or rebuild lost data'],['Encryption','Data XOR key stream'],['Controlled inverter','Flips B when subtracting']],
- specs:[['Expression','Y = A ⊕ B'],['CMOS transistors','about 8–12'],['Real chip','74LS86 (quad 2-input XOR)']],
- fact:'XOR undoes itself: (A XOR K) XOR K = A. Encrypt a message with a key, apply the same key again, and the original comes back.',
- rel:[['adder','Makes the sum bit'],['subtractor','Inverts B on demand'],['xnor-gate','XOR with the output inverted']]});
+def('nor-gate',{name:'Porta NOR',parent:'logic-unit',level:4,scene:'gate',gate:'NOR',chip:'ic-7402',tip:'1 solo se entrambi gli ingressi sono 0',
+ short:'Restituisce 1 solo se tutti gli ingressi valgono 0. Equivale a una OR seguita da una NOT.', expr:`Y = ${OL('A + B')}`,
+ what:'Il simbolo è quello della OR con un cerchio sull’uscita. Come la NAND, è una porta universale e in CMOS bastano 4 transistor.',
+ does:'L’uscita vale 1 solo quando entrambi gli ingressi valgono 0.',
+ why:'Con la NOR si può costruire qualsiasi altra porta. Due porte NOR incrociate formano un latch SR, un circuito in grado di memorizzare un bit.',
+ ex:[['Latch SR','Un elemento di memoria di base'],['Computer di guida Apollo','Logica costruita con porte NOR'],['Rilevamento dello zero','L’uscita vale 1 solo se tutti i bit valgono 0']],
+ specs:[['Espressione',`Y = ${OL('A + B')}`],['Transistor CMOS','4'],['Chip reale','74LS02 (quattro porte NOR a due ingressi)']],
+ fact:'Il computer di guida Apollo usava circa 2.800 circuiti integrati, ciascuno con due porte NOR a tre ingressi.',
+ rel:[['or-gate','Ha l’uscita complementare'],['d-flip-flop','Si può realizzare con porte NOR']]});
 
-def('xnor-gate',{name:'XNOR gate',parent:'logic-unit',level:4,scene:'gate',gate:'XNOR',tip:'1 if the inputs are the same',
- short:'Outputs 1 when the inputs are the same: an equality detector.', expr:`Y = ${OL('A ⊕ B')}`,
- what:'XNOR means exclusive NOR, the opposite of XOR. Its symbol is the XOR shape with a bubble on the output.',
- does:'The output is 1 when A and B are both 0 or both 1.',
- why:'XNOR checks equality bit by bit. Comparators combine many XNOR outputs to test whether two numbers are equal.',
- ex:[['Equality comparators','Is A equal to B?'],['Cache tag check','Compares stored and requested addresses'],['Binary neural networks','XNOR replaces multiplication']],
- specs:[['Expression',`Y = ${OL('A ⊕ B')}`],['CMOS transistors','about 8–12'],['Real chip','74LS266 (open-collector outputs)']],
- fact:'An 8-bit equality checker is just 8 XNOR gates feeding one 8-input AND gate.',
- chipNote:'The 74LS266 contains four 2-input XNOR gates. Its outputs are open-collector, so each output needs a pull-up resistor to produce a proper logic 1. It is less common than the other chips, so no pinout is shown here.',
- rel:[['xor-gate','XNOR without the bubble'],['comparator','Uses XNOR gates to test equality'],['cache','Tag comparison uses XNOR-style logic']]});
+def('xor-gate',{name:'Porta XOR',parent:'logic-unit',level:4,scene:'gate',gate:'XOR',chip:'ic-7486',tip:'1 se gli ingressi sono diversi',
+ short:'Restituisce 1 se i due ingressi sono diversi.', expr:'Y = A ⊕ B',
+ what:'XOR significa OR esclusivo. Il simbolo riprende quello della OR con una curva in più sul lato degli ingressi. Una XOR in tecnologia CMOS usa tipicamente da 8 a 12 transistor.',
+ does:'L’uscita vale 1 se uno solo dei due ingressi vale 1. Se gli ingressi sono uguali, vale 0.',
+ why:'La XOR calcola il bit di somma nell’addizione binaria. Si usa anche nei controlli di parità, nel rilevamento degli errori e nella crittografia.',
+ ex:[['Bit di somma','Somma = A ⊕ B ⊕ Cin'],['Parità e RAID','Rileva o ricostruisce i dati persi'],['Crittografia','Applica XOR ai dati e al flusso di chiave'],['Invertitore controllato','Inverte B durante la sottrazione']],
+ specs:[['Espressione','Y = A ⊕ B'],['Transistor CMOS','circa 8–12'],['Chip reale','74LS86 (quattro porte XOR a due ingressi)']],
+ fact:'Applicare due volte XOR con la stessa chiave restituisce il dato iniziale: (A XOR K) XOR K = A.',
+ rel:[['adder','Calcola il bit di somma'],['subtractor','Inverte B quando serve'],['xnor-gate','Ha l’uscita complementare']]});
 
-/* ---------------- Registers → flip-flop ---------------- */
-def('d-flip-flop',{name:'D flip-flop',parent:'registers',level:4,tip:'1-bit memory that updates on the clock edge',
- short:'A 1-bit memory cell that captures its input on the rising clock edge.',
- what:'A D flip-flop is built from about six logic gates (NAND or NOR) connected in feedback loops, which let it hold a value. It has a data input D, a clock input and an output Q.',
- does:'When the clock rises from 0 to 1, Q copies whatever is on D. Between clock edges, Q stays the same no matter how D changes.',
- why:'Flip-flops let a computer remember its state from one clock tick to the next. Registers, counters and pipelines are all rows of flip-flops.',
- ex:[['CPU registers','One flip-flop per bit'],['Counters','Flip-flops chained together'],['74LS74','Dual D flip-flop chip']],
- specs:[['Inputs','D, clock (plus preset and clear)'],['Outputs',`Q and ${OL('Q')}`],['Trigger','rising clock edge'],['Gates','about 6 NANDs in the classic design']],
- fact:'The feedback loop is what memory really is: gates that keep each other in the same state until something forces a change.',
- rel:[['registers','Rows of flip-flops'],['clock','Tells it when to capture'],['nand-gate','Its building block']]});
+def('xnor-gate',{name:'Porta XNOR',parent:'logic-unit',level:4,scene:'gate',gate:'XNOR',tip:'1 se gli ingressi sono uguali',
+ short:'Restituisce 1 se i due ingressi sono uguali.', expr:`Y = ${OL('A ⊕ B')}`,
+ what:'La XNOR è il complemento della XOR. Il simbolo è quello di una XOR con un cerchio sull’uscita.',
+ does:'L’uscita vale 1 se A e B valgono entrambi 0 o entrambi 1.',
+ why:'I comparatori combinano più uscite XNOR per verificare se due numeri sono uguali.',
+ ex:[['Confronto di uguaglianza','Verifica se A è uguale a B'],['Verifica dei tag della cache','Confronta gli indirizzi memorizzati e quelli richiesti'],['Reti neurali binarie','XNOR sostituisce la moltiplicazione']],
+ specs:[['Espressione',`Y = ${OL('A ⊕ B')}`],['Transistor CMOS','circa 8–12'],['Chip reale','74LS266 (uscite a collettore aperto)']],
+ fact:'Per confrontare due numeri a 8 bit, si collegano 8 porte XNOR a una AND a 8 ingressi.',
+ chipNote:'Il 74LS266 contiene quattro porte XNOR a due ingressi. Ogni uscita a collettore aperto richiede una resistenza di pull-up per ottenere un livello logico 1. Il chip è meno comune degli altri e la piedinatura è omessa qui.',
+ rel:[['xor-gate','Ha l’uscita complementare'],['comparator','Usa porte XNOR per verificare l’uguaglianza'],['cache','Usa la logica XNOR per confrontare i tag']]});
+
+def('d-flip-flop',{name:'Flip-flop D',parent:'registers',level:4,tip:'Memoria a 1 bit che acquisisce il dato sul fronte di clock',
+ short:'Una cella di memoria a 1 bit che acquisisce il dato sul fronte di salita del clock.',
+ what:'Un flip-flop D può essere realizzato con circa sei porte logiche NAND o NOR. I collegamenti in retroazione consentono di conservare un valore.',
+ does:'Quando il clock passa da 0 a 1, Q copia il valore di D. Fino al fronte successivo, Q mantiene quel valore anche se D cambia.',
+ why:'I flip-flop conservano lo stato del computer tra un ciclo di clock e l’altro. Registri, contatori e pipeline ne usano gruppi interi.',
+ ex:[['Registri della CPU','Un flip-flop per bit'],['Contatori','Usano più flip-flop collegati'],['74LS74','Chip con due flip-flop D']],
+ specs:[['Ingressi','D e clock, con eventuali ingressi di preset e azzeramento'],['Uscite',`Q e ${OL('Q')}`],['Attivazione','Fronte di salita del clock'],['Porte','Circa 6 NAND nello schema classico']],
+ fact:'La retroazione permette al circuito di conservare lo stato finché un segnale non lo modifica.',
+ rel:[['registers','Raggruppano più flip-flop'],['clock','Determina quando acquisire il valore'],['nand-gate','È una delle porte usate per realizzarlo']]});
 

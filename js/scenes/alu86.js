@@ -15,26 +15,26 @@
    gains most from the full-width ("Hide details") layout.
    ========================================================== */
 const ALU86_GROUPS = [
-  ['arith','Arithmetic',['ADD','ADC','SUB','SBB','CMP','INC','DEC','NEG']],
+  ['arith','Aritmetica',['ADD','ADC','SUB','SBB','CMP','INC','DEC','NEG']],
   ['muldiv','Mul / Div',['MUL','IMUL','DIV','IDIV']],
-  ['logic','Logic',['AND','OR','XOR','NOT','TEST']],
-  ['shift','Shift / Rotate',['SHL / SAL','SHR','SAR','ROL','ROR','RCL','RCR']],
-  ['bcd','Decimal',['DAA','DAS','AAA','AAS','AAM','AAD']],
-  ['move','Move',['MOV','XCHG','CBW','CWD']],
-  ['flags','Flags',['CLC','STC','CMC','CLD','STD','CLI','STI','LAHF','SAHF']],
-  ['jump','Jumps',['JE / JZ','JNE / JNZ','JA / JNBE','JAE / JNB','JB / JNAE','JBE / JNA','JG / JNLE','JGE / JNL','JL / JNGE','JLE / JNG','JO','JNO','JS','JNS','JP / JPE','JNP / JPO']],
+  ['logic','Logica',['AND','OR','XOR','NOT','TEST']],
+  ['shift','Scorrimento / Rotazione',['SHL / SAL','SHR','SAR','ROL','ROR','RCL','RCR']],
+  ['bcd','Decimale',['DAA','DAS','AAA','AAS','AAM','AAD']],
+  ['move','Muovetevi!',['MOV','XCHG','CBW','CWD']],
+  ['flags','Flag',['CLC','STC','CMC','CLD','STD','CLI','STI','LAHF','SAHF']],
+  ['jump','Salti',['JE / JZ','JNE / JNZ','JA / JNBE','JAE / JNB','JB / JNAE','JBE / JNA','JG / JNLE','JGE / JNL','JL / JNGE','JLE / JNG','JO','JNO','JS','JNS','JP / JPE','JNP / JPO']],
 ];
 const ALU86_UNITS = [          /* [key, short name, full name, part it links to] */
-  ['arith','Adder','Adder / subtractor','arithmetic-unit'], ['logic','Logic','Logic unit','logic-unit'], ['shift','Shifter','Shifter / rotator','shifter'],
-  ['muldiv','Mul / Div','Multiply / divide (microcode)','multiplier'], ['bcd','BCD','Decimal adjust',null], ['move','Move','Move / sign extend',null],
-  ['cond','Jump test','Condition test for jumps','comparator'], ['flags','Flags','Flag logic','flag-logic']];
+  ['arith','Sommatore','Adder / subtrattore','arithmetic-unit'], ['logic','Logica','Unità logica','logic-unit'], ['shift','Unità di scorrimento','Silenziatore / rotatore','shifter'],
+  ['muldiv','Mul / Div','Multiply / dividere (microcodice)','multiplier'], ['bcd','BCD','Regolazione decimale',null], ['move','Muovetevi!','Spostare / estendere il segno',null],
+  ['cond','Test di salto','Prova di condizione per salti','comparator'], ['flags','Flag','Logica dei flag','flag-logic']];
 const FLAG_ORDER = ['OF','DF','IF','TF','SF','ZF','AF','PF','CF'];
-const FLAG_NAME = {OF:'Overflow',DF:'Direction',IF:'Interrupt enable',TF:'Trap (single step)',SF:'Sign',ZF:'Zero',AF:'Auxiliary carry',PF:'Parity',CF:'Carry'};
-const JCOND = {JE:['ZF = 1','A = B'], JNE:['ZF = 0','A ≠ B'], JA:['CF = 0 and ZF = 0','A > B as unsigned numbers'], JAE:['CF = 0','A ≥ B as unsigned numbers'],
-  JB:['CF = 1','A < B as unsigned numbers'], JBE:['CF = 1 or ZF = 1','A ≤ B as unsigned numbers'], JG:['ZF = 0 and SF = OF','A > B as signed numbers'],
-  JGE:['SF = OF','A ≥ B as signed numbers'], JL:['SF ≠ OF','A < B as signed numbers'], JLE:['ZF = 1 or SF ≠ OF','A ≤ B as signed numbers'],
-  JO:['OF = 1','A − B overflowed as a signed number'], JNO:['OF = 0','A − B did not overflow'], JS:['SF = 1','A − B is negative'], JNS:['SF = 0','A − B is zero or positive'],
-  JP:['PF = 1','the low byte of A − B has an even number of 1 bits'], JNP:['PF = 0','the low byte of A − B has an odd number of 1 bits']};
+const FLAG_NAME = {OF:'Overflow',DF:'Direzione',IF:'Attivare l\'interruttore',TF:'Trappola (passo singolo)',SF:'Segno',ZF:'Zero',AF:'Riporto ausiliario',PF:'Parità',CF:'Riporto'};
+const JCOND = {JE:['ZF = 1','A = B'], JNE:['ZF = 0','A ≠ B'], JA:['CF = 0 e ZF = 0','A > B come numeri senza segno'], JAE:['CF = 0','A ≥ B come numeri senza segno'],
+  JB:['CF = 1','A < B come numeri senza segno'], JBE:['CF = 1 oppure ZF = 1','A ≤ B come numeri senza segno'], JG:['ZF = 0 e SF = OF','A > B come numeri con segno'],
+  JGE:['SF = OF','A ≥ B come numeri con segno'], JL:['SF ≠ OF','A < B come numeri con segno'], JLE:['ZF = 1 oppure SF ≠ OF','A ≤ B come numeri con segno'],
+  JO:['OF = 1','A − B traboccato come numero firmato'], JNO:['OF = 0','A − B non ha traboccato'], JS:['SF = 1','A − B è negativo'], JNS:['SF = 0','A − B è zero o positivo'],
+  JP:['PF = 1','il byte basso di A − B ha un numero pari di 1 bit'], JNP:['PF = 0','il byte basso di A − B ha un numero dispari di 1 bit']};
 /* flags the 8086 manual lists as undefined after each instruction */
 const UNDEF = {AND:['AF'],OR:['AF'],XOR:['AF'],TEST:['AF'],MUL:['SF','ZF','AF','PF'],IMUL:['SF','ZF','AF','PF'],
   DIV:['OF','SF','ZF','AF','PF','CF'],IDIV:['OF','SF','ZF','AF','PF','CF'],SHL:['AF'],SHR:['AF'],SAR:['AF'],
@@ -84,7 +84,7 @@ function run86(st){
   const op = opOf(st.op), w = FORCE_W[op] || st.w, m = 2**w - 1, R = rules86(op);
   const d = R.dst === 'fixed' ? null : st.dst, s = R.src === 'count' ? st.cnt : R.src ? st.src : null;
   const o = {op, w, d, s, undef: new Set(UNDEF[op] || [])};
-  if (d === 'M' && s === 'M'){ o.error = 'The 8086 cannot use two memory operands in one instruction. Choose a register for A or B.'; o.asm = `${op} ${memName(st.addr)}, ${memName(st.addr)}`; return o; }
+  if (d === 'M' && s === 'M'){ o.error = 'L\'8086 non può utilizzare due strumenti di memoria in una sola istruzione.'; o.asm = `${op} ${memName(st.addr)}, ${memName(st.addr)}`; return o; }
   let prog;
   if (R.src === 'count') prog = `${op} ${asmOp(st, d, w)}, ${s === 'CL' ? 'CL' : '1'}`;
   else if (R.dst === 'fixed' && s) prog = `${op} ${asmOp(st, s, w)}`;
@@ -99,7 +99,7 @@ function run86(st){
   o.fin = (st.flags & 0x0FD5) | 2; cpu.flags = o.fin;
   cpu.step();
   o.divErr = /Divide error/.test(cpu.note);
-  if (o.divErr){ o.error = `Divide error: ${readOp(st, s, w) === 0 ? 'dividing by 0' : 'the quotient does not fit in ' + (w === 8 ? 'AL' : 'AX')}. The 8086 would jump to interrupt 0, and nothing is written.`; return o; }
+  if (o.divErr){ o.error = `Errore Divide: ${readOp(st, s, w) === 0 ? 'dividendo per 0' : 'il quoziente non rientra nel ' + (w === 8 ? 'AL' : 'AX')}. L'8086 salterebbe per interrompere 0, e nulla è scritto.`; return o; }
   o.regs = {A:cpu.r.AX, B:cpu.r.BX, C:cpu.r.CX, D:cpu.r.DX};
   o.mem = Array.from({length: A86_MEM}, (_, i) => cpu.mem[cpu.phys(cpu.s.DS, i)]);
   o.flags = cpu.flags;
@@ -116,16 +116,16 @@ function run86(st){
   o.dv = d ? readOp(st, d, w) : null; o.sv = s && s !== '1' && s !== 'CL' ? readOp(st, s, w) : s === 'CL' ? st.regs.C & 255 : s === '1' ? 1 : null;
   const lo = k => o.regs[k] & 0xFF, hi = k => o.regs[k] >> 8;
   if (d && !['CMP','TEST'].includes(op) && op[0] !== 'J') o.res = {v: readOp(after, d, w), w, name: d === 'M' ? memName(memAddr(st, w)) : regName(d, w), stored: true};
-  if (op === 'CMP' || op[0] === 'J') o.res = {v: (o.dv - o.sv) & m, w, name: 'not stored', stored: false};
-  if (op === 'TEST') o.res = {v: o.dv & o.sv, w, name: 'not stored', stored: false};
-  if (op === 'XCHG') o.hi = {v: readOp(after, s, w), w, name: (s === 'M' ? memName(memAddr(st, w)) : regName(s, w)) + ' (was A)'};
-  if (op === 'MUL' || op === 'IMUL'){ o.res = {v: w === 8 ? lo('A') : o.regs.A, w, name: w === 8 ? 'AL' : 'AX', stored: true}; o.hi = {v: w === 8 ? hi('A') : o.regs.D, w, name: w === 8 ? 'AH high half' : 'DX high half'}; }
-  if (op === 'DIV' || op === 'IDIV'){ o.res = {v: w === 8 ? lo('A') : o.regs.A, w, name: (w === 8 ? 'AL' : 'AX') + ' quotient', stored: true}; o.hi = {v: w === 8 ? hi('A') : o.regs.D, w, name: (w === 8 ? 'AH' : 'DX') + ' remainder'}; }
+  if (op === 'CMP' || op[0] === 'J') o.res = {v: (o.dv - o.sv) & m, w, name: 'non memorizzato', stored: false};
+  if (op === 'TEST') o.res = {v: o.dv & o.sv, w, name: 'non memorizzato', stored: false};
+  if (op === 'XCHG') o.hi = {v: readOp(after, s, w), w, name: (s === 'M' ? memName(memAddr(st, w)) : regName(s, w)) + ' (era A)'};
+  if (op === 'MUL' || op === 'IMUL'){ o.res = {v: w === 8 ? lo('A') : o.regs.A, w, name: w === 8 ? 'AL' : 'AX', stored: true}; o.hi = {v: w === 8 ? hi('A') : o.regs.D, w, name: w === 8 ? 'AH alta metà' : 'DX alta metà'}; }
+  if (op === 'DIV' || op === 'IDIV'){ o.res = {v: w === 8 ? lo('A') : o.regs.A, w, name: (w === 8 ? 'AL' : 'AX') + ' quoziente', stored: true}; o.hi = {v: w === 8 ? hi('A') : o.regs.D, w, name: (w === 8 ? 'AH' : 'DX') + ' rimanente'}; }
   if (['DAA','DAS'].includes(op)) o.res = {v: lo('A'), w: 8, name: 'AL', stored: true};
   if (['AAA','AAS','AAM','AAD','CBW'].includes(op)) o.res = {v: o.regs.A, w: 16, name: 'AX', stored: true};
-  if (op === 'CWD'){ o.res = {v: o.regs.A, w: 16, name: 'AX', stored: true}; o.hi = {v: o.regs.D, w: 16, name: 'DX sign copy'}; }
+  if (op === 'CWD'){ o.res = {v: o.regs.A, w: 16, name: 'AX', stored: true}; o.hi = {v: o.regs.D, w: 16, name: 'Copia del segno DX'}; }
   if (op === 'LAHF') o.res = {v: hi('A'), w: 8, name: 'AH', stored: true};
-  if (!o.res) o.res = {v: 0, w, name: op[0] === 'J' ? 'not stored' : 'flags only', stored: false, none: true};
+  if (!o.res) o.res = {v: 0, w, name: op[0] === 'J' ? 'non memorizzato' : 'solo i flag', stored: false, none: true};
   if (op[0] === 'J') o.res.none = true;
   o.regsChanged = A86_REGS.filter(k => o.regs[k] !== st.regs[k]);
   o.memChanged = o.mem.map((v, i) => v !== st.mem[i] ? i : -1).filter(i => i >= 0);
@@ -166,9 +166,9 @@ function fmtCyc(base, ea, words, w, st, range){
   const odd = w === 16 && words && (memAddr(st, w) % 2) ? 4 * words : 0;
   const lo = (range ? base[0] : base) + ea + odd, hi = (range ? base[1] : base) + ea + odd;
   const parts = [range ? `${base[0]}–${base[1]}` : String(base)];
-  if (ea) parts.push(`${ea} address`); if (odd) parts.push(`${odd} odd address`);
+  if (ea) parts.push(`${ea} address`); if (odd) parts.push(`Indirizzo dispari ${odd}`);
   const total = lo === hi ? String(lo) : `${lo}–${hi}`;
-  return {text: `${parts.join(' + ')}${parts.length > 1 ? ' = ' + total : ''}`, time: lo === hi ? `${(lo * 0.2).toFixed(1)} µs at 5 MHz` : `${(lo * 0.2).toFixed(1)}–${(hi * 0.2).toFixed(1)} µs at 5 MHz`};
+  return {text: `${parts.join(' + ')}${parts.length > 1 ? ' = ' + total : ''}`, time: lo === hi ? `${(lo * 0.2).toFixed(1)} μs a 5 MHz` : `${(lo * 0.2).toFixed(1)}–${(hi * 0.2).toFixed(1)} μs a 5 MHz`};
 }
 
 function explain86(o, st){
@@ -179,49 +179,49 @@ function explain86(o, st){
   const r = o.res.v, rs = hx(r, o.res.w), dv = o.dv, sv = o.sv, sg = (v, bw = w) => v >= 2**(bw-1) ? v - 2**bw : v;
   let x = '';
   switch (op){
-    case 'ADD': case 'ADC': x = `${dN} = ${hx(dv)} + ${hx(sv)}${op === 'ADC' ? ` + CF (${cin})` : ''} = ${rs}   (${dv} + ${sv}${op === 'ADC' ? ' + ' + cin : ''} = ${dv + sv + (op === 'ADC' ? cin : 0)}${F('CF') ? `, too big for ${w} bits, so CF = 1` : ''}${F('OF') ? '; as signed numbers it overflows, so OF = 1' : ''}).`; break;
-    case 'SUB': case 'SBB': case 'CMP': x = `${hx(dv)} − ${hx(sv)}${op === 'SBB' ? ` − CF (${cin})` : ''} = ${rs}   (${dv} − ${sv}${op === 'SBB' ? ' − ' + cin : ''} = ${dv - sv - (op === 'SBB' ? cin : 0)}${F('CF') ? ', a borrow was needed, so CF = 1' : ''}).${op === 'CMP' ? ' Nothing is written; only the flags change.' : ` The answer goes into ${dN}.`}`; break;
-    case 'INC': case 'DEC': x = `${dN} = ${hx(dv)} ${op === 'INC' ? '+' : '−'} 1 = ${rs}. INC and DEC leave CF unchanged.`; break;
-    case 'NEG': x = `${dN} = 0 − ${hx(dv)} = ${rs}   (${sg(dv)} becomes ${sg(r)}).`; break;
-    case 'NOT': x = `${dN} = NOT ${hx(dv)} = ${rs}. NOT changes no flags.`; break;
-    case 'AND': case 'OR': case 'XOR': case 'TEST': x = `${hx(dv)} ${op === 'TEST' ? 'AND' : op} ${hx(sv)} = ${rs}.${op === 'TEST' ? ' Nothing is written; only the flags change.' : ` The answer goes into ${dN}.`} CF and OF are cleared.`; break;
-    case 'MOV': x = `${dN} gets a copy of ${sN}: ${rs}. MOV changes no flags.`; break;
-    case 'XCHG': x = `${dN} and ${sN} swap: ${dN} becomes ${rs} and ${sN} becomes ${hx(o.hi.v)}. No flags change.`; break;
+    case 'ADD': case 'ADC': x = `${dN} = ${hx(dv)} + ${hx(sv)}${op === 'ADC' ? ` + CF (${cin})` : ''} = ${rs}   (${dv} + ${sv}${op === 'ADC' ? ' + ' + cin : ''} = ${dv + sv + (op === 'ADC' ? cin : 0)}${F('CF') ? `, troppo grande per bit ${w}, quindi CF = 1` : ''}${F('OF') ? '; as signed numbers it overflows, so OF = 1' : ''}).`; break;
+    case 'SUB': case 'SBB': case 'CMP': x = `${hx(dv)} − ${hx(sv)}${op === 'SBB' ? ` − CF (${cin})` : ''} = ${rs}   (${dv} − ${sv}${op === 'SBB' ? ' − ' + cin : ''} = ${dv - sv - (op === 'SBB' ? cin : 0)}${F('CF') ? ', era necessario un prestito, quindi CF = 1' : ''}).${op === 'CMP' ? ' Niente è scritto; solo i flag cambiano.' : ` La risposta va a ${dN}.`}`; break;
+    case 'INC': case 'DEC': x = `${dN} = ${hx(dv)} ${op === 'INC' ? '+' : '−'} 1 = ${rs}. INC e DEC lasciano CF invariato.`; break;
+    case 'NEG': x = `${dN} = 0 − ${hx(dv)} = ${rs} (${sg(dv)} diventa ${sg(r)}).`; break;
+    case 'NOT': x = `${dN} = NON ${hx(dv)} = ${rs}. NON cambia flag.`; break;
+    case 'AND': case 'OR': case 'XOR': case 'TEST': x = `${hx(dv)} ${op === 'TEST' ? 'AND' : op} ${hx(sv)} = ${rs}.${op === 'TEST' ? ' Niente è scritto; solo i flag cambiano.' : ` La risposta va a ${dN}.`} CF e OF sono eliminati.`; break;
+    case 'MOV': x = `${dN} ottiene una copia di ${sN}: ${rs}. MOV non cambia flag.`; break;
+    case 'XCHG': x = `${dN} e ${sN} swap: ${dN} diventa ${rs} e ${sN} diventa ${hx(o.hi.v)}.`; break;
     case 'MUL': case 'IMUL': { const a = w === 8 ? st.regs.A & 255 : st.regs.A;
-      x = `${w === 8 ? 'AL' : 'AX'} × ${sN} = ${op === 'IMUL' ? sg(a) : a} × ${op === 'IMUL' ? sg(sv) : sv} = ${op === 'IMUL' ? sg(a) * sg(sv) : a * sv}. The answer fills ${w === 8 ? 'AX (AH:AL)' : 'DX:AX'}: high ${hx(o.hi.v)}, low ${rs}. CF = OF = ${F('CF')}.`; break; }
+      x = `${w === 8 ? 'AL' : 'AX'} × ${sN} = ${op === 'IMUL' ? sg(a) : a} × ${op === 'IMUL' ? sg(sv) : sv} = ${op === 'IMUL' ? sg(a) * sg(sv) : a * sv}. La risposta riempie ${w === 8 ? 'AX (AH:AL)' : 'DX:AX'}: alto ${hx(o.hi.v)}, basso ${rs}. CF = OF = ${F('CF')}.`; break; }
     case 'DIV': case 'IDIV': { const n = w === 8 ? st.regs.A : st.regs.D * 65536 + st.regs.A, nn = op === 'IDIV' ? (w === 8 ? sg(n, 16) : (n >= 2**31 ? n - 2**32 : n)) : n;
-      x = `${w === 8 ? 'AX' : 'DX:AX'} ÷ ${sN} = ${nn} ÷ ${op === 'IDIV' ? sg(sv) : sv} = ${op === 'IDIV' ? sg(r) : r} remainder ${op === 'IDIV' ? sg(o.hi.v) : o.hi.v}. Quotient into ${w === 8 ? 'AL' : 'AX'}, remainder into ${w === 8 ? 'AH' : 'DX'}.`; break; }
-    case 'SHL': case 'SHR': case 'SAR': case 'ROL': case 'ROR': case 'RCL': case 'RCR': x = o.count === 0 ? 'CL is 0, so nothing changes, not even the flags.' :
-      `${dN} = ${hx(dv)} ${op} by ${o.count}${o.s === 'CL' ? ' (the count in CL)' : ''} = ${rs}. The last bit moved out went into CF (${F('CF')}).${o.count !== 1 ? ' OF is only defined for a count of 1.' : ''}${['ROL','ROR','RCL','RCR'].includes(op) ? ' Rotates do not change SF, ZF or PF.' : ''}`; break;
-    case 'DAA': case 'DAS': x = `Fixes AL after ${op === 'DAA' ? 'adding' : 'subtracting'} two packed-BCD bytes: ${hx(st.regs.A & 255, 8)} becomes ${rs}, so each hex digit is back in 0–9.`; break;
-    case 'AAA': case 'AAS': x = `Fixes AL after ${op === 'AAA' ? 'adding' : 'subtracting'} unpacked BCD digits: AX ${hx(st.regs.A, 16)} becomes ${rs}.`; break;
-    case 'AAM': x = `AH = AL ÷ 10 and AL = AL mod 10: AX ${hx(st.regs.A, 16)} becomes ${rs}.`; break;
-    case 'AAD': x = `AL = AH × 10 + AL and AH = 0: AX ${hx(st.regs.A, 16)} becomes ${rs}, ready for DIV.`; break;
-    case 'CBW': x = `The sign bit of AL fills AH: AX becomes ${rs} (${sg(st.regs.A & 255, 8)} is still ${sg(r, 16)}).`; break;
-    case 'CWD': x = `The sign bit of AX fills DX: DX becomes ${hx(o.hi.v, 16)}, so DX:AX holds ${sg(st.regs.A, 16)} as 32 bits.`; break;
-    case 'LAHF': x = `AH gets SF, ZF, AF, PF and CF from the flags going in: ${rs}.`; break;
-    case 'SAHF': x = `SF, ZF, AF, PF and CF are loaded from AH (${hx(st.regs.A >> 8, 8)}).`; break;
-    case 'CLC': case 'STC': case 'CMC': case 'CLD': case 'STD': case 'CLI': case 'STI': x = `${d} Only that flag changes.`; break;
+      x = `${w === 8 ? 'AX' : 'DX:AX'} ÷ ${sN} = ${nn} ÷ ${op === 'IDIV' ? sg(sv) : sv} = ${op === 'IDIV' ? sg(r) : r} rimanente ${op === 'IDIV' ? sg(o.hi.v) : o.hi.v}. Quotient in ${w === 8 ? 'AL' : 'AX'}, rimanente in ${w === 8 ? 'AH' : 'DX'}.`; break; }
+    case 'SHL': case 'SHR': case 'SAR': case 'ROL': case 'ROR': case 'RCL': case 'RCR': x = o.count === 0 ? 'CL è 0, quindi niente cambia, nemmeno i flag.' :
+      `${dN} = ${hx(dv)} ${op} di ${o.count}${o.s === 'CL' ? ' (il conteggio in CL)' : ''} = ${rs}. L'ultimo bit spostato è andato in CF (${F('CF')}).${o.count !== 1 ? ' OF è definito solo per un conteggio 1.' : ''}${['ROL','ROR','RCL','RCR'].includes(op) ? ' Le rotazioni non cambiano SF, ZF o PF.' : ''}`; break;
+    case 'DAA': case 'DAS': x = `Risolve AL dopo ${op === 'DAA' ? 'adding' : 'subtracting'} due byte confezionate-BCD: ${hx(st.regs.A & 255, 8)} diventa ${rs}, quindi ogni cifra esagonale è di nuovo in 0–9.`; break;
+    case 'AAA': case 'AAS': x = `Risolve AL dopo che ${op === 'AAA' ? 'adding' : 'subtracting'} ha sbloccato le cifre BCD: AX ${hx(st.regs.A, 16)} diventa ${rs}.`; break;
+    case 'AAM': x = `AH = AL ÷ 10 e AL = AL mod 10: AX ${hx(st.regs.A, 16)} diventa ${rs}.`; break;
+    case 'AAD': x = `AL = AH × 10 + AL e AH = 0: AX ${hx(st.regs.A, 16)} diventa ${rs}, pronto per DIV.`; break;
+    case 'CBW': x = `Il segno di AL riempie AH: AX diventa ${rs} (${sg(st.regs.A & 255, 8)} è ancora ${sg(r, 16)}).`; break;
+    case 'CWD': x = `Il segno bit di AX riempie DX: DX diventa ${hx(o.hi.v, 16)}, così DX:AX tiene ${sg(st.regs.A, 16)} come 32 bit.`; break;
+    case 'LAHF': x = `AH ottiene SF, ZF, AF, PF e CF dalle flag che vanno in: ${rs}.`; break;
+    case 'SAHF': x = `SF, ZF, AF, PF e CF sono caricati da AH (${hx(st.regs.A >> 8, 8)}).`; break;
+    case 'CLC': case 'STC': case 'CMC': case 'CLD': case 'STD': case 'CLI': case 'STI': x = `${d} Solo che il flag cambia.`; break;
     default: if (op[0] === 'J'){ const [cond, meaning] = JCOND[op];
-      x = `CMP ${dN}, ${sN === 'the number' ? st.imm : sN} sets the flags, then ${op} tests ${cond}: ${o.taken ? 'true, so the jump is taken' : 'false, so the jump is not taken'}. It means “jump if ${meaning}”.`; }
+      x = `CMP ${dN}, ${sN === 'the number' ? st.imm : sN} imposta i flag, quindi ${op} prova ${cond}: ${o.taken ? 'vero, così il salto è preso' : 'falso, quindi il salto non è preso'}. Significa «salta se ${meaning}”.`; }
   }
-  return {title: o.asm + (op[0] === 'J' ? ` then ${op} …` : ''), desc: d, text: x};
+  return {title: o.asm + (op[0] === 'J' ? ` poi ${op} ...` : ''), desc: d, text: x};
 }
 
 function alu86Scene(n){
   const VB = [1300, 724];
   let s = '';
   /* ---- left: width and operation tabs ---- */
-  s += hot('alu-control',[16,64,288,628], R(16,64,288,628,16,'m-panel') + T(32,90,'Operations','t t-sm'),{rx:20, label:'Operation decoder: every 8086 operation'});
-  s += btnS(28,100,130,34,'8-bit','data-w="8" aria-label="8-bit operands (AL, BL, CL, DL)"') + btnS(164,100,130,34,'16-bit','data-w="16" aria-label="16-bit operands (AX, BX, CX, DX)"');
-  ALU86_GROUPS.forEach(([g, name], i) => { s += btnS(28 + (i % 2)*136, 146 + Math.floor(i/2)*40, 130, 34, name, `data-grp="${g}" aria-label="${name} operations" style="font-size:14.5px"`); });
+  s += hot('alu-control',[16,64,288,628], R(16,64,288,628,16,'m-panel') + T(32,90,'Operazioni','t t-sm'),{rx:20, label:'Operazione decoder: ogni operazione 8086'});
+  s += btnS(28,100,130,34,'8-bit','data-w="8" aria-label="Operandi a 8 bit (AL, BL, CL, DL)"') + btnS(164,100,130,34,'16-bit','data-w="16" aria-label="Operandi a 16 bit (AX, BX, CX, DX)"');
+  ALU86_GROUPS.forEach(([g, name], i) => { s += btnS(28 + (i % 2)*136, 146 + Math.floor(i/2)*40, 130, 34, name, `data-grp="${g}" aria-label="Operazioni ${name}" style="font-size:14.5px"`); });
   s += `<path class="ln" d="M28 312H292" style="opacity:.5"/>`;
-  ALU86_GROUPS.forEach(([g, , ops]) => { s += `<g data-set="${g}">` + ops.map((o, i) => btnS(28 + (i % 2)*136, 322 + Math.floor(i/2)*40, 130, 36, o, `data-op="${o}" aria-label="Operation ${o}"`)).join('') + '</g>'; });
+  ALU86_GROUPS.forEach(([g, , ops]) => { s += `<g data-set="${g}">` + ops.map((o, i) => btnS(28 + (i % 2)*136, 322 + Math.floor(i/2)*40, 130, 36, o, `data-op="${o}" aria-label="Operazione ${o}"`)).join('') + '</g>'; });
   /* ---- A and B rows with operand choices ---- */
   const rows = {a:64, b:158, r:460, h:520};
   /* one hot() per row — bundling all four into one made hovering any of them
      (Result included) also ring-highlight the others, even a hidden empty one */
-  const rowLabel = {a:'Operand A register', b:'Operand B register', r:'Result register', h:'High/remainder register'};
+  const rowLabel = {a:'Operando Un registro', b:'Registrazione Operando B', r:'Registrazione dei risultati', h:'Registrazione ad alta/remainder'};
   s += ['a','b','r','h'].map(k => hot('alu-registers',[320,rows[k],640,54], R(320,rows[k],640,54,12,'m-block', `data-row="${k}"`), {label:rowLabel[k]})).join('');
   const cellX = i => 448 + i*24 + Math.floor(i/4)*5;
   const rowBits = (k, ro) => { let c = ''; for (let i = 0; i < 16; i++){ const b = 15 - i;
@@ -229,16 +229,16 @@ function alu86Scene(n){
     return c; };
   s += T(332,rows.a+36,'A','t t-lg') + T(356,rows.a+24,'','t t-xs t-mut','data-txt="an1"') + T(356,rows.a+42,'','t t-sm','data-txt="an2"') + rowBits('a');
   s += T(332,rows.b+36,'B','t t-lg') + T(356,rows.b+24,'','t t-xs t-mut','data-txt="bn1"') + T(356,rows.b+42,'','t t-sm','data-txt="bn2"') + rowBits('b');
-  s += T(332,rows.r+24,'Result','t t-sm') + T(332,rows.r+44,'','t t-xs t-mut','data-txt="rn"') + rowBits('r', true);
+  s += T(332,rows.r+24,'Risultato','t t-sm') + T(332,rows.r+44,'','t t-xs t-mut','data-txt="rn"') + rowBits('r', true);
   s += `<g data-hirow>` + T(332,rows.h+24,'','t t-sm','data-txt="hn1"') + T(332,rows.h+44,'','t t-xs t-mut','data-txt="hn2"') + rowBits('h', true) + '</g>';
   ['a','b','r','h'].forEach(k => { s += T(854,rows[k]+26,'','t','data-txt="' + k + 'x"') + T(854,rows[k]+44,'','t t-xs t-mut','data-txt="' + k + 'd"'); });
   const chip = (row, key, label, x, y) => btnS(x, y, 50, 30, label, `data-pick="${row}" data-k="${key}" style="font-size:14px"`);
-  s += T(334,142,'A is','t t-xs t-mut','data-lbl="dst"') + ['A','B','C','D','M'].map((k, i) => chip('dst', k, k === 'M' ? 'Mem' : k + 'X', 372 + i*54, 122)).join('') + T(372,142,'','t t-xs t-mut','data-txt="dnote"');
-  s += T(334,236,'B is','t t-xs t-mut','data-lbl="src"') + ['A','B','C','D','M','I'].map((k, i) => chip('src', k, k === 'M' ? 'Mem' : k === 'I' ? 'Num' : k + 'X', 372 + i*54, 216)).join('') +
+  s += T(334,142,'A','t t-xs t-mut','data-lbl="dst"') + ['A','B','C','D','M'].map((k, i) => chip('dst', k, k === 'M' ? 'Mem' : k + 'X', 372 + i*54, 122)).join('') + T(372,142,'','t t-xs t-mut','data-txt="dnote"');
+  s += T(334,236,'B è','t t-xs t-mut','data-lbl="src"') + ['A','B','C','D','M','I'].map((k, i) => chip('src', k, k === 'M' ? 'Mem' : k === 'I' ? 'Num' : k + 'X', 372 + i*54, 216)).join('') +
        ['1','CL'].map((k, i) => chip('cnt', k, k, 372 + i*54, 216)).join('') + T(704,236,'','t t-xs t-mut','data-txt="snote"');
   /* ---- flags in ---- */
-  s += T(334,280,'Flags in','t t-sm');
-  FLAG_ORDER.forEach((f, i) => { s += `<g class="ctl flag fin" data-fin="${f}" role="switch" tabindex="0" aria-checked="false" aria-label="${FLAG_NAME[f]} flag going in"><title>${FLAG_NAME[f]} flag before the instruction</title>${R(414 + i*46, 256, 40, 36, 7, '')}${T(434 + i*46, 271, f, '', 'style="font-size:12px"')}<text x="${434 + i*46}" y="${287}" data-fv="${f}" style="font-size:14px">0</text></g>`; });
+  s += T(334,280,'flag in','t t-sm');
+  FLAG_ORDER.forEach((f, i) => { s += `<g class="ctl flag fin" data-fin="${f}" role="switch" tabindex="0" aria-checked="false" aria-label="Bandiera ${FLAG_NAME[f]} in arrivo"><title>flag ${FLAG_NAME[f]} prima dell'istruzione</title>${R(414 + i*46, 256, 40, 36, 7, '')}${T(434 + i*46, 271, f, '', 'style="font-size:12px"')}<text x="${434 + i*46}" y="${287}" data-fv="${f}" style="font-size:14px">0</text></g>`; });
   /* ---- units ---- */
   ALU86_UNITS.forEach(([u, name, full, node], i) => {
     const x = 320 + i*80.6, y = 302, cx = x + 38;
@@ -249,26 +249,26 @@ function alu86Scene(n){
     s += W([[cx, y+96],[cx, 404],[560 + i*20, 404],[560 + i*20, 418]], 'w-' + u);
   });
   /* mux sits an equal gap below the units and above Result (both 20px) */
-  s += hot('alu86-mux',[420,418,440,22], P('M420 418H860L840 440H440Z','m-acc-soft') + T(640,434,'Result MUX','t t-xs t-mid'),{label:'8086 result multiplexer'});
+  s += hot('alu86-mux',[420,418,440,22], P('M420 418H860L840 440H440Z','m-acc-soft') + T(640,434,'Risultato MUX','t t-xs t-mid'),{label:'Multiplexer del risultato dell’8086'});
   s += W([[640,440],[640,460]], 'w-res');
   /* ---- flags out ---- */
-  s += hot('flag-logic',[320,580,640,46], R(320,580,640,46,12,'m-block') + T(334,608,'Flags out','t t-sm'), {label:'Flags produced by the operation'});
-  FLAG_ORDER.forEach((f, i) => { s += `<g class="flag fout" data-fout="${f}"><title>${FLAG_NAME[f]} flag</title>${R(414 + i*46, 584, 40, 38, 7, '')}${T(434 + i*46, 599, f, '', 'style="font-size:12px"')}<text x="${434 + i*46}" y="${616}" data-fo="${f}" style="font-size:14px">0</text></g>`; });
-  s += T(832,600,'? = undefined','t t-xs t-mut') + T(832,618,'on the 8086','t t-xs t-mut');
+  s += hot('flag-logic',[320,580,640,46], R(320,580,640,46,12,'m-block') + T(334,608,'flag fuori','t t-sm'), {label:'flag prodotte dall\'operazione'});
+  FLAG_ORDER.forEach((f, i) => { s += `<g class="flag fout" data-fout="${f}"><title>Bandiera ${FLAG_NAME[f]}</title>${R(414 + i*46, 584, 40, 38, 7, '')}${T(434 + i*46, 599, f, '', 'style="font-size:12px"')}<text x="${434 + i*46}" y="${616}" data-fo="${f}" style="font-size:14px">0</text></g>`; });
+  s += T(832,600,'? = non definita','t t-xs t-mut') + T(832,618,'sull’8086','t t-xs t-mut');
   /* ---- right: registers, memory, Execute ---- */
-  s += R(976,64,308,546,14,'m-panel') + T(990,88,'Registers','t t-sm');
+  s += R(976,64,308,546,14,'m-panel') + T(990,88,'Registri','t t-sm');
   A86_REGS.forEach((k, i) => { const y = 98 + i*42;
     s += `<g data-reg="${k}">${R(986, y, 288, 38, 8, 'm-block')}${T(998, y + 25, k + 'X', 't t-sm')}${T(1034, y + 20, '', 't t-sm t-num', 'data-rv')}${T(1034, y + 34, '', 't t-xs t-mut', 'data-rh')}` +
          `${T(1112, y + 20, '', 't t-sm t-num', 'data-rn')}${T(1266, y + 20, '', 't t-xs t-end', 'data-rr')}</g>`; });
-  s += T(990,286,'Memory at DS:0000 <tspan class="t-xs t-mut" style="font-weight:500">· click a byte</tspan>','t t-sm');
+  s += T(990,286,'Memoria a DS:0000 <tspan class="t-xs t-mut" style="font-weight:500">· fare clic su un byte</tspan>','t t-sm');
   for (let c = 0; c < 8; c++) s += T(1046 + c*29, 304, c, 't t-xs t-mut t-mid');
   for (let r = 0; r < 2; r++){ s += T(990, 330 + r*36, I8086.hex(r*8, 4), 't t-xs t-mut t-num');
     for (let c = 0; c < 8; c++){ const a = r*8 + c;
-      s += `<g class="ctl memc" data-addr="${a}" role="button" tabindex="0" aria-label="Memory byte at ${I8086.hex(a, 4)}h"><title>Address ${I8086.hex(a, 4)}h</title>${R(1033 + c*29, 312 + r*36, 26, 28, 5, '')}<text x="${1046 + c*29}" y="${331 + r*36}" data-mv style="font-size:13.5px">00</text></g>`; } }
+      s += `<g class="ctl memc" data-addr="${a}" role="button" tabindex="0" aria-label="Byte di memoria a ${I8086.hex(a, 4)}h"><title>Indirizzo ${I8086.hex(a, 4)}h</title>${R(1033 + c*29, 312 + r*36, 26, 28, 5, '')}<text x="${1046 + c*29}" y="${331 + r*36}" data-mv style="font-size:13.5px">00</text></g>`; } }
   s += T(990,400,'','t t-xs t-mut','data-txt="mnote1"') + T(990,418,'','t t-xs t-mut','data-txt="mnote2"');
-  s += btnS(986,432,288,44,'Execute','data-exec aria-label="Execute the instruction"');
-  s += btnS(986,484,140,34,'Random','data-rand aria-label="Random values in registers and memory" style="font-size:14px"') + btnS(1134,484,140,34,'Reset','data-reset aria-label="Reset registers, memory and flags" style="font-size:14px"');
-  s += T(990,540,'Clock cycles on a real 8086','t t-xs t-mut') + T(990,560,'','t t-sm','data-txt="cyc"') + T(990,578,'','t t-xs t-mut','data-txt="cyc2"') + T(990,600,'','t t-xs t-mut','data-txt="execs"');
+  s += btnS(986,432,288,44,'Esegui','data-exec aria-label="Esegui l\'istruzione"');
+  s += btnS(986,484,140,34,'Casuale','data-rand aria-label="Valori radio nei registri e nella memoria" style="font-size:14px"') + btnS(1134,484,140,34,'Ripristina','data-reset aria-label="Reset registri, memoria e flag" style="font-size:14px"');
+  s += T(990,540,'Cicli di clock su un 8086','t t-xs t-mut') + T(990,560,'','t t-sm','data-txt="cyc"') + T(990,578,'','t t-xs t-mut','data-txt="cyc2"') + T(990,600,'','t t-xs t-mut','data-txt="execs"');
   /* ---- explanation ---- */
   s += T(320,650,'','t t-sm','data-txt="ex1"') + T(320,672,'','t t-sm t-mut','data-txt="ex2"') + T(320,694,'','t t-sm t-mut','data-txt="ex3"');
   s += aluModeSwitch(VB[0]/2 + 10, '8086');
@@ -318,18 +318,18 @@ function alu86Scene(n){
         const cur = row === 'dst' ? st.dst : row === 'src' ? st.src : st.cnt, allowed = row === 'cnt' || (row === 'dst' ? R.dst : R.src).includes(k);
         b.classList.toggle('on', show && cur === k); b.classList.toggle('dis', !allowed); b.setAttribute('aria-pressed', cur === k);
         if (row !== 'cnt' && k !== 'M' && k !== 'I') b.querySelector('text').textContent = regName(k, w); });
-      const fixedNote = {MUL:`MUL always multiplies ${w === 8 ? 'AL; the answer fills AX' : 'AX; the answer fills DX:AX'}`, IMUL:`IMUL always multiplies ${w === 8 ? 'AL; the answer fills AX' : 'AX; the answer fills DX:AX'}`,
-        DIV:`DIV always divides ${w === 8 ? 'AX (quotient AL, remainder AH)' : 'DX:AX (quotient AX, remainder DX)'}`, IDIV:`IDIV always divides ${w === 8 ? 'AX (quotient AL, remainder AH)' : 'DX:AX (quotient AX, remainder DX)'}`}[op];
-      txt('dnote', R.dst !== 'fixed' ? '' : fixedNote || (aSpec(op, w)[0] ? `${op} always works on ${aSpec(op, w)[3]}` : `${op} has no operands`));
+      const fixedNote = {MUL:`MUL moltiplica sempre ${w === 8 ? 'AL; la risposta riempie AX' : 'AX; la risposta riempie DX:AX'}`, IMUL:`IMUL moltiplica sempre ${w === 8 ? 'AL; la risposta riempie AX' : 'AX; la risposta riempie DX:AX'}`,
+        DIV:`DIV divide sempre ${w === 8 ? 'AX (quotient AL, residuo AH)' : 'DX: AX (quotient AX, residuo DX)'}`, IDIV:`IDIV divide sempre ${w === 8 ? 'AX (quotient AL, residuo AH)' : 'DX: AX (quotient AX, residuo DX)'}`}[op];
+      txt('dnote', R.dst !== 'fixed' ? '' : fixedNote || (aSpec(op, w)[0] ? `${op} funziona sempre su ${aSpec(op, w)[3]}` : `${op} non ha operandi`));
       el.querySelector('[data-lbl="dst"]').style.display = R.dst === 'fixed' ? 'none' : '';
       el.querySelector('[data-lbl="src"]').style.display = R.src ? '' : 'none';
       el.querySelector('[data-txt="snote"]').setAttribute('x', R.src === 'count' ? 488 : 704);
-      txt('snote', R.src === 'count' ? 'the 8086 shifts by 1 or by CL' : '');
+      txt('snote', R.src === 'count' ? 'gli 8086 turni di 1 o di CL' : '');
       /* results */
       const Rz = o.res || {v:0, w, none:true, name:''};
       showRow('r', Rz.v, Rz.none || o.error ? 0 : Rz.w, !o.error && Rz.stored);
       txt('rn', o.error ? 'not possible' : Rz.stored ? '→ ' + Rz.name : Rz.name);
-      txt('rx', o.error ? '<tspan style="fill:var(--pin-pwr)">Error</tspan>' : op[0] === 'J' ? `<tspan style="fill:var(--${o.taken ? 'accent' : 'ink-3'})">${o.taken ? 'Jump taken' : 'Not taken'}</tspan>` : Rz.none ? '' : fmt(Rz.v, Rz.w));
+      txt('rx', o.error ? '<tspan style="fill:var(--pin-pwr)">Error</tspan>' : op[0] === 'J' ? `<tspan style="fill:var(--${o.taken ? 'accent' : 'ink-3'})">${o.taken ? 'Salta su' : 'Non preso'}</tspan>` : Rz.none ? '' : fmt(Rz.v, Rz.w));
       txt('rd', o.error || Rz.none ? '' : dec(Rz.v, Rz.w));
       const H = !o.error && o.hi, hr = el.querySelector('[data-hirow]');
       hr.style.display = H ? '' : 'none'; el.querySelector('[data-row="h"].m-block').style.display = H ? '' : 'none';
@@ -348,7 +348,7 @@ function alu86Scene(n){
         const gi = el.querySelector(`[data-fin="${f}"]`); gi.classList.toggle('on', !!vin); gi.setAttribute('aria-checked', vin ? 'true' : 'false'); gi.querySelector('[data-fv]').textContent = vin;
         const go = el.querySelector(`[data-fout="${f}"]`); go.classList.toggle('on', !!vout && !und); go.classList.toggle('chg', vout !== vin && !und); go.classList.toggle('keep', und);
         go.querySelector('[data-fo]').textContent = und ? '?' : vout;
-        go.querySelector('title').textContent = `${FLAG_NAME[f]} flag: ${und ? 'undefined after ' + op + ' (the 8086 manual does not say what it will be)' : vout !== vin ? 'changes to ' + vout : 'unchanged'}`; });
+        go.querySelector('title').textContent = `Bandiera ${FLAG_NAME[f]}: ${und ? 'non definita dopo ' + op + ' (il manuale 8086 non dice che cosa sarà)' : vout !== vin ? 'modifiche a ' + vout : 'unchanged'}`; });
       /* registers and memory: current value, value after Execute, and roles */
       const roles = {A:[], B:[], C:[], D:[]};
       if (R.dst !== 'fixed' && A86_REGS.includes(st.dst)) roles[st.dst].push('A');
@@ -370,10 +370,10 @@ function alu86Scene(n){
         c.classList.toggle('will', !o.error && nv !== st.mem[a]); c.classList.toggle('flash', !!(flash && flash.mem.includes(a))); });
       const mv = readOp(st, 'M', w);
       txt('mnote1', `Mem = ${memName(ma)} = ${fmt(mv, w)}`);
-      txt('mnote2', w === 16 ? `Stored low byte first: ${I8086.hex(st.mem[ma], 2)}, then ${I8086.hex(st.mem[ma+1], 2)}` : 'A single byte');
+      txt('mnote2', w === 16 ? `Archiviato il byte basso prima: ${I8086.hex(st.mem[ma], 2)}, poi ${I8086.hex(st.mem[ma+1], 2)}` : 'Un solo byte');
       /* cycles, buttons, words */
       txt('cyc', o.error ? '—' : o.cycles.text); txt('cyc2', o.error ? '' : o.cycles.time);
-      txt('execs', st.execs ? `Done ${st.execs}: ${esc(st.last.length > 30 ? st.last.slice(0, 29) + '…' : st.last)}` : 'Press Execute to write it back');
+      txt('execs', st.execs ? `Fatto ${st.execs}: ${esc(st.last.length > 30 ? st.last.slice(0, 29) + '…' : st.last)}` : 'Premere Execute per scriverlo');
       const ex_ = el.querySelector('[data-exec]'); ex_.classList.toggle('dis', !!o.error); ex_.classList.add('on');
       el.querySelectorAll('[data-grp]').forEach(b => { const on = b.dataset.grp === st.grp; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
       el.querySelectorAll('[data-set]').forEach(g => g.style.display = g.dataset.set === st.grp ? '' : 'none');
@@ -404,7 +404,7 @@ function alu86Scene(n){
     onPress(el.querySelector('[data-exec]'), () => {
       const o = run86(st); if (o.error) return;
       flash = {regs: o.regsChanged, mem: o.memChanged};
-      st.regs = {...o.regs}; st.mem = o.mem.slice(); st.flags = o.flags; st.execs++; st.last = o.asm + (o.op[0] === 'J' ? ` then ${o.op} (${o.taken ? 'taken' : 'not taken'})` : '');
+      st.regs = {...o.regs}; st.mem = o.mem.slice(); st.flags = o.flags; st.execs++; st.last = o.asm + (o.op[0] === 'J' ? ` poi ${o.op} (${o.taken ? 'taken' : 'not taken'})` : '');
       upd(); clearTimeout(flashTimer); flashTimer = setTimeout(() => { flash = null; if (el.isConnected) upd(); }, 1600);
     });
     onPress(el.querySelector('[data-rand]'), () => { A86_REGS.forEach(k => st.regs[k] = Math.floor(Math.random() * 65536)); st.mem = st.mem.map(() => Math.floor(Math.random() * 256)); flash = null; upd(); });

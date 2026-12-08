@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="it" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{TITLE}}</title>
+  <meta name="description" content="{{DESC}}">
+  <link rel="canonical" href="{{CANONICAL}}">
+  <link rel="icon" href="favicon.svg?v={{V}}" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/ebook.css">
+</head>
+<body class="ebook">
+<!-- Pagina generata da build/build.mjs. Modificare il template o i dati sorgente. -->
+{{SVG_DEFS}}
+<header class="ebook-toolbar">
+  <a class="ebook-home" href="index.html" aria-label="Esplora il sito"><img src="favicon.svg?v={{V}}" width="32" height="32" alt=""> <span>Esplora il sito</span></a>
+  <nav aria-label="Strumenti di lettura">
+    <a href="#indice">Indice</a>
+    <button type="button" id="stampa" hidden>Stampa / Salva PDF</button>
+  </nav>
+</header>
+<main class="ebook-main">
+  <header class="ebook-cover">
+    <h1>Dentro il computer</h1>
+    <p>Dai componenti del PC alle porte logiche. Una guida illustrata con schemi, fotografie e tabelle di verità.</p>
+    <p class="ebook-attribution">Dal progetto di Ayan Sarkar</p>
+    {{COVER}}
+  </header>
+  <nav class="ebook-index" id="indice" aria-labelledby="titolo-indice">
+    <h2 id="titolo-indice">Indice</h2>
+    {{INDEX}}
+  </nav>
+  {{CONTENT}}
+</main>
+<script>
+  const printButton = document.getElementById('stampa');
+  printButton.hidden = false;
+  printButton.addEventListener('click', () => window.print());
+</script>
+</body>
+</html>

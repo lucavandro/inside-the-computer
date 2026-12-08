@@ -4,7 +4,7 @@
    the scenes, and the build script (build/build.mjs).
    No DOM access in this file.
    ========================================================== */
-var LEVELS = {1:'Computer',2:'Hardware',3:'Component architecture',4:'Digital logic',5:'Physical logic ICs'};
+var LEVELS = {1:'Computer',2:'Hardware',3:'Architettura dei componenti',4:'Logica digitale',5:'Circuiti logici integrati'};
 
 /* Every explorable part is one object in N, created with def().
    Fields:
@@ -22,7 +22,7 @@ var LEVELS = {1:'Computer',2:'Hardware',3:'Component architecture',4:'Digital lo
 var N = {};
 var ORDER = [];
 function def(id, o){
-  if (N[id]) throw new Error('Duplicate part id: ' + id);
+  if (N[id]) throw new Error('Duplicare parte id: ' + id);
   N[id] = Object.assign({id:id, children:[], ex:[], specs:[], rel:[]}, o);
   ORDER.push(id);
 }
@@ -30,7 +30,7 @@ function linkTree(){
   ORDER.forEach(function(id){ N[id].children = []; });
   ORDER.forEach(function(id){
     var p = N[id].parent;
-    if (p){ if (!N[p]) throw new Error('Unknown parent "' + p + '" for ' + id); N[p].children.push(id); }
+    if (p){ if (!N[p]) throw new Error('Ignoto genitore "' + p + '" per ' + id); N[p].children.push(id); }
   });
   /* more real-life examples (data/examples-more.js) are added to each part's own list, once */
   if (typeof EX_MORE !== 'undefined') Object.keys(EX_MORE).forEach(function(k){
@@ -50,4 +50,4 @@ var GFN = {
   NAND:function(a,b){return (a&b)^1;}, NOR:function(a,b){return (a|b)^1;},
   XOR:function(a,b){return a^b;}, XNOR:function(a,b){return (a^b)^1;}
 };
-var TT = 'Flip the input switches in the diagram. The matching truth-table row lights up.';
+var TT = 'Aziona gli interruttori degli ingressi nello schema. Si illumina la riga corrispondente nella tabella di verità.';

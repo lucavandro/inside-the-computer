@@ -17,8 +17,8 @@ function screenTex(K){
     x.shadowColor = 'rgba(0,0,0,.45)'; x.shadowBlur = 30; x.fillStyle = '#f5f7fa'; x.fillRect(150, 70, 620, 380); x.shadowBlur = 0;
     x.fillStyle = '#dfe5ec'; x.fillRect(150, 70, 620, 34);
     ['#e5533d', '#f2b705', '#3cb44b'].forEach((c, i) => { x.fillStyle = c; x.beginPath(); x.arc(172 + i * 22, 87, 7, 0, 7); x.fill(); });
-    x.fillStyle = '#0f1a24'; x.font = K.font(30, 800); x.fillText('Inside the Computer', 180, 160);
-    x.fillStyle = '#4f5f70'; x.font = K.font(18, 500); x.fillText('Click any part to look inside it', 180, 192);
+    x.fillStyle = '#0f1a24'; x.font = K.font(30, 800); x.fillText('Dentro il computer', 180, 160);
+    x.fillStyle = '#4f5f70'; x.font = K.font(18, 500); x.fillText('Esplora i componenti', 180, 192);
     /* a little tower drawing in the window */
     x.fillStyle = '#d6dde5'; x.fillRect(190, 225, 150, 200); x.fillStyle = '#11694f'; x.fillRect(205, 240, 120, 150);
     x.fillStyle = '#1e252d'; x.fillRect(240, 270, 40, 40); x.fillStyle = '#e39a12'; x.fillRect(290, 260, 10, 60); x.fillRect(305, 260, 10, 60);
@@ -140,7 +140,7 @@ export function printer(K){
   const sheets = at(box(21, 12, .25, K.plastic(0xf8f8f8, .9)), 0, 16.4, -D / 2 + 3.0, -.32, 0, 0);
   /* the top cover with the control panel; it lifts off to show the inside */
   const panelTex = K.print(9, 3, (x, w, h) => { x.fillStyle = '#16181b'; x.fillRect(0, 0, w, h);
-    x.fillStyle = '#1d6fd6'; x.fillRect(w * .05, h * .18, w * .45, h * .64); x.fillStyle = '#e7eef5'; x.font = K.font(h * .22, 700); x.fillText('Ready', w * .1, h * .58);
+    x.fillStyle = '#1d6fd6'; x.fillRect(w * .05, h * .18, w * .45, h * .64); x.fillStyle = '#e7eef5'; x.font = K.font(h * .22, 700); x.fillText('Pronto', w * .1, h * .58);
     ['#3cb44b', '#e7eef5', '#e5533d'].forEach((c, i) => { x.fillStyle = c; x.beginPath(); x.arc(w * (.62 + i * .13), h * .5, h * .14, 0, 7); x.fill(); }); }, { mat: { roughness: .25 } });
   const cover = g(at(box(W - 1, 8, D - 6, lightM, 1.0), 0, 12.0, -2.5), at(box(9, .2, 3, panelTex), 13, 16.1, 7.0, -.08, 0, 0),
     at(box(W - 1.2, .6, 4, bodyM, .25), 0, 8.4, D / 2 - 2.5));

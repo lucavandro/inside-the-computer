@@ -142,29 +142,15 @@ var SFX = (function(){
 
   /* ---- voices ---- */
   let voice = null;
-  /* Google's voices (Chrome, Android) first, then other natural-sounding ones: Microsoft's "Natural" online
-     voices (Edge) and Apple's (Safari). Voices that sound robotic (eSpeak on Linux, Microsoft's old desktop
-     voices, Apple's novelty voices) are never used: without a good voice, the step just plays its other sounds. */
-  const GOOD = [/^Google US English/, /^Google UK English Female/, /^Google UK English Male/, /^Google/,
-    /Microsoft (Aria|Jenny|Ava|Emma|Andrew|Brian|Guy|Sonia|Libby|Natasha).*(Natural|Online)/,
-    /^(Samantha|Ava|Zoe|Allison|Susan|Nicky|Evan|Tom|Serena|Daniel|Karen|Moira|Tessa|Kate|Oliver|Stephanie)( \((Enhanced|Premium)\))?$/,
-    /(Enhanced|Premium|Neural|Natural)/];
-  const ROBOTIC = /eSpeak|espeak|Microsoft (David|Zira|Mark|Hazel|George|Susan) Desktop|^(Fred|Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Deranged|Good News|Hysterical|Jester|Junior|Kathy|Organ|Pipe Organ|Princess|Ralph|Superstar|Trinoids|Whisper|Wobble|Zarvox|Eddy|Flo|Grandma|Grandpa|Reed|Rocko|Sandy|Shelley)\b/;
-  /* men's voices among the natural ones, so the person at the microphone sounds clearly unlike the narrator */
-  const MALE = /\bMale\b|\b(Guy|Andrew|Brian|Davis|Ryan|Christopher|Eric|Roger|Steffan|Daniel|Tom|Evan|Oliver|Aaron|Arthur|Gordon|Lee|Rishi)\b/i;
-  /* voice: the narrator (the best natural voice; in Chrome, Google US English). CAST: the natural voices in
-     order of preference. The person talking into the microphone is another person, a man where there is a
-     natural man's voice (in Chrome, Google UK English Male); the voice from the speakers is a third where
-     there is one. Pitch is never changed: a raised or lowered voice sounds robotic. */
+  /* Prefer natural voices, with the browser's default Italian voice as a fallback. */
+  const GOOD = [/^Google/i, /(?:Enhanced|Premium|Neural|Natural|Online)/i];
+  const MALE = /\b(Male|Diego|Giorgio|Giuseppe|Luca|Marcello|Cosimo|Benigno|Alessio)\b/i;
   let CAST = [], recVoice = null, playVoice = null;
   function pickVoice(){
     const vs = (window.speechSynthesis && speechSynthesis.getVoices()) || [];
-    const en = vs.filter(v => /^en(-|_|$)/i.test(v.lang) && !ROBOTIC.test(v.name));
-    CAST = [];
-    for (const re of GOOD){
-      en.filter(v => re.test(v.name)).sort((a, b) => (/en[-_]US/i.test(b.lang) ? 1 : 0) - (/en[-_]US/i.test(a.lang) ? 1 : 0))
-        .forEach(v => { if (CAST.indexOf(v) < 0) CAST.push(v); });
-    }
+    const rank = v => { const i = GOOD.findIndex(re => re.test(v.name)); return i === -1 ? GOOD.length : i; };
+    CAST = vs.filter(v => /^it(?:[-_]|$)/i.test(v.lang))
+      .sort((a, b) => rank(a) - rank(b) || Number(b.default) - Number(a.default));
     voice = CAST[0] || null;
     const others = CAST.filter(v => v !== voice);
     recVoice = others.find(v => MALE.test(v.name)) || others[0] || voice;
@@ -210,17 +196,17 @@ var SFX = (function(){
   /* Written forms a voice gets wrong, in the order they are applied. Decimal numbers are left as they are
      ("3.3" is read "three point three"); pieces() below never takes their point for the end of a sentence. */
   const SPEAK = [
-    [/\*\*/g, ''], [/\s*→\s*/g, ' to '], [/PWR_SW#/g, 'power switch'], [/PS_ON#/g, 'P S on'], [/PWR_OK/g, 'power OK'],
-    [/\+5\s?VSB(?:\s+standby)?/g, '5 volt standby'], [/\+?(\d+(?:\.\d+)?)\s?V\b/g, (m, n) => n + (n === '1' ? ' volt' : ' volts')],
-    [/\b0x([0-9A-F]+)\b/gi, 'hex $1'],
+    [/\*\*/g, ''], [/\s*→\s*/g, ' verso '], [/(?:segnale\s+)?PWR_SW#/g, 'segnale del pulsante di accensione'], [/PS_ON#/g, 'P S on'], [/PWR_OK/g, 'alimentazione stabile'],
+    [/\+5\s?VSB(?:\s+(?:(?:di|in)\s+)?standby)?/g, '5 volt di standby'], [/\+?(\d+(?:[.,]\d+)?)\s?V\b/g, '$1 volt'],
+    [/\b0x([0-9A-F]+)\b/gi, 'esadecimale $1'],
     /* names a voice says as a word (DRAM like the drink), or not at all */
-    [/\bM\.2\b/g, 'M dot 2'], [/\bPCIe\b/g, 'P C I Express'], [/\bI\/O\b/g, 'I O'], [/\bUEFI\b/g, 'U E F I'], [/\bLED\b/g, 'L E D'],
-    [/\bDRAM\b/g, 'D RAM'], [/\bSRAM\b/g, 'S RAM'], [/\bVRAM\b/g, 'V RAM'], [/\bdx\b/g, 'D X'], [/\bdy\b/g, 'D Y'], [/\b80(8[68])\b/g, '80 $1'], [/\b0s and 1s\b/g, 'zeros and ones'],
-    [/(\d)\s?mV\b/g, '$1 millivolts'], [/(\d)\s?fF\b/g, '$1 femtofarads'], [/(\d)\s?µs\b/g, '$1 microseconds'], [/(\d)\s?ms\b/g, '$1 milliseconds'],
+    [/\bM\.2\b/g, 'M punto 2'], [/\bPCIe\b/g, 'P C I Express'], [/\bI\/O\b/g, 'ingresso e uscita'], [/\bUEFI\b/g, 'U E F I'], [/\bLED\b/g, 'L E D'],
+    [/\bDRAM\b/g, 'D RAM'], [/\bSRAM\b/g, 'S RAM'], [/\bVRAM\b/g, 'V RAM'], [/\bdx\b/g, 'D X'], [/\bdy\b/g, 'D Y'], [/\b80(8[68])\b/g, '80 $1'], [/\b0s (?:and|e) 1s\b/g, 'zeri e uno'],
+    [/(\d)\s?mV\b/g, '$1 millivolt'], [/(\d)\s?fF\b/g, '$1 femtofarad'], [/(\d)\s?µs\b/g, '$1 microsecondi'], [/(\d)\s?ms\b/g, '$1 millisecondi'],
     [/(\d)\s?GHz\b/g, '$1 gigahertz'], [/(\d)\s?MHz\b/g, '$1 megahertz'], [/(\d)\s?kHz\b/g, '$1 kilohertz'], [/(\d)\s?Hz\b/g, '$1 hertz'],
-    [/(\d)\s?GB\/s\b/g, '$1 gigabytes per second'], [/(\d)\s?MB\/s\b/g, '$1 megabytes per second'], [/(\d)\s?Gbit\/s\b/g, '$1 gigabits per second'],
-    [/(\d)\s?MB\b/g, '$1 megabytes'], [/(\d)\s?KB\b/g, '$1 kilobytes'], [/\bGB\b/g, 'gigabytes'], [/(\d)\s?mm\b/g, '$1 millimetres'],
-    [/(\d)\s?°C\b/g, '$1 degrees'], [/\bmV\b/g, 'millivolts'], [/×/g, ' times '], [/~/g, 'about '], [/#/g, ''], [/_/g, ' '], [/\s+/g, ' ']
+    [/(\d)\s?GB\/s\b/g, '$1 gigabyte al secondo'], [/(\d)\s?MB\/s\b/g, '$1 megabyte al secondo'], [/(\d)\s?Gbit\/s\b/g, '$1 gigabit al secondo'],
+    [/(\d)\s?MB\b/g, '$1 megabyte'], [/(\d)\s?KB\b/g, '$1 kilobyte'], [/\bGB\b/g, 'gigabyte'], [/(\d)\s?mm\b/g, '$1 millimetri'],
+    [/(\d)\s?°C\b/g, '$1 gradi'], [/\bmV\b/g, 'millivolt'], [/×/g, ' per '], [/~/g, 'circa '], [/#/g, ''], [/_/g, ' '], [/\s+/g, ' ']
   ];
   const speakable = t => SPEAK.reduce((s, [re, to]) => s.replace(re, to), String(t || '')).trim();
   /* What is spoken in one go: the speakable words, cut into sentences and grouped into pieces of up to about
@@ -298,13 +284,14 @@ var SFX = (function(){
   const icon = () => '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M2 6h3l4-3v10l-4-3H2z"/>' +
     (vol <= 0 ? '<path d="M11 6l4 4M15 6l-4 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>' : WAVES[vol < .45 ? 1 : 2]) + '</svg>';
   function syncButtons(){
-    const pct = Math.round(vol * 100), label = vol > 0 ? `Sound volume ${pct}%` : 'Sound muted';
+    const pct = Math.round(vol * 100), label = vol > 0 ? `Volume audio ${pct}%` : 'Audio disattivato';
     document.querySelectorAll('[data-sfx]').forEach(b => {
-      b.innerHTML = icon(); b.setAttribute('aria-label', label + ' (click to change)'); b.title = label;
+      b.innerHTML = icon(); b.setAttribute('aria-label', label + ' (seleziona per cambiare)'); b.title = label;
       b.setAttribute('aria-haspopup', 'dialog'); b.classList.toggle('is-off', vol <= 0);
     });
-    if (pop){ pop.querySelector('input').value = pct; pop.querySelector('output').textContent = vol > 0 ? pct + '%' : 'Muted';
-      const m = pop.querySelector('.sfx-mute'); m.innerHTML = icon(); m.setAttribute('aria-label', vol > 0 ? 'Mute' : 'Unmute'); m.title = vol > 0 ? 'Mute' : 'Unmute'; }
+    if (pop){ pop.querySelector('input').value = pct; pop.querySelector('output').textContent = vol > 0 ? pct + '%' : 'Audio disattivato';
+      const m = pop.querySelector('.sfx-mute'), action = vol > 0 ? 'Disattiva audio' : 'Riattiva audio';
+      m.innerHTML = icon(); m.setAttribute('aria-label', action); m.title = action; }
   }
   let saveTimer = null, tickAt = 0;
   function setVolume(v, o = {}){
@@ -327,7 +314,7 @@ var SFX = (function(){
   function buildPop(){
     pop = document.createElement('div');
     pop.className = 'sfx-pop'; pop.hidden = true;
-    pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-label', 'Sound volume');
+    pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-label', 'Volume audio');
     /* a narrow vertical panel: the level on top, the slider (up is louder), mute nearest the speaker icon */
     pop.innerHTML = '<output></output><input type="range" min="0" max="100" step="5" aria-label="Volume" aria-orientation="vertical" orient="vertical">' +
       '<button type="button" class="pw-btn pw-ic sfx-mute"></button>';

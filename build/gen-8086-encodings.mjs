@@ -2,7 +2,7 @@
    modes, and writes each instruction's address, bytes and expected operands.
    build/test-8086-encoding.py then checks the bytes with the Capstone disassembler.
    Run: node build/gen-8086-encodings.mjs && python3 build/test-8086-encoding.py */
-import fs from 'node:fs'; import vm from 'node:vm'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
+import fs from 'node:fs'; import vm from 'node:vm'; import path from 'node:path'; import { tmpdir } from 'node:os'; import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ctx = vm.createContext({});
 for (const f of ['js/core.js', 'js/data/hardware.js', 'js/data/cpu.js', 'js/data/i8086.js', 'js/sim/i8086.js']) vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), ctx, {filename: f});
@@ -105,5 +105,5 @@ for (const [name, src] of programs){
 /* the assembler must refuse a conditional jump that is out of range */
 let farErr = '';
 try { new I8086.CPU().assemble('top: NOP\n' + 'NOP\n'.repeat(140) + 'JE top'); } catch (e){ farErr = e.message; }
-fs.writeFileSync('/tmp/8086-cases.json', JSON.stringify({cases: out, farErr}));
+fs.writeFileSync(process.argv[2] || path.join(tmpdir(), '8086-cases.json'), JSON.stringify({cases: out, farErr}));
 console.log(`${out.length} instructions from ${programs.length} programs written`);

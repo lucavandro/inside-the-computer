@@ -220,7 +220,7 @@ export function gamepad(K){
   const mcu = at(K.chip(1.25, .2, 1.1, 'PAD\nSoC'), 0, B0 + .1, -2.5);
   const battery = at(K.mesh(new T.BoxGeometry(2.9, .55, 1.0), [K.plastic(0x4b5058, .5), K.plastic(0x4b5058, .5),
     K.print(2.9, 1.0, (x, w, h) => { x.fillStyle = '#4b5058'; x.fillRect(0, 0, w, h); x.fillStyle = '#e7eef5'; x.font = K.font(h * .42, 700);
-      x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('Battery', w / 2, h / 2 + h * .03); }), K.plastic(0x4b5058, .5), K.plastic(0x4b5058, .5), K.plastic(0x4b5058, .5)]), 0, B0 + .28, -1.25);
+      x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('Batteria', w / 2, h / 2 + h * .03); }), K.plastic(0x4b5058, .5), K.plastic(0x4b5058, .5), K.plastic(0x4b5058, .5)]), 0, B0 + .28, -1.25);
   const traceM = K.glow(0x3fb68a, .5);
   const trace = pts => g(...pts.slice(1).map((p, i) => { const q = pts[i], len = Math.hypot(p[0] - q[0], p[1] - q[1]) + .08;
     return at(box(q[0] === p[0] ? .08 : len, .02, q[0] === p[0] ? len : .08, traceM), (p[0] + q[0]) / 2, B0 + .01, (p[1] + q[1]) / 2); }));
@@ -238,12 +238,12 @@ export function gamepad(K){
   const r1 = motor(-1), r2 = motor(1);
   /* the same labels as the 2D drawing */
   K.label('pad-buttons', dpad, 0, .3, 0, false, 'D-pad');
-  K.label('pad-buttons', face[3], 0, .25, 0, false, 'Buttons');
-  K.label('pad-sticks', ls, -1.85, Y + 1.35, .08, false, 'Thumbstick');
-  K.label('pad-sticks', rs, 1.85, Y + .3, 1.15, false, 'Thumbstick');
-  K.label('pad-rumble', r1, -.6, .8, .4, true, 'Rumble motor');
-  K.label('pad-rumble', r2, .2, .8, .4, true, 'Rumble motor');
-  K.label('pad-controller', mcu, 0, .12, 0, true, 'Controller and battery');
+  K.label('pad-buttons', face[3], 0, .25, 0, false, 'Pulsanti');
+  K.label('pad-sticks', ls, -1.85, Y + 1.35, .08, false, 'Levetta analogica');
+  K.label('pad-sticks', rs, 1.85, Y + .3, 1.15, false, 'Levetta analogica');
+  K.label('pad-rumble', r1, -.6, .8, .4, true, 'Motore di vibrazione');
+  K.label('pad-rumble', r2, .2, .8, .4, true, 'Motore di vibrazione');
+  K.label('pad-controller', mcu, 0, .12, 0, true, 'Controller e batteria');
   const m = g(bottom, pcb, mcu, battery, traces, ls, rs, usb, r1, r2, topShell);
   m.userData.view = [.12, 1.5, 1];
   return m;

@@ -5,60 +5,60 @@
    ========================================================== */
 /* ---------------- Level 5: physical logic ICs ---------------- */
 var GATE14 = {labels:['1A','1B','1Y','2A','2B','2Y','GND','3Y','3A','3B','4Y','4A','4B','VCC'],kinds:'iioiiopoiioiip',
-  units:[['Gate 1',[1,2,3]],['Gate 2',[4,5,6]],['Gate 3',[9,10,8]],['Gate 4',[12,13,11]]]};
+  units:[['Porta 1',[1,2,3]],['Porta 2',[4,5,6]],['Porta 3',[9,10,8]],['Porta 4',[12,13,11]]]};
 var CHIPS = {
- 'ic-7408':Object.assign({part:'74LS08',desc:'Quad 2-input AND',gate:'AND'},GATE14),
- 'ic-7432':Object.assign({part:'74LS32',desc:'Quad 2-input OR',gate:'OR'},GATE14),
+ 'ic-7408':Object.assign({part:'74LS08',desc:'Quad 2-input E',gate:'AND'},GATE14),
+ 'ic-7432':Object.assign({part:'74LS32',desc:'Quad 2 ingresso O',gate:'OR'},GATE14),
  'ic-7400':Object.assign({part:'74LS00',desc:'Quad 2-input NAND',gate:'NAND'},GATE14),
  'ic-7486':Object.assign({part:'74LS86',desc:'Quad 2-input XOR',gate:'XOR'},GATE14),
- 'ic-7402':{part:'74LS02',desc:'Quad 2-input NOR',gate:'NOR',labels:['1Y','1A','1B','2Y','2A','2B','GND','3A','3B','3Y','4A','4B','4Y','VCC'],kinds:'oiioiipiioiiop',
-   units:[['Gate 1',[2,3,1]],['Gate 2',[5,6,4]],['Gate 3',[8,9,10]],['Gate 4',[11,12,13]]]},
- 'ic-7404':{part:'74LS04',desc:'Hex inverter',gate:'NOT',labels:['1A','1Y','2A','2Y','3A','3Y','GND','4Y','4A','5Y','5A','6Y','6A','VCC'],kinds:'ioioiopoioioip',
+ 'ic-7402':{part:'74LS02',desc:'Quad NOR a 2 ingressi',gate:'NOR',labels:['1Y','1A','1B','2Y','2A','2B','GND','3A','3B','3Y','4A','4B','4Y','VCC'],kinds:'oiioiipiioiiop',
+   units:[['Porta 1',[2,3,1]],['Porta 2',[5,6,4]],['Porta 3',[8,9,10]],['Porta 4',[11,12,13]]]},
+ 'ic-7404':{part:'74LS04',desc:'Inverter di esagonale',gate:'NOT',labels:['1A','1Y','2A','2Y','3A','3Y','GND','4Y','4A','5Y','5A','6Y','6A','VCC'],kinds:'ioioiopoioioip',
    units:[['1',[1,2]],['2',[3,4]],['3',[5,6]],['4',[9,8]],['5',[11,10]],['6',[13,12]]]},
- 'ic-74283':{part:'74LS283',desc:'4-bit binary full adder',labels:['Σ2','B2','A2','Σ1','A1','B1','C0','GND','C4','Σ4','B4','A4','Σ3','A3','B3','VCC'],kinds:'oiioiiipooiioiip',
-   units:[['Bit 1',[5,6,4]],['Bit 2',[3,2,1]],['Bit 3',[14,15,13]],['Bit 4',[12,11,10]],['Carry',[7,9]]]},
- 'ic-74157':{part:'74LS157',desc:'Quad 2-to-1 multiplexer',labels:['A/B','1A','1B','1Y','2A','2B','2Y','GND','3Y','3B','3A','4Y','4B','4A','~G','VCC'],kinds:'iiioiiopoiioiiip',
-   units:[['Mux 1',[2,3,4]],['Mux 2',[5,6,7]],['Mux 3',[11,10,9]],['Mux 4',[14,13,12]],['Control',[1,15]]]},
- 'ic-7485':{part:'74LS85',desc:'4-bit magnitude comparator',labels:['B3','A<B in','A=B in','A>B in','A>B out','A=B out','A<B out','GND','B0','A0','B1','A1','A2','B2','A3','VCC'],kinds:'iiiiooopiiiiiiip',
-   units:[['Bit 3',[15,1]],['Bit 2',[13,14]],['Bit 1',[12,11]],['Bit 0',[10,9]],['Outputs',[5,6,7]],['Cascade',[2,3,4]]]},
+ 'ic-74283':{part:'74LS283',desc:'Scala completa binaria a 4 bit',labels:['Σ2','B2','A2','Σ1','A1','B1','C0','GND','C4','Σ4','B4','A4','Σ3','A3','B3','VCC'],kinds:'oiioiiipooiioiip',
+   units:[['Bit 1',[5,6,4]],['Bit 2',[3,2,1]],['Bit 3',[14,15,13]],['Numero 4',[12,11,10]],['Riporto',[7,9]]]},
+ 'ic-74157':{part:'74LS157',desc:'Quad 2 a 1 multiplexer',labels:['A/B','1A','1B','1Y','2A','2B','2Y','GND','3Y','3B','3A','4Y','4B','4A','~G','VCC'],kinds:'iiioiiopoiioiiip',
+   units:[['Mux 1',[2,3,4]],['Mux 2',[5,6,7]],['Mux 3',[11,10,9]],['Mux 4',[14,13,12]],['Controllo',[1,15]]]},
+ 'ic-7485':{part:'74LS85',desc:'comparatore di magnitudo a 4 bit',labels:['B3','A<B in','A=B in','A>B in','A>B out','A=B out','A<B out','GND','B0','A0','B1','A1','A2','B2','A3','VCC'],kinds:'iiiiooopiiiiiiip',
+   units:[['Bit 3',[15,1]],['Bit 2',[13,14]],['Bit 1',[12,11]],['Bit 0',[10,9]],['Uscite',[5,6,7]],['Cascata',[2,3,4]]]},
  'ic-7474':{part:'74LS74',desc:'Dual D flip-flop',labels:['~1CLR','1D','1CLK','~1PRE','1Q','~1Q','GND','~2Q','2Q','~2PRE','2CLK','2D','~2CLR','VCC'],kinds:'iiiioopooiiiip',
    units:[['Flip-flop 1',[1,2,3,4,5,6]],['Flip-flop 2',[13,12,11,10,9,8]]]},
 };
 function icDef(id, parent, extra){
   const c = CHIPS[id], pins = c.labels.length, vcc = pins, gnd = pins/2;
-  const lc = c.desc[0].toLowerCase()+c.desc.slice(1), what = lc + (c.gate && c.gate!=='NOT' ? ' gates' : '');
-  def(id, Object.assign({name:c.part+' chip',parent,level:5,scene:'ic',tip:`Real ${pins}-pin chip: ${what}`,
-   short:`A real ${pins}-pin chip: ${what}.`,
-   what:`The ${c.part} is an integrated circuit you can buy for a few cents and plug into a breadboard. Its ${pins}-pin package contains ${extra.inside}, sharing one power supply.`,
-   does:`Connect +5 V to pin ${vcc} and ground to pin ${gnd}. ${extra.does}`,
-   why:'Discrete logic chips let you see and test the same ideas that are hidden inside a processor. They are widely used in teaching labs and hobby-built computers.',
-   ex:[[c.part,'Low-power Schottky TTL, 5 V'],[c.part.replace('LS','HC'),'CMOS version, 2–6 V, lower power'],[c.part.replace('LS','HCT'),'CMOS with TTL-compatible inputs'],['Makers','Texas Instruments, Nexperia, onsemi and others']],
-   specs:[['Family','LS-TTL (low-power Schottky)'],['Supply','5 V (4.75–5.25 V)'],['Package',`DIP-${pins} (also surface-mount)`],['Contents',extra.contents],['Delay',extra.delay||'about 10–20 ns']],
-   fact:extra.fact, ic:true, rel:[[parent,'The concept this chip implements']]}, extra.o||{}));
+  const lc = c.desc[0].toLowerCase()+c.desc.slice(1), what = lc;
+  def(id, Object.assign({name:'Chip '+c.part,parent,level:5,scene:'ic',tip:`Chip a ${pins} pin: ${what}`,
+   short:`Un vero chip ${pins}-pin: ${what}.`,
+   what:`Lo ${c.part} è un circuito integrato che è possibile acquistare per alcuni centesimi e collegare un pannello di pane. Il pacchetto ${pins}-pin contiene ${extra.inside}, condividendo un alimentatore.`,
+   does:`Collegare +5 V per pin ${vcc} e terra per pin ${gnd}. ${extra.does}`,
+   why:'I chip logici discreti ti permettono di vedere e testare le stesse idee che si nascondono all\'interno di un processore.',
+   ex:[[c.part,'Basso potere Schottky TTL, 5 V'],[c.part.replace('LS','HC'),'Versione CMOS, 2–6 V, potenza inferiore'],[c.part.replace('LS','HCT'),'CMOS con ingressi compatibili con TTL'],['Produttori','Texas Instruments, Nexperia, onsemi e altri']],
+   specs:[['Famiglia','LS-TTL (Sottky a bassa potenza)'],['Fornitura','5 V (4.75–5.25 V)'],['Pacchetto',`DIP-${pins} (anche superficie-montaggio)`],['Contenuto',extra.contents],['Ritardo',extra.delay||'circa 10–20 ns']],
+   fact:extra.fact, ic:true, rel:[[parent,'Il concetto che questo chip implementa']]}, extra.o||{}));
 }
 
 /* ---------------- Chips (Level 5) ---------------- */
-var GATE_DOES = 'Each gate then works on its own: put logic levels on its input pins and read the result on its output pin.';
-icDef('ic-7408','and-gate',{inside:'four separate 2-input AND gates',does:GATE_DOES,contents:'4 × 2-input AND',
-  fact:'7400-series chips have been made since the 1960s, and many students still build complete 8-bit breadboard computers from them.'});
-icDef('ic-7432','or-gate',{inside:'four separate 2-input OR gates',does:GATE_DOES,contents:'4 × 2-input OR',
-  fact:'The 74LS32 has exactly the same pin layout as the 74LS08 and 74LS00, so a wrong chip in the right socket still “fits”. Always check the label.'});
-icDef('ic-7404','not-gate',{inside:'six separate inverters (NOT gates)',does:'Each inverter has one input and one output. Unused inputs should be tied to a fixed level rather than left floating.',contents:'6 × inverter',
-  fact:'Because it has six gates instead of four, the 74LS04 is called a “hex” inverter.'});
-icDef('ic-7400','nand-gate',{inside:'four separate 2-input NAND gates',does:GATE_DOES,contents:'4 × 2-input NAND',
-  fact:'The 7400 gave its number to the whole 7400 family, and since NAND is universal, a pile of 7400 chips alone is enough to build any logic circuit.'});
-icDef('ic-7402','nor-gate',{inside:'four separate 2-input NOR gates',does:'Note that the 74LS02 has a different pin layout from the 74LS00: each output comes before its inputs.',contents:'4 × 2-input NOR',
-  fact:'Unlike most 14-pin gate chips, the 74LS02 puts each gate’s output pin before its two inputs, a classic trap when wiring a breadboard.'});
-icDef('ic-7486','xor-gate',{inside:'four separate 2-input XOR gates',does:GATE_DOES,contents:'4 × 2-input XOR',
-  fact:'Paired with a 74LS283 adder, one 74LS86 turns the adder into a 4-bit adder-subtractor: the XOR gates invert B when you want to subtract.'});
-icDef('ic-74283','adder',{inside:'a complete 4-bit adder with fast carry',does:'Put two 4-bit numbers on A1–A4 and B1–B4 and a carry on C0. The sum appears on Σ1–Σ4, and the carry-out on C4.',contents:'4-bit adder with fast carry',
-  delay:'about 15–25 ns',fact:'Chain two 74LS283s, C4 into C0, and you have an 8-bit adder: exactly how many hobby breadboard CPUs do their arithmetic.'});
-icDef('ic-74157','multiplexer',{inside:'four 2-to-1 multiplexers that share one select pin',does:'When the select pin (A/B, pin 1) is 0, every Y output copies its A input; when it is 1, the B inputs are passed. The enable pin (G, pin 15) must be held low.',contents:'4 × 2-to-1 mux, shared select'});
-N['ic-74157'].fact = 'Because all four muxes share one select pin, a single 74LS157 can switch a whole 4-bit number between two sources at once.';
-icDef('ic-7474','d-flip-flop',{inside:'two separate D flip-flops with preset and clear inputs',does:'On each rising edge of CLK, Q copies D. The active-low PRE and CLR pins force Q to 1 or 0 immediately.',contents:'2 × D flip-flop',
-  fact:'Four 74LS74 chips give you eight flip-flops: enough to build one 8-bit register by hand.'});
-icDef('ic-7485','comparator',{inside:'a complete 4-bit magnitude comparator',does:'Put the two numbers on A3–A0 and B3–B0. For a single chip, tie the cascade input “A=B in” (pin 3) high and the other two cascade inputs low. The answer appears on pins 5, 6 and 7.',contents:'4-bit magnitude comparator',
-  delay:'about 20–30 ns',fact:'The three cascade inputs let several 74LS85 chips be chained: the chip handling the lower bits passes its verdict up to the next one, so you can compare 8, 12 or 16-bit numbers.'});
+var GATE_DOES = 'Ogni porta poi funziona da solo: mettere livelli logici sui suoi pin di ingresso e leggere il risultato sul suo pin di uscita.';
+icDef('ic-7408','and-gate',{inside:'quattro porte e 2 ingresso separati',does:GATE_DOES,contents:'4 × 2 ingresso E',
+  fact:'I chip della serie 7400 sono in produzione dagli anni Sessanta. Molti studenti li usano tuttora per costruire computer completi a 8 bit su breadboard.'});
+icDef('ic-7432','or-gate',{inside:'quattro porte O 2 ingresso separate',does:GATE_DOES,contents:'4 × 2 ingresso O',
+  fact:'Il 74LS32 ha esattamente lo stesso layout pin del 74LS08 e 74LS00, quindi un chip sbagliato nella presa destra ancora “adatta”.'});
+icDef('ic-7404','not-gate',{inside:'sei inverter separati (NOT gates)',does:'Ogni inverter ha un ingresso e un\'uscita. Gli ingressi non utilizzati devono essere legati a un livello fisso piuttosto che a sinistra galleggiante.',contents:'6 × inverter',
+  fact:'Poiché ha sei porte invece di quattro, il 74LS04 è chiamato un inverter “ex”.'});
+icDef('ic-7400','nand-gate',{inside:'quattro porte NAND a 2 ingressi separate',does:GATE_DOES,contents:'4 × 2 ingresso NAND',
+  fact:'Il 7400 ha dato il suo numero a tutta la famiglia 7400, e dal momento che NAND è universale, un mucchio di 7400 chip da solo è sufficiente per costruire qualsiasi circuito di logica.'});
+icDef('ic-7402','nor-gate',{inside:'quattro porte NOR separate a 2 ingressi',does:'Si noti che il 74LS02 ha un diverso layout pin dal 74LS00: ogni uscita viene prima dei suoi ingressi.',contents:'4 × 2 input NOR',
+  fact:'A differenza della maggior parte dei chip porta 14 pin, il 74LS02 mette il pin di uscita di ogni porta prima dei suoi due ingressi, una trappola classica quando si cablaggi una breadboard.'});
+icDef('ic-7486','xor-gate',{inside:'quattro porte XOR separate a 2 ingressi',does:GATE_DOES,contents:'4 × 2 input XOR',
+  fact:'Abbinato ad una scala 74LS283, una 74LS86 trasforma l\'adder in un subtrattore a 4 bit: le porte XOR invertiscono B quando si desidera sottrarre.'});
+icDef('ic-74283','adder',{inside:'una scala a 4 bit completa con il trasporto veloce',does:'Mettere due numeri a 4 bit su A1–A4 e B1–B4 e un carico su C0. La somma appare su Σ1–Σ4, e il passaggio su C4.',contents:'Scala a 4 bit con trasporto veloce',
+  delay:'circa 15–25 ns',fact:'Catena due 74LS283s, C4 in C0, e si dispone di una scala a 8 bit: esattamente quante CPU del panno per hobby fanno il loro aritmetico.'});
+icDef('ic-74157','multiplexer',{inside:'quattro multiplexers da 2 a 1 che condividono un pin selezionato',does:'Quando il pin selezionato (A/B, pin 1) è 0, ogni uscita Y copia il suo ingresso A; quando è 1, gli ingressi B sono passati. Il pin di abilitazione (G, pin 15) deve essere tenuto basso.',contents:'4 × 2-to-1 mux, selezionare condiviso'});
+N['ic-74157'].fact = 'Poiché tutti e quattro i mux condividono un pin selezionato, un singolo 74LS157 può cambiare un numero intero a 4 bit tra due sorgenti contemporaneamente.';
+icDef('ic-7474','d-flip-flop',{inside:'due infradito D separati con ingressi preimpostati e chiari',does:'Su ogni bordo in aumento di CLK, le copie D. I pin PRE e CLR attivi-bassi forzano immediatamente da Q a 1 o 0.',contents:'2 × D flip-flop',
+  fact:'Quattro 74LS74 chips ti danno otto infradito: sufficiente per costruire un registro a 8 bit a mano.'});
+icDef('ic-7485','comparator',{inside:'un comparatore di magnitudo a 4 bit completo',does:'Mettere i due numeri su A3–A0 e B3–B0. Per un singolo chip, legare l\'ingresso di cascata “A=B in” (pin 3) alto e gli altri due ingressi di cascata bassi. La risposta appare sui pin 5, 6 e 7.',contents:'comparatore di magnitudo a 4 bit',
+  delay:'circa 20–30 ns',fact:'I tre ingressi in cascata permettono di incatenare diverse 74LS85 chips: il chip che gestisce i bit inferiori passa il verdetto fino al prossimo, in modo da poter confrontare i numeri 8, 12 o 16 bit.'});
 
 /* ==========================================================
    More real chips, with pin diagrams and internal structure.
@@ -73,266 +73,266 @@ icDef('ic-7485','comparator',{inside:'a complete 4-bit magnitude comparator',doe
    datasheet for your exact part before wiring a circuit.
    ========================================================== */
 ['ic-7408','ic-7432','ic-7400','ic-7486','ic-7402','ic-7404'].forEach(id => CHIPS[id].inside = 'gates');
-Object.assign(CHIPS['ic-74283'], {inside:{cols:[[{id:'a',t:'Inputs A1–A4\nand B1–B4'}],[{id:'fa',t:'4 full adders',s:'one per bit',k:'acc'},{id:'cla',t:'Fast carry\nlogic',s:'look-ahead'}],[{id:'s',t:'Sum outputs'},{id:'co',t:'Carry out'}]],
+Object.assign(CHIPS['ic-74283'], {inside:{cols:[[{id:'a',t:'Ingressi A1–A4 e B1–B4'}],[{id:'fa',t:'4 addensatori completi',s:'uno per bit',k:'acc'},{id:'cla',t:'Logica di trasporto veloce',s:'look-ahead'}],[{id:'s',t:'Esecuzioni di Sum'},{id:'co',t:'Riporto in uscita'}]],
   arrows:[['a','fa'],['fa','s'],['a','cla'],['cla','fa'],['cla','co']], left:[['A1–A4, B1–B4','in','a']], right:[['Σ1–Σ4','out','s'],['C4','out','co']], bottom:[['C0 (carry in)','in','cla']]}});
 Object.assign(CHIPS['ic-74157'], {inside:'mux157'});
 Object.assign(CHIPS['ic-7474'], {inside:{cols:[[{id:'f1',t:'D flip-flop 1',s:'positive-edge triggered',k:'acc'},{id:'f2',t:'D flip-flop 2',s:'positive-edge triggered',k:'acc'}]],
   arrows:[], left:[['1D, 1CLK, 1PRE, 1CLR','in','f1'],['2D, 2CLK, 2PRE, 2CLR','in','f2']], right:[['1Q, 1Q̄','out','f1'],['2Q, 2Q̄','out','f2']]}});
-Object.assign(CHIPS['ic-7485'], {inside:{cols:[[{id:'in',t:'A3–A0, B3–B0'}],[{id:'eq',t:'Bit compare',s:'4 XNOR gates',k:'acc'},{id:'mag',t:'Magnitude logic',s:'first differing bit wins'}],[{id:'cas',t:'Cascade logic'}]],
+Object.assign(CHIPS['ic-7485'], {inside:{cols:[[{id:'in',t:'A3–A0, B3–B0'}],[{id:'eq',t:'Paragone',s:'4 porte XNOR',k:'acc'},{id:'mag',t:'Logica della Magnitudine',s:'first differing bit wins'}],[{id:'cas',t:'La logica del Cascade'}]],
   arrows:[['in','eq'],['eq','mag'],['mag','cas']], left:[['A3–A0, B3–B0','in','in']], right:[['A>B, A=B, A<B','out','cas']], bottom:[['cascade inputs','in','cas']]}});
 CHIPS['ic-7404'].units.forEach(u => u[0] = 'Inverter ' + u[0]);
 
 const GATE_INSIDE = 'gates';
 Object.assign(CHIPS, {
- 'ic-74266':{part:'74LS266',desc:'Quad 2-input XNOR, open collector',gate:'XNOR',labels:['1A','1B','1Y','2Y','2A','2B','GND','3A','3B','3Y','4Y','4A','4B','VCC'],kinds:'iiooiipiiooiip',
-   units:[['Gate 1',[1,2,3]],['Gate 2',[5,6,4]],['Gate 3',[8,9,10]],['Gate 4',[12,13,11]]],inside:GATE_INSIDE},
- 'ic-8086':{part:'8086',desc:'16-bit microprocessor',labels:['GND','AD14','AD13','AD12','AD11','AD10','AD9','AD8','AD7','AD6','AD5','AD4','AD3','AD2','AD1','AD0','NMI','INTR','CLK','GND',
+ 'ic-74266':{part:'74LS266',desc:'Quad 2-input XNOR, collettore aperto',gate:'XNOR',labels:['1A','1B','1Y','2Y','2A','2B','GND','3A','3B','3Y','4Y','4A','4B','VCC'],kinds:'iiooiipiiooiip',
+   units:[['Porta 1',[1,2,3]],['Porta 2',[5,6,4]],['Porta 3',[8,9,10]],['Porta 4',[12,13,11]]],inside:GATE_INSIDE},
+ 'ic-8086':{part:'8086',desc:'Microprocessore a 16 bit',labels:['GND','AD14','AD13','AD12','AD11','AD10','AD9','AD8','AD7','AD6','AD5','AD4','AD3','AD2','AD1','AD0','NMI','INTR','CLK','GND',
    'RESET','READY','~TEST','~INTA','ALE','~DEN','DT/~R','M/~IO','~WR','HLDA','HOLD','~RD','MN/~MX','~BHE/S7','A19/S6','A18/S5','A17/S4','A16/S3','AD15','VCC'],
    kinds:'pbbbbbbbbbbbbbbbiiipiiioooooooioiooooobp', power:[1,20,40], pkg:'DIP-40',
-   units:[['Address/data',[2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,39]],['Address/status',[34,35,36,37,38]],['Bus control',[24,25,26,27,28,29,32]],['Interrupts',[17,18,23]],['Clock, reset',[19,21,22]],['Bus hold',[30,31]],['Mode',[33]]],
-   inside:{groups:[['Bus interface unit (BIU)',['bus','sum','seg','ip','q']],['Execution unit (EU)',['ctl','alu','flags','regs']]],
-     cols:[[{id:'bus',t:'Bus control',s:'multiplexed bus',k:'acc'},{id:'sum',t:'Address adder',s:'segment × 16\n+ offset'}],
-           [{id:'seg',t:'Segment regs',s:'CS DS SS ES'},{id:'ip',t:'IP'},{id:'q',t:'Instruction\nqueue',s:'6 bytes'}],
-           [{id:'ctl',t:'EU control',s:'decodes\ninstructions'},{id:'alu',t:'ALU',s:'16-bit',k:'acc'},{id:'flags',t:'Flags',s:'O D I T S Z A P C'}],
-           [{id:'regs',t:'General\nregisters',s:'AX BX CX DX\nSP BP SI DI'}]],
+   units:[['Indirizzi e dati',[2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,39]],['Indirizzi e stato',[34,35,36,37,38]],['Controllo del bus',[24,25,26,27,28,29,32]],['Interruzioni',[17,18,23]],['Clock e reset',[19,21,22]],['Richiesta e rilascio del bus',[30,31]],['Modalità',[33]]],
+   inside:{groups:[['Interfaccia del bus (BIU)',['bus','sum','seg','ip','q']],['Unità di esecuzione (EU)',['ctl','alu','flags','regs']]],
+     cols:[[{id:'bus',t:'Controllo del bus',s:'bus multiplexato',k:'acc'},{id:'sum',t:'Sommatore di indirizzi',s:'segmento × 16 + offset'}],
+           [{id:'seg',t:'Registri di segmento',s:'CS DS SS ES'},{id:'ip',t:'IP'},{id:'q',t:'La coda d\'istruzione',s:'6 byte'}],
+           [{id:'ctl',t:'Controllo dell\'UE',s:'decodifica istruzioni'},{id:'alu',t:'ALU',s:'16-bit',k:'acc'},{id:'flags',t:'Flag',s:'O D I T S Z A P C'}],
+           [{id:'regs',t:'Registri generali',s:'AX BX CX DX\nSP BP SI DI'}]],
      arrows:[['sum','bus'],['seg','sum'],['ip','sum'],['bus','q'],['q','ctl'],['ctl','alu'],['alu','regs','both'],['alu','flags']],
      left:[['AD0–AD15','bi','bus'],['A16–A19, BHE','out','bus'],['RD, WR, M/IO, ALE','out','bus']], bottom:[['CLK, RESET, READY','in','ctl'],['NMI, INTR','in','ctl']]}},
- 'ic-8088':{part:'8088',desc:'16-bit CPU, 8-bit bus',labels:['GND','A14','A13','A12','A11','A10','A9','A8','AD7','AD6','AD5','AD4','AD3','AD2','AD1','AD0','NMI','INTR','CLK','GND',
+ 'ic-8088':{part:'8088',desc:'CPU a 16 bit, bus a 8 bit',labels:['GND','A14','A13','A12','A11','A10','A9','A8','AD7','AD6','AD5','AD4','AD3','AD2','AD1','AD0','NMI','INTR','CLK','GND',
    'RESET','READY','~TEST','~INTA','ALE','~DEN','DT/~R','IO/~M','~WR','HLDA','HOLD','~RD','MN/~MX','~SS0','A19/S6','A18/S5','A17/S4','A16/S3','A15','VCC'],
    kinds:'pooooooobbbbbbbbiiipiiioooooooioioooooop', power:[1,20,40], pkg:'DIP-40',
-   units:[['Address/data',[9,10,11,12,13,14,15,16]],['Address',[2,3,4,5,6,7,8,39,35,36,37,38]],['Bus control',[24,25,26,27,28,29,32,34]],['Interrupts',[17,18,23]],['Clock, reset',[19,21,22]],['Bus hold',[30,31]],['Mode',[33]]],
-   inside:{groups:[['Bus interface unit (BIU)',['bus','sum','seg','ip','q']],['Execution unit (EU)',['ctl','alu','flags','regs']]],
-     cols:[[{id:'bus',t:'Bus control',s:'8-bit data bus',k:'acc'},{id:'sum',t:'Address adder',s:'segment × 16\n+ offset'}],
-           [{id:'seg',t:'Segment regs',s:'CS DS SS ES'},{id:'ip',t:'IP'},{id:'q',t:'Instruction\nqueue',s:'4 bytes'}],
-           [{id:'ctl',t:'EU control',s:'decodes\ninstructions'},{id:'alu',t:'ALU',s:'16-bit',k:'acc'},{id:'flags',t:'Flags',s:'O D I T S Z A P C'}],
-           [{id:'regs',t:'General\nregisters',s:'AX BX CX DX\nSP BP SI DI'}]],
+   units:[['Indirizzi e dati',[9,10,11,12,13,14,15,16]],['Indirizzo',[2,3,4,5,6,7,8,39,35,36,37,38]],['Controllo del bus',[24,25,26,27,28,29,32,34]],['Interruzioni',[17,18,23]],['Clock e reset',[19,21,22]],['Richiesta e rilascio del bus',[30,31]],['Modalità',[33]]],
+   inside:{groups:[['Interfaccia del bus (BIU)',['bus','sum','seg','ip','q']],['Unità di esecuzione (EU)',['ctl','alu','flags','regs']]],
+     cols:[[{id:'bus',t:'Controllo del bus',s:'bus dati a 8 bit',k:'acc'},{id:'sum',t:'Sommatore di indirizzi',s:'segmento × 16 + offset'}],
+           [{id:'seg',t:'Registri di segmento',s:'CS DS SS ES'},{id:'ip',t:'IP'},{id:'q',t:'La coda d\'istruzione',s:'4 byte'}],
+           [{id:'ctl',t:'Controllo dell\'UE',s:'decodifica istruzioni'},{id:'alu',t:'ALU',s:'16-bit',k:'acc'},{id:'flags',t:'Flag',s:'O D I T S Z A P C'}],
+           [{id:'regs',t:'Registri generali',s:'AX BX CX DX\nSP BP SI DI'}]],
      arrows:[['sum','bus'],['seg','sum'],['ip','sum'],['bus','q'],['q','ctl'],['ctl','alu'],['alu','regs','both'],['alu','flags']],
      left:[['AD0–AD7','bi','bus'],['A8–A19','out','bus'],['RD, WR, IO/M, ALE','out','bus']], bottom:[['CLK, RESET, READY','in','ctl'],['NMI, INTR','in','ctl']]}},
- 'ic-z80':{part:'Z80',desc:'8-bit microprocessor',labels:['A11','A12','A13','A14','A15','CLK','D4','D3','D5','D6','+5V','D2','D7','D0','D1','~INT','~NMI','~HALT','~MREQ','~IORQ',
+ 'ic-z80':{part:'Z80',desc:'Microprocessore a 8 bit',labels:['A11','A12','A13','A14','A15','CLK','D4','D3','D5','D6','+5V','D2','D7','D0','D1','~INT','~NMI','~HALT','~MREQ','~IORQ',
    '~RD','~WR','~BUSACK','~WAIT','~BUSREQ','~RESET','~M1','~RFSH','GND','A0','A1','A2','A3','A4','A5','A6','A7','A8','A9','A10'],
    kinds:'oooooibbbbpbbbbiiooooooiiioopooooooooooo', power:[11,29], pkg:'DIP-40',
-   units:[['Address bus',[30,31,32,33,34,35,36,37,38,39,40,1,2,3,4,5]],['Data bus',[14,15,12,8,7,9,10,13]],['Memory / I/O',[19,20,21,22,27,28]],['Interrupts',[16,17]],['CPU control',[18,24,26]],['Bus sharing',[23,25]],['Clock',[6]]],
-   inside:{cols:[[{id:'dbi',t:'Data bus\ninterface',k:'acc'}],[{id:'ir',t:'Instruction\nregister'},{id:'dec',t:'Decoder and\ncontrol'}],[{id:'alu',t:'ALU',s:'8-bit',k:'acc'},{id:'regs',t:'Registers',s:'A F B C D E H L\n+ a second set,\nIX, IY, SP'}],[{id:'addr',t:'Address\nbuffers',s:'PC, SP'}]],
+   units:[['Indirizzo bus',[30,31,32,33,34,35,36,37,38,39,40,1,2,3,4,5]],['Data bus',[14,15,12,8,7,9,10,13]],['Memoria / I/O',[19,20,21,22,27,28]],['Interruzioni',[16,17]],['Controllo della CPU',[18,24,26]],['Condivisione degli bus',[23,25]],['Clock',[6]]],
+   inside:{cols:[[{id:'dbi',t:'Interfaccia dell\'bus dati',k:'acc'}],[{id:'ir',t:'Registro istruzioni'},{id:'dec',t:'Decoder e controllo'}],[{id:'alu',t:'ALU',s:'8-bit',k:'acc'},{id:'regs',t:'Registri',s:'A F B C D E H L + un secondo set, IX, IY, SP'}],[{id:'addr',t:'Buffer di indirizzi',s:'PC, SP'}]],
      arrows:[['dbi','ir'],['ir','dec'],['dec','alu'],['alu','regs','both'],['regs','addr'],['dbi','alu','both']],
      left:[['D0–D7','bi','dbi']], right:[['A0–A15','out','addr']], bottom:[['RD, WR, MREQ, IORQ, M1','out','dec'],['INT, NMI, WAIT, RESET','in','dec']]}},
- 'ic-6502':{part:'6502',desc:'8-bit microprocessor',labels:['VSS','RDY','Φ1','~IRQ','NC','~NMI','SYNC','VCC','A0','A1','A2','A3','A4','A5','A6','A7','A8','A9','A10','A11',
+ 'ic-6502':{part:'6502',desc:'Microprocessore a 8 bit',labels:['VSS','RDY','Φ1','~IRQ','NC','~NMI','SYNC','VCC','A0','A1','A2','A3','A4','A5','A6','A7','A8','A9','A10','A11',
    'VSS','A12','A13','A14','A15','D7','D6','D5','D4','D3','D2','D1','D0','R/~W','NC','NC','Φ0','SO','Φ2','~RES'],
    kinds:'pioiniopoooooooooooopoooobbbbbbbbonniioi', power:[1,8,21], pkg:'DIP-40',
-   units:[['Address bus',[9,10,11,12,13,14,15,16,17,18,19,20,22,23,24,25]],['Data bus',[26,27,28,29,30,31,32,33]],['Interrupts',[4,6]],['Control',[2,7,34,38,40]],['Clock',[3,37,39]],['Not connected',[5,35,36]]],
-   inside:{cols:[[{id:'dbb',t:'Data bus\nbuffer',k:'acc'}],[{id:'ir',t:'Instruction\nregister'},{id:'pla',t:'Decode (PLA)\nand timing'}],[{id:'alu',t:'ALU',s:'8-bit',k:'acc'},{id:'regs',t:'Registers',s:'A  X  Y  S  P'}],[{id:'pc',t:'Program\ncounter',s:'16-bit'},{id:'ab',t:'Address\nbuffers'}]],
+   units:[['Indirizzo bus',[9,10,11,12,13,14,15,16,17,18,19,20,22,23,24,25]],['Data bus',[26,27,28,29,30,31,32,33]],['Interruzioni',[4,6]],['Controllo',[2,7,34,38,40]],['Clock',[3,37,39]],['Non collegato',[5,35,36]]],
+   inside:{cols:[[{id:'dbb',t:'Buffer bus dati',k:'acc'}],[{id:'ir',t:'Registro istruzioni'},{id:'pla',t:'Decode (PLA) e tempistiche'}],[{id:'alu',t:'ALU',s:'8-bit',k:'acc'},{id:'regs',t:'Registri',s:'A  X  Y  S  P'}],[{id:'pc',t:'Contatore del programma',s:'16-bit'},{id:'ab',t:'Buffer di indirizzi'}]],
      arrows:[['dbb','ir'],['ir','pla'],['pla','alu'],['alu','regs','both'],['pc','ab'],['dbb','alu','both']],
      left:[['D0–D7','bi','dbb']], right:[['A0–A15','out','ab']], bottom:[['IRQ, NMI, RES, RDY','in','pla'],['R/W, SYNC','out','pla']]}},
- 'ic-6116':{part:'6116',desc:'2K × 8 static RAM',labels:['A7','A6','A5','A4','A3','A2','A1','A0','D0','D1','D2','GND','D3','D4','D5','D6','D7','~CS','A10','~OE','~WE','A9','A8','VCC'],
-   kinds:'iiiiiiiibbbpbbbbbiiiiiip', pkg:'DIP-24', units:[['Address',[8,7,6,5,4,3,2,1,23,22,19]],['Data',[9,10,11,13,14,15,16,17]],['Control',[18,20,21]]],
-   inside:{cols:[[{id:'row',t:'Row decoder'},{id:'cd',t:'Column decoder'}],[{id:'arr',t:'Memory array',s:'16,384 SRAM cells',k:'acc'},{id:'col',t:'Column I/O',s:'sense amplifiers'}],[{id:'io',t:'Data buffers'},{id:'ctl',t:'Control logic',s:'read / write'}]],
+ 'ic-6116':{part:'6116',desc:'2K × 8 RAM statica',labels:['A7','A6','A5','A4','A3','A2','A1','A0','D0','D1','D2','GND','D3','D4','D5','D6','D7','~CS','A10','~OE','~WE','A9','A8','VCC'],
+   kinds:'iiiiiiiibbbpbbbbbiiiiiip', pkg:'DIP-24', units:[['Indirizzo',[8,7,6,5,4,3,2,1,23,22,19]],['Dati',[9,10,11,13,14,15,16,17]],['Controllo',[18,20,21]]],
+   inside:{cols:[[{id:'row',t:'Decodificatore di riga'},{id:'cd',t:'Decodificatore di colonna'}],[{id:'arr',t:'Array di memoria',s:'16,384 cellule SRAM',k:'acc'},{id:'col',t:'Colonna I/O',s:'amplificatori di lettura'}],[{id:'io',t:'Buffer di dati'},{id:'ctl',t:'Logica di controllo',s:'lettura / scrittura'}]],
      arrows:[['row','arr'],['cd','col'],['arr','col','both'],['col','io','both'],['ctl','io']], left:[['A0–A10','in',['row','cd']]], right:[['D0–D7','bi','io']], bottom:[['CS, OE, WE','in','ctl']]}},
- 'ic-62256':{part:'62256',desc:'32K × 8 static RAM',labels:['A14','A12','A7','A6','A5','A4','A3','A2','A1','A0','D0','D1','D2','GND','D3','D4','D5','D6','D7','~CS','A10','~OE','A11','A9','A8','A13','~WE','VCC'],
-   kinds:'iiiiiiiiiibbbpbbbbbiiiiiiiip', pkg:'DIP-28', units:[['Address',[10,9,8,7,6,5,4,3,25,24,21,23,2,26,1]],['Data',[11,12,13,15,16,17,18,19]],['Control',[20,22,27]]],
-   inside:{cols:[[{id:'row',t:'Row decoder'},{id:'cd',t:'Column decoder'}],[{id:'arr',t:'Memory array',s:'262,144 SRAM cells',k:'acc'},{id:'col',t:'Column I/O',s:'sense amplifiers'}],[{id:'io',t:'Data buffers'},{id:'ctl',t:'Control logic',s:'read / write'}]],
+ 'ic-62256':{part:'62256',desc:'32K × 8 RAM statica',labels:['A14','A12','A7','A6','A5','A4','A3','A2','A1','A0','D0','D1','D2','GND','D3','D4','D5','D6','D7','~CS','A10','~OE','A11','A9','A8','A13','~WE','VCC'],
+   kinds:'iiiiiiiiiibbbpbbbbbiiiiiiiip', pkg:'DIP-28', units:[['Indirizzo',[10,9,8,7,6,5,4,3,25,24,21,23,2,26,1]],['Dati',[11,12,13,15,16,17,18,19]],['Controllo',[20,22,27]]],
+   inside:{cols:[[{id:'row',t:'Decodificatore di riga'},{id:'cd',t:'Decodificatore di colonna'}],[{id:'arr',t:'Array di memoria',s:'262,144 cellule SRAM',k:'acc'},{id:'col',t:'Colonna I/O',s:'amplificatori di lettura'}],[{id:'io',t:'Buffer di dati'},{id:'ctl',t:'Logica di controllo',s:'lettura / scrittura'}]],
      arrows:[['row','arr'],['cd','col'],['arr','col','both'],['col','io','both'],['ctl','io']], left:[['A0–A14','in',['row','cd']]], right:[['D0–D7','bi','io']], bottom:[['CS, OE, WE','in','ctl']]}},
- 'ic-4164':{part:'4164',desc:'64K × 1 dynamic RAM',labels:['NC','D','~W','~RAS','A0','A2','A1','VCC','A7','A5','A4','A3','A6','Q','~CAS','VSS'],
-   kinds:'niiiiiipiiiiioip', power:[8,16], pkg:'DIP-16', units:[['Row / column',[5,7,6,12,11,10,13,9]],['Data in / out',[2,14]],['Strobes',[4,15,3]]],
-   inside:{cols:[[{id:'ral',t:'Row\nlatch',s:'captured\nby RAS'},{id:'cal',t:'Column\nlatch',s:'captured\nby CAS'}],[{id:'rd',t:'Row\ndecoder'},{id:'cd',t:'Column\ndecoder'}],[{id:'arr',t:'Memory\narray',s:'65,536 cells:\ntransistor +\ncapacitor',k:'acc'},{id:'sa',t:'Sense amps\nand refresh'}],[{id:'io',t:'Data in / out'}]],
-     arrows:[['ral','rd'],['cal','cd'],['rd','arr'],['cd','sa'],['arr','sa','both'],['sa','io','both']], left:[['A0–A7','in',['ral','cal']],['RAS','in','ral'],['CAS','in','cal']], right:[['D in, Q out','bi','io']], bottom:[['W (write)','in','io']]}},
+ 'ic-4164':{part:'4164',desc:'64K × 1 RAM dinamica',labels:['NC','D','~W','~RAS','A0','A2','A1','VCC','A7','A5','A4','A3','A6','Q','~CAS','VSS'],
+   kinds:'niiiiiipiiiiioip', power:[8,16], pkg:'DIP-16', units:[['Riga / colonna',[5,7,6,12,11,10,13,9]],['Dati in / out',[2,14]],['Strobi',[4,15,3]]],
+   inside:{cols:[[{id:'ral',t:'Latch di riga',s:'catturato da RAS'},{id:'cal',t:'Latch di colonna',s:'catturato da CAS'}],[{id:'rd',t:'Decodificatore di riga'},{id:'cd',t:'Decoder a colonna'}],[{id:'arr',t:'Array di memoria',s:'65,536 celle: transistor + condensatore',k:'acc'},{id:'sa',t:'Amplificatori e rinfresco'}],[{id:'io',t:'Dati in / out'}]],
+     arrows:[['ral','rd'],['cal','cd'],['rd','arr'],['cd','sa'],['arr','sa','both'],['sa','io','both']], left:[['A0–A7','in',['ral','cal']],['RAS','in','ral'],['CAS','in','cal']], right:[['D in, Q out','bi','io']], bottom:[['W (scrivi)','in','io']]}},
  'ic-27c256':{part:'27C256',desc:'32K × 8 EPROM',labels:['VPP','A12','A7','A6','A5','A4','A3','A2','A1','A0','O0','O1','O2','GND','O3','O4','O5','O6','O7','~CE','A10','~OE','A11','A9','A8','A13','A14','VCC'],
-   kinds:'piiiiiiiiiooopoooooiiiiiiiip', power:[1,14,28], pkg:'DIP-28', units:[['Address',[10,9,8,7,6,5,4,3,25,24,21,23,2,26,27]],['Data out',[11,12,13,15,16,17,18,19]],['Control',[20,22]]],
-   inside:{cols:[[{id:'row',t:'Row decoder'},{id:'cd',t:'Column decoder'}],[{id:'arr',t:'EPROM array',s:'262,144 floating-\ngate cells',k:'acc'},{id:'col',t:'Column select',s:'and programming'}],[{id:'out',t:'Output\nbuffers'},{id:'ctl',t:'Chip and\noutput enable'}]],
-     arrows:[['row','arr'],['cd','col'],['arr','col'],['col','out'],['ctl','out']], left:[['A0–A14','in',['row','cd']]], right:[['O0–O7','out','out']], bottom:[['VPP (program)','pwr','col'],['CE, OE','in','ctl']]}},
+   kinds:'piiiiiiiiiooopoooooiiiiiiiip', power:[1,14,28], pkg:'DIP-28', units:[['Indirizzo',[10,9,8,7,6,5,4,3,25,24,21,23,2,26,27]],['Data out',[11,12,13,15,16,17,18,19]],['Controllo',[20,22]]],
+   inside:{cols:[[{id:'row',t:'Decodificatore di riga'},{id:'cd',t:'Decodificatore di colonna'}],[{id:'arr',t:'Matrice EPROM',s:'262.144 celle a gate flottante',k:'acc'},{id:'col',t:'Seleziona colonna',s:'e programmazione'}],[{id:'out',t:'Buffer di uscita'},{id:'ctl',t:'Chip e output abilitano'}]],
+     arrows:[['row','arr'],['cd','col'],['arr','col'],['col','out'],['ctl','out']], left:[['A0–A14','in',['row','cd']]], right:[['O0–O7','out','out']], bottom:[['VPP (programma)','pwr','col'],['CE, OE','in','ctl']]}},
  'ic-w25q128':{part:'W25Q128',desc:'128 Mbit SPI flash',labels:['~CS','DO','~WP','GND','DI','CLK','~HOLD','VCC'],kinds:'ioipiiip', pkg:'SOIC-8',
-   units:[['SPI bus',[1,2,5,6]],['Protect / hold',[3,7]]],
-   inside:{cols:[[{id:'spi',t:'SPI interface\nand control',k:'acc'}],[{id:'st',t:'Status\nregisters'},{id:'adr',t:'Address\ncounter'}],[{id:'buf',t:'Page buffer',s:'256 bytes'},{id:'hv',t:'High-voltage\ngenerator'}],[{id:'arr',t:'Flash array',s:'16 MB',k:'acc'}]],
+   units:[['Bus SPI',[1,2,5,6]],['Proteggere / tenere',[3,7]]],
+   inside:{cols:[[{id:'spi',t:'Interfaccia e controllo SPI',k:'acc'}],[{id:'st',t:'Registrazioni di stato'},{id:'adr',t:'Contatore di indirizzo'}],[{id:'buf',t:'Buffer di pagina',s:'256 byte'},{id:'hv',t:'Generatore ad alta tensione'}],[{id:'arr',t:'Array flash',s:'16 MB',k:'acc'}]],
      arrows:[['spi','st','both'],['spi','adr'],['adr','buf'],['buf','arr','both'],['hv','arr']], left:[['CS, CLK, DI','in','spi'],['DO','out','spi']], bottom:[['WP, HOLD','in','spi']]}},
- 'ic-24c02':{part:'24C02',desc:'2 Kbit I²C EEPROM',labels:['A0','A1','A2','GND','SDA','SCL','WP','VCC'],kinds:'iiipbiip', pkg:'DIP-8 / SOIC-8',
-   units:[['Chip address',[1,2,3]],['I²C bus',[5,6]],['Write protect',[7]]],
-   inside:{cols:[[{id:'i2c',t:'I²C interface',s:'start / stop,\nacknowledge',k:'acc'}],[{id:'cnt',t:'Word address\ncounter'},{id:'cmp',t:'Device address\ncompare'}],[{id:'arr',t:'EEPROM array',s:'256 × 8',k:'acc'},{id:'wp',t:'Write control',s:'charge pump'}]],
+ 'ic-24c02':{part:'24C02',desc:'EEPROM I²C da 2 kbit',labels:['A0','A1','A2','GND','SDA','SCL','WP','VCC'],kinds:'iiipbiip', pkg:'DIP-8 / SOIC-8',
+   units:[['Indirizzo del chip',[1,2,3]],['Bus I²C',[5,6]],['Scrivere proteggere',[7]]],
+   inside:{cols:[[{id:'i2c',t:'Interfaccia I²C',s:'inizio / arresto, riconoscimento',k:'acc'}],[{id:'cnt',t:'Contatore dell\'indirizzo di Word'},{id:'cmp',t:'Indirizzo del dispositivo'}],[{id:'arr',t:'Array di EEPROM',s:'256 × 8',k:'acc'},{id:'wp',t:'Controllo di scrittura',s:'pompa di carica'}]],
      arrows:[['i2c','cnt','both'],['i2c','cmp'],['cnt','arr','both'],['wp','arr']], left:[['SDA','bi','i2c'],['SCL','in','i2c']], bottom:[['A0–A2','in','cmp'],['WP','in','wp']]}},
  'ic-555':{part:'NE555',desc:'Timer',labels:['GND','TRIG','OUT','~RESET','CTRL','THR','DIS','VCC'],kinds:'pioiiiop', power:[1,8], pkg:'DIP-8',
-   units:[['Timing inputs',[2,6]],['Output',[3]],['Discharge',[7]],['Reset, control',[4,5]]],
-   inside:{cols:[[{id:'div',t:'Voltage divider',s:'three 5 kΩ\nresistors: ⅓\nand ⅔ of VCC'}],[{id:'c1',t:'Comparator 1',s:'THR above\n⅔ VCC?'},{id:'c2',t:'Comparator 2',s:'TRIG below\n⅓ VCC?'}],[{id:'ff',t:'Flip-flop',s:'set / reset',k:'acc'}],[{id:'out',t:'Output stage'},{id:'dis',t:'Discharge\ntransistor'}]],
+   units:[['Ingressi di temporizzazione',[2,6]],['Uscita',[3]],['Scarico',[7]],['Ripristino, controllo',[4,5]]],
+   inside:{cols:[[{id:'div',t:'Divisore di tensione',s:'tre resistori da 5 kΩ:\n⅓ e ⅔ di VCC'}],[{id:'c1',t:'Comparatore 1',s:'THR supera\n⅔ di VCC?'},{id:'c2',t:'Comparatore 2',s:'TRIG sotto\n⅓ di VCC?'}],[{id:'ff',t:'Flip-flop',s:'set / reset',k:'acc'}],[{id:'out',t:'Fase di uscita'},{id:'dis',t:'Trasmettitore di scarico'}]],
      arrows:[['div','c1'],['div','c2'],['c1','ff'],['c2','ff'],['ff','out'],['ff','dis']], left:[['CTRL','in','div']], right:[['OUT','out','out'],['DIS','out','dis']], bottom:[['THR','in','c1'],['TRIG','in','c2'],['RESET','in','ff']]}},
- 'ic-74161':{part:'74LS161',desc:'4-bit binary counter',labels:['~CLR','CLK','A','B','C','D','ENP','GND','~LOAD','ENT','QD','QC','QB','QA','RCO','VCC'],kinds:'iiiiiiipiiooooop',
-   units:[['Load inputs',[3,4,5,6]],['Outputs',[14,13,12,11]],['Count control',[2,7,10,15]],['Load, clear',[1,9]]],
-   inside:{cols:[[{id:'in',t:'Load inputs',s:'A B C D'}],[{id:'nx',t:'Next-state logic',s:'count up or load'},{id:'ca',t:'Carry logic'}],[{id:'ff',t:'4 flip-flops',k:'acc'}]],
+ 'ic-74161':{part:'74LS161',desc:'Contatore binario a 4 bit',labels:['~CLR','CLK','A','B','C','D','ENP','GND','~LOAD','ENT','QD','QC','QB','QA','RCO','VCC'],kinds:'iiiiiiipiiooooop',
+   units:[['Ingressi di carico',[3,4,5,6]],['Uscite',[14,13,12,11]],['Controllo del conteggio',[2,7,10,15]],['Carico, chiaro',[1,9]]],
+   inside:{cols:[[{id:'in',t:'Ingressi di carico',s:'A B C D'}],[{id:'nx',t:'La logica del prossimo stato',s:'conteggio o caricamento'},{id:'ca',t:'Logica di trasporto'}],[{id:'ff',t:'4 flip-flop',k:'acc'}]],
      arrows:[['in','nx'],['nx','ff'],['ff','nx'],['ff','ca']], left:[['A–D','in','in']], right:[['QA–QD','out','ff'],['RCO','out','ca']], bottom:[['CLK, CLR, LOAD','in','ff'],['ENP, ENT','in','nx']]}},
- 'ic-74138':{part:'74LS138',desc:'3-to-8 line decoder',labels:['A','B','C','~G2A','~G2B','G1','~Y7','GND','~Y6','~Y5','~Y4','~Y3','~Y2','~Y1','~Y0','VCC'],kinds:'iiiiiiopooooooop',
-   units:[['Select inputs',[1,2,3]],['Enables',[6,4,5]],['Outputs',[15,14,13,12,11,10,9,7]]],
-   inside:{cols:[[{id:'buf',t:'Input buffers',s:'A, B, C and\ntheir inverses'}],[{id:'dec',t:'8 NAND gates',s:'one per output',k:'acc'},{id:'en',t:'Enable logic',s:'G1 · G2A̅ · G2B̅'}],[{id:'y',t:'Outputs',s:'active low'}]],
+ 'ic-74138':{part:'74LS138',desc:'decodificatore da 3 a 8 linee',labels:['A','B','C','~G2A','~G2B','G1','~Y7','GND','~Y6','~Y5','~Y4','~Y3','~Y2','~Y1','~Y0','VCC'],kinds:'iiiiiiopooooooop',
+   units:[['Selezionare gli ingressi',[1,2,3]],['Abilita',[6,4,5]],['Uscite',[15,14,13,12,11,10,9,7]]],
+   inside:{cols:[[{id:'buf',t:'Buffer di input',s:'A, B, C e i loro inversi'}],[{id:'dec',t:'8 porte NAND',s:'una per uscita',k:'acc'},{id:'en',t:'Abilitare la logica',s:'G1 · G2A̅ · G2B̅'}],[{id:'y',t:'Uscite',s:'attivo a livello basso'}]],
      arrows:[['buf','dec'],['en','dec'],['dec','y']], left:[['A, B, C','in','buf']], right:[['Y0–Y7','out','y']], bottom:[['G1, G2A, G2B','in','en']]}},
- 'ic-74245':{part:'74LS245',desc:'Octal bus transceiver',labels:['DIR','A1','A2','A3','A4','A5','A6','A7','A8','GND','B8','B7','B6','B5','B4','B3','B2','B1','~OE','VCC'],kinds:'ibbbbbbbbpbbbbbbbbip',
-   units:[['A side',[2,3,4,5,6,7,8,9]],['B side',[18,17,16,15,14,13,12,11]],['Control',[1,19]]],
-   inside:{cols:[[{id:'a',t:'A1–A8'}],[{id:'ab',t:'8 buffers A → B',k:'acc'},{id:'ba',t:'8 buffers B → A',k:'acc'},{id:'ctl',t:'Direction and\nenable logic'}],[{id:'b',t:'B1–B8'}]],
+ 'ic-74245':{part:'74LS245',desc:'Trasmettitore di bus Octal',labels:['DIR','A1','A2','A3','A4','A5','A6','A7','A8','GND','B8','B7','B6','B5','B4','B3','B2','B1','~OE','VCC'],kinds:'ibbbbbbbbpbbbbbbbbip',
+   units:[['Un lato',[2,3,4,5,6,7,8,9]],['Lato B',[18,17,16,15,14,13,12,11]],['Controllo',[1,19]]],
+   inside:{cols:[[{id:'a',t:'A1–A8'}],[{id:'ab',t:'8 buffer A → B',k:'acc'},{id:'ba',t:'8 buffer B → A',k:'acc'},{id:'ctl',t:'Direzione e abilitare la logica'}],[{id:'b',t:'B1–B8'}]],
      arrows:[['a','ab'],['ab','b'],['b','ba'],['ba','a'],['ctl','ba']], left:[['A1–A8','bi','a']], right:[['B1–B8','bi','b']], bottom:[['DIR, OE','in','ctl']]}},
- 'ic-74373':{part:'74LS373',desc:'Octal latch, 3-state',labels:['~OC','1Q','1D','2D','2Q','3Q','3D','4D','4Q','GND','LE','5Q','5D','6D','6Q','7Q','7D','8D','8Q','VCC'],kinds:'ioiiooiiopioiiooiiop',
-   units:[['D inputs',[3,4,7,8,13,14,17,18]],['Q outputs',[2,5,6,9,12,15,16,19]],['Control',[1,11]]],
-   inside:{cols:[[{id:'d',t:'D inputs'}],[{id:'lat',t:'8 D latches',s:'transparent while LE = 1',k:'acc'},{id:'ctl',t:'Latch enable'}],[{id:'buf',t:'3-state output\nbuffers'}]],
-     arrows:[['d','lat'],['lat','buf'],['ctl','lat']], left:[['1D–8D','in','d']], right:[['1Q–8Q','out','buf']], bottom:[['LE','in','ctl'],['OC (output control)','in','buf']]}},
- 'ic-74273':{part:'74LS273',desc:'Octal D flip-flop with clear',labels:['~CLR','1Q','1D','2D','2Q','3Q','3D','4D','4Q','GND','CLK','5Q','5D','6D','6Q','7Q','7D','8D','8Q','VCC'],kinds:'ioiiooiiopioiiooiiop',
-   units:[['D inputs',[3,4,7,8,13,14,17,18]],['Q outputs',[2,5,6,9,12,15,16,19]],['Clock, clear',[11,1]]],
-   inside:{cols:[[{id:'d',t:'D inputs'}],[{id:'ff',t:'8 D flip-flops',s:'rising-edge triggered',k:'acc'}],[{id:'q',t:'Q outputs'}]],
+ 'ic-74373':{part:'74LS373',desc:'Tacco di ottale, 3-stato',labels:['~OC','1Q','1D','2D','2Q','3Q','3D','4D','4Q','GND','LE','5Q','5D','6D','6Q','7Q','7D','8D','8Q','VCC'],kinds:'ioiiooiiopioiiooiiop',
+   units:[['Ingressi D',[3,4,7,8,13,14,17,18]],['Uscite Q',[2,5,6,9,12,15,16,19]],['Controllo',[1,11]]],
+   inside:{cols:[[{id:'d',t:'Ingressi D'}],[{id:'lat',t:'8 lattine D',s:'trasparente mentre LE = 1',k:'acc'},{id:'ctl',t:'Attaccare la serratura'}],[{id:'buf',t:'buffer di uscita a 3 stati'}]],
+     arrows:[['d','lat'],['lat','buf'],['ctl','lat']], left:[['1D–8D','in','d']], right:[['1Q–8Q','out','buf']], bottom:[['LE','in','ctl'],['OC (controllo di uscita)','in','buf']]}},
+ 'ic-74273':{part:'74LS273',desc:'Flip-flop Octal D con chiaro',labels:['~CLR','1Q','1D','2D','2Q','3Q','3D','4D','4Q','GND','CLK','5Q','5D','6D','6Q','7Q','7D','8D','8Q','VCC'],kinds:'ioiiooiiopioiiooiiop',
+   units:[['Ingressi D',[3,4,7,8,13,14,17,18]],['Uscite Q',[2,5,6,9,12,15,16,19]],['Clock e azzeramento',[11,1]]],
+   inside:{cols:[[{id:'d',t:'Ingressi D'}],[{id:'ff',t:'8 flip-flop D',s:'rising-edge triggered',k:'acc'}],[{id:'q',t:'Uscite Q'}]],
      arrows:[['d','ff'],['ff','q']], left:[['1D–8D','in','d']], right:[['1Q–8Q','out','q']], bottom:[['CLK, CLR','in','ff']]}},
- 'ic-74181':{part:'74LS181',desc:'4-bit ALU, 32 functions',labels:['B0','A0','S3','S2','S1','S0','Cn','M','F0','F1','F2','GND','F3','A=B','P','Cn+4','G','B3','A3','B2','A2','B1','A1','VCC'],kinds:'iiiiiiiiooopoooooiiiiiip',
-   units:[['A inputs',[2,23,21,19]],['B inputs',[1,22,20,18]],['Function select',[6,5,4,3,8]],['Carry in',[7]],['F outputs',[9,10,11,13]],['Look-ahead, A=B',[15,16,17,14]]],
-   inside:{cols:[[{id:'in',t:'A0–A3, B0–B3'}],[{id:'fn',t:'Function\ngenerator',s:'16 logic or\n16 arithmetic',k:'acc'},{id:'sel',t:'Select decode',s:'S0–S3, M'}],[{id:'cla',t:'Carry\nlook-ahead'},{id:'out',t:'Outputs'}]],
+ 'ic-74181':{part:'74LS181',desc:'ALU a 4 bit, 32 funzioni',labels:['B0','A0','S3','S2','S1','S0','Cn','M','F0','F1','F2','GND','F3','A=B','P','Cn+4','G','B3','A3','B2','A2','B1','A1','VCC'],kinds:'iiiiiiiiooopoooooiiiiiip',
+   units:[['Ingressi',[2,23,21,19]],['Ingressi B',[1,22,20,18]],['Selezionare la funzione',[6,5,4,3,8]],['Riporto in ingresso',[7]],['Uscite F',[9,10,11,13]],['Guarda, A=B',[15,16,17,14]]],
+   inside:{cols:[[{id:'in',t:'A0–A3, B0–B3'}],[{id:'fn',t:'Generatore di funzione',s:'16 logica o 16 aritmetica',k:'acc'},{id:'sel',t:'Selezionare il codice',s:'S0–S3, M'}],[{id:'cla',t:'Carry look-ahead'},{id:'out',t:'Uscite'}]],
      arrows:[['in','fn'],['sel','fn'],['fn','cla'],['fn','out'],['cla','out']], left:[['A0–A3, B0–B3','in','in']], right:[['F0–F3, A=B','out','out'],['P, G, Cn+4','out','cla']], bottom:[['S0–S3, M','in','sel'],['Cn','in','cla']]}},
- 'ic-74194':{part:'74LS194',desc:'4-bit universal shift register',labels:['~CLR','SR','A','B','C','D','SL','GND','S0','S1','CLK','QD','QC','QB','QA','VCC'],kinds:'iiiiiiipiiioooop',
-   units:[['Parallel in',[3,4,5,6]],['Serial in',[2,7]],['Mode',[9,10]],['Outputs',[15,14,13,12]],['Clock, clear',[11,1]]],
-   inside:{cols:[[{id:'in',t:'Inputs',s:'A–D, SR, SL'}],[{id:'mux',t:'4 × 4-to-1 mux',s:'hold, right, left, load',k:'acc'},{id:'mode',t:'Mode control'}],[{id:'ff',t:'4 flip-flops',k:'acc'}]],
-     arrows:[['in','mux'],['mode','mux'],['mux','ff'],['ff','mux']], left:[['A–D, SR, SL','in','in']], right:[['QA–QD','out','ff']], bottom:[['S0, S1','in','mode'],['CLK, CLR','in','ff']]}},
- 'ic-74151':{part:'74LS151',desc:'8-to-1 data selector',labels:['D3','D2','D1','D0','Y','~W','~G','GND','C','B','A','D7','D6','D5','D4','VCC'],kinds:'iiiiooipiiiiiiip',
-   units:[['Data inputs',[4,3,2,1,15,14,13,12]],['Select',[11,10,9]],['Outputs',[5,6]],['Enable',[7]]],
+ 'ic-74194':{part:'74LS194',desc:'registro di spostamento universale a 4 bit',labels:['~CLR','SR','A','B','C','D','SL','GND','S0','S1','CLK','QD','QC','QB','QA','VCC'],kinds:'iiiiiiipiiioooop',
+   units:[['Parallelamente',[3,4,5,6]],['Ingressi seriali',[2,7]],['Modalità',[9,10]],['Uscite',[15,14,13,12]],['Clock e azzeramento',[11,1]]],
+   inside:{cols:[[{id:'in',t:'Ingressi',s:'A-D, SR, SL'}],[{id:'mux',t:'4 × 4 a 1 mx',s:'tenere, destra, sinistra, carico',k:'acc'},{id:'mode',t:'Controllo della modalità'}],[{id:'ff',t:'4 flip-flop',k:'acc'}]],
+     arrows:[['in','mux'],['mode','mux'],['mux','ff'],['ff','mux']], left:[['A-D, SR, SL','in','in']], right:[['QA–QD','out','ff']], bottom:[['S0, S1','in','mode'],['CLK, CLR','in','ff']]}},
+ 'ic-74151':{part:'74LS151',desc:'Selettore di dati 8 a 1',labels:['D3','D2','D1','D0','Y','~W','~G','GND','C','B','A','D7','D6','D5','D4','VCC'],kinds:'iiiiooipiiiiiiip',
+   units:[['Ingressi dati',[4,3,2,1,15,14,13,12]],['Seleziona',[11,10,9]],['Uscite',[5,6]],['Abilitare',[7]]],
    inside:'mux151'},
- 'ic-7805':{part:'7805',desc:'5 V voltage regulator',labels:['IN','GND','OUT'],kinds:'ipo',power:[],pkg:'TO-220',to220:true,
-   units:[['Input',[1]],['Ground',[2]],['Output',[3]]],
-   inside:{cols:[[{id:'ref',t:'Voltage\nreference',s:'band-gap'}],[{id:'amp',t:'Error\namplifier',k:'acc'},{id:'prot',t:'Protection',s:'current limit,\nthermal shutdown'}],[{id:'pass',t:'Pass\ntransistor',k:'acc'}]],
-     arrows:[['ref','amp'],['amp','pass'],['prot','pass'],['pass','amp']], left:[['IN (7–25 V)','in','pass']], right:[['OUT (5 V)','out','pass']], bottom:[['GND','pwr','ref']]}},
- 'ic-lm317':{part:'LM317',desc:'Adjustable regulator',labels:['ADJ','OUT','IN'],kinds:'ioi',power:[],pkg:'TO-220',to220:true,
-   units:[['Adjust',[1]],['Output',[2]],['Input',[3]]],
-   inside:{cols:[[{id:'ref',t:'1.25 V\nreference'}],[{id:'amp',t:'Error\namplifier',k:'acc'},{id:'prot',t:'Protection',s:'current limit,\nthermal shutdown'}],[{id:'pass',t:'Pass\ntransistor',k:'acc'}]],
-     arrows:[['ref','amp'],['amp','pass'],['prot','pass'],['pass','amp']], left:[['IN','in','pass']], right:[['OUT','out','pass']], bottom:[['ADJ (to resistor divider)','in','ref']]}},
- 'ic-lm386':{part:'LM386',desc:'Low-voltage audio amplifier',labels:['GAIN','−IN','+IN','GND','VOUT','VS','BYPASS','GAIN'],kinds:'iiipopii',power:[4,6],pkg:'DIP-8',
-   units:[['Inputs',[2,3]],['Output',[5]],['Gain set',[1,8]],['Bypass',[7]]],
-   inside:{cols:[[{id:'in',t:'Differential\ninput stage',k:'acc'}],[{id:'gain',t:'Gain stage',s:'20 × (up to 200 ×)'}],[{id:'out',t:'Push-pull\noutput stage',k:'acc'}]],
+ 'ic-7805':{part:'7805',desc:'Regolatore di tensione 5 V',labels:['IN','GND','OUT'],kinds:'ipo',power:[],pkg:'TO-220',to220:true,
+   units:[['Ingresso',[1]],['Campo di applicazione',[2]],['Uscita',[3]]],
+   inside:{cols:[[{id:'ref',t:'Riferimento di tensione',s:'band-gap'}],[{id:'amp',t:'Amplificatore di errore',k:'acc'},{id:'prot',t:'Protection',s:'limite di corrente, spegnimento termico'}],[{id:'pass',t:'Passaggio transistor',k:'acc'}]],
+     arrows:[['ref','amp'],['amp','pass'],['prot','pass'],['pass','amp']], left:[['IN (7–25 V)','in','pass']], right:[['Fuori (5 V)','out','pass']], bottom:[['GND','pwr','ref']]}},
+ 'ic-lm317':{part:'LM317',desc:'Regolatore regolabile',labels:['ADJ','OUT','IN'],kinds:'ioi',power:[],pkg:'TO-220',to220:true,
+   units:[['Regolare',[1]],['Uscita',[2]],['Ingresso',[3]]],
+   inside:{cols:[[{id:'ref',t:'1.25 V riferimento'}],[{id:'amp',t:'Amplificatore di errore',k:'acc'},{id:'prot',t:'Protection',s:'limite di corrente, spegnimento termico'}],[{id:'pass',t:'Passaggio transistor',k:'acc'}]],
+     arrows:[['ref','amp'],['amp','pass'],['prot','pass'],['pass','amp']], left:[['IN','in','pass']], right:[['OUT','out','pass']], bottom:[['ADJ (per resistere al divisore)','in','ref']]}},
+ 'ic-lm386':{part:'LM386',desc:'Amplificatore audio a bassa tensione',labels:['GAIN','−IN','+IN','GND','VOUT','VS','BYPASS','GAIN'],kinds:'iiipopii',power:[4,6],pkg:'DIP-8',
+   units:[['Ingressi',[2,3]],['Uscita',[5]],['Set di Gain',[1,8]],['Bypass',[7]]],
+   inside:{cols:[[{id:'in',t:'Fase di ingresso differenziale',k:'acc'}],[{id:'gain',t:'Fase di guadagno',s:'20 × (fino a 200 ×)'}],[{id:'out',t:'Fase di uscita push-pull',k:'acc'}]],
      arrows:[['in','gain'],['gain','out']], left:[['+IN, −IN','in','in']], right:[['VOUT','out','out']], bottom:[['GAIN (1, 8)','in','gain'],['BYPASS','in','in']]}},
- 'ic-max232':{part:'MAX232',desc:'RS-232 driver / receiver',labels:['C1+','V+','C1−','C2+','C2−','V−','T2OUT','R2IN','R2OUT','T2IN','T1IN','R1OUT','R1IN','T1OUT','GND','VCC'],kinds:'nonnnooioiioiopp',power:[15,16],pkg:'DIP-16',
-   units:[['Charge pump',[1,2,3,4,5,6]],['Driver 1',[11,14]],['Driver 2',[10,7]],['Receiver 1',[13,12]],['Receiver 2',[8,9]]],
-   inside:{cols:[[{id:'ttl',t:'TTL side',s:'0 V / 5 V'}],[{id:'drv',t:'2 drivers',s:'TTL → RS-232',k:'acc'},{id:'rcv',t:'2 receivers',s:'RS-232 → TTL',k:'acc'},{id:'cp',t:'Charge pump',s:'makes +10 V\nand −10 V'}],[{id:'rs',t:'RS-232 side',s:'±10 V'}]],
+ 'ic-max232':{part:'MAX232',desc:'RS-232 driver / ricevitore',labels:['C1+','V+','C1−','C2+','C2−','V−','T2OUT','R2IN','R2OUT','T2IN','T1IN','R1OUT','R1IN','T1OUT','GND','VCC'],kinds:'nonnnooioiioiopp',power:[15,16],pkg:'DIP-16',
+   units:[['Pompa di carica',[1,2,3,4,5,6]],['Driver 1',[11,14]],['Driver 2',[10,7]],['Ricevitore 1',[13,12]],['Ricevitore 2',[8,9]]],
+   inside:{cols:[[{id:'ttl',t:'Lato TTL',s:'0 V / 5 V'}],[{id:'drv',t:'2 driver',s:'TTL → RS-232',k:'acc'},{id:'rcv',t:'2 ricevitori',s:'RS-232 → TTL',k:'acc'},{id:'cp',t:'Pompa di carica',s:'rende +10 V e −10 V'}],[{id:'rs',t:'RS-232 lato',s:'±10 V'}]],
      arrows:[['ttl','drv'],['drv','rs'],['rs','rcv'],['rcv','ttl'],['cp','drv']], left:[['T1IN, T2IN','in','ttl'],['R1OUT, R2OUT','out','ttl']], right:[['T1OUT, T2OUT','out','rs'],['R1IN, R2IN','in','rs']], bottom:[['C1±, C2± capacitors','n','cp']]}},
 });
 
 /* ---------------- part pages for the new chips ---------------- */
 function chipDef(id, parent, o){
   const c = CHIPS[id];
-  def(id, Object.assign({name: c.part + ' chip', parent, level:5, scene:'ic', ic:true, tip:`Real chip: ${c.desc}`,
-    rel:[[parent, 'Where this kind of chip is used']]}, o));
+  def(id, Object.assign({name: 'Chip ' + c.part, parent, level:5, scene:'ic', ic:true, tip:`Chip reale: ${c.desc}`,
+    rel:[[parent, 'Dove questo tipo di chip viene utilizzato']]}, o));
 }
 /* 74-series logic (text generated by icDef) */
-icDef('ic-74266','xnor-gate',{inside:'four 2-input XNOR gates with open-collector outputs',does:'Each output needs a pull-up resistor (for example 4.7 kΩ to +5 V) to produce a logic 1.',contents:'4 × 2-input XNOR (open collector)',
-  fact:'Open-collector outputs can be wired together: any gate pulling low wins. This “wired-AND” trick was common before 3-state buses.'});
+icDef('ic-74266','xnor-gate',{inside:'quattro porte XNOR a 2 ingressi con uscite open-collector',does:'Ogni uscita ha bisogno di un resistore pull-up (ad esempio 4.7 kΩ a +5 V) per produrre una logica 1.',contents:'4 × 2-input XNOR (collettore aperto)',
+  fact:'Le uscite open-collector possono essere cablate insieme: qualsiasi porta che tira le vincite basse. Questo trucco “wired-AND” era comune prima di bus a 3 stati.'});
 N['xnor-gate'].chip = 'ic-74266'; delete N['xnor-gate'].chipNote;
-icDef('ic-74161','control-unit',{inside:'a 4-bit synchronous binary counter that can also be loaded with any value',does:'On each clock edge it counts up when ENP and ENT are high, or loads A–D when LOAD is low. RCO goes high at 15 so counters can be chained.',contents:'4-bit counter with parallel load',
-  fact:'Breadboard CPUs often use a 74LS161 as the program counter: it counts through instructions and loads a new address for jumps.'});
-icDef('ic-74138','decoder',{inside:'a 3-to-8 line decoder with three enable inputs',does:'Put a 3-bit number on A, B and C. With G1 high and G2A, G2B low, exactly one output (Y0–Y7) goes low.',contents:'3-to-8 decoder',
-  fact:'Computers use 74LS138s as address decoders: the top address bits choose which memory or I/O chip is switched on.'});
-icDef('ic-74245','bus-interface',{inside:'eight bidirectional bus buffers',does:'DIR chooses the direction, A to B or B to A. Pulling OE high disconnects both sides.',contents:'8 × bidirectional buffer',
-  fact:'8086 and 8088 systems commonly used 74LS245 chips to buffer the data bus between the processor and the rest of the machine.'});
-icDef('ic-74373','bus-interface',{inside:'eight transparent D latches with 3-state outputs',does:'While LE is high the outputs follow the inputs; when LE goes low they hold the value. In 8086 systems the ALE pin drives LE to capture the address from the shared AD pins.',contents:'8 × D latch, 3-state',
-  fact:'Three 74LS373 latches are needed to hold the full 20-bit address of an 8086.'});
-icDef('ic-74273','registers',{inside:'eight D flip-flops with a shared clock and clear',does:'On each rising clock edge all eight Q outputs copy their D inputs. CLR low resets them all to 0.',contents:'8 × D flip-flop',
-  fact:'One 74LS273 is a complete 8-bit register: the same job as a row of eight separate flip-flops.'});
-icDef('ic-74181','alu',{inside:'a complete 4-bit ALU',does:'Four select pins (S0–S3) and the mode pin M choose one of 16 logic or 16 arithmetic functions. P and G connect to a 74182 look-ahead carry chip for wider ALUs.',contents:'4-bit ALU, 32 functions',
-  fact:'The 74181 was used in the Xerox Alto, the 1973 computer that pioneered the mouse-driven graphical desktop.', o:{ex:[['74LS181','Low-power Schottky TTL'],['74F181','Faster “FAST” TTL version'],['74182','Companion look-ahead carry generator']]}});
-icDef('ic-74194','shifter',{inside:'a 4-bit bidirectional universal shift register',does:'S0 and S1 choose the mode: hold, shift right, shift left or parallel load. Each clock edge then moves the bits.',contents:'4-bit shift register',
-  fact:'One chip can hold, shift left, shift right or load: a tiny version of the ALU’s shifter.'});
-icDef('ic-74151','multiplexer',{inside:'an 8-to-1 data selector',does:'A, B and C choose which of D0–D7 appears on Y; W gives the opposite value. G must be low to enable it.',contents:'8-to-1 multiplexer',
-  fact:'With the select pins as inputs and D0–D7 wired to 0 or 1, a 74LS151 can act as any 3-input logic function.'});
+icDef('ic-74161','control-unit',{inside:'un contatore binario sincronizzato a 4 bit che può anche essere caricato con qualsiasi valore',does:'Su ogni fronte di clock conta fino quando ENP e ENT sono alti, o carichi A-D quando LOAD è basso. RCO va alto a 15 in modo che i contatori possono essere incatenati.',contents:'Contatore a 4 bit con carico parallelo',
+  fact:'Le CPU del pannello spesso usano un 74LS161 come contatore del programma: conta attraverso le istruzioni e carica un nuovo indirizzo per i salti.'});
+icDef('ic-74138','decoder',{inside:'un decoder di linea 3-to-8 con tre ingressi di abilitazione',does:'Metta un numero a 3 bit su A, B e C. Con G1 alto e G2A, G2B basso, esattamente un output (Y0–Y7) va basso.',contents:'decodificatore 3-to-8',
+  fact:'I computer utilizzano 74LS138 come decodificatori di indirizzi: i bit dell\'indirizzo superiore scelgono quale memoria o chip I/O è acceso.'});
+icDef('ic-74245','bus-interface',{inside:'otto buffer bidirezionali dell\'bus',does:'DIR sceglie la direzione, A a B o B a A. Tirando OE alta si disconnette entrambi i lati.',contents:'8 × buffer bidirezionale',
+  fact:'8086 e 8088 sistemi comunemente utilizzati 74LS245 chip per tamponare il bus di dati tra il processore e il resto della macchina.'});
+icDef('ic-74373','bus-interface',{inside:'otto latches D trasparenti con uscite a 3 stati',does:'Mentre LE è alta le uscite seguono gli ingressi; quando LE va a basso tengono il valore. In sistemi 8086 il pin ALE guida LE per catturare l\'indirizzo dai pin AD condivisi.',contents:'8 × Tacco D, 3-stato',
+  fact:'Sono necessari tre latches 74LS373 per contenere l\'indirizzo a 20 bit completo di un 8086.'});
+icDef('ic-74273','registers',{inside:'otto flip-flop D con clock e azzeramento condivisi',does:'Su ogni fronte di clock in aumento tutte le otto uscite Q copiano i loro ingressi D. CLR bassa li resetta tutti a 0.',contents:'8 × D flip-flop',
+  fact:'One 74LS273 è un registro a 8 bit completo: lo stesso lavoro di una fila di otto infradito separati.'});
+icDef('ic-74181','alu',{inside:'aLU a 4 bit completo',does:'I quattro pin di selezione (S0–S3) e il pin di modalità M scelgono una delle 16 funzioni logiche o delle 16 funzioni aritmetiche. P e G si possono collegare a un 74182 per anticipare il riporto nelle ALU più larghe.',contents:'ALU a 4 bit, 32 funzioni',
+  fact:'Il 74181 è stato utilizzato nell\'Xerox Alto, il computer del 1973 che ha pionierizzato il desktop grafico a punta del mouse.', o:{ex:[['74LS181','Schottky TTL a bassa potenza'],['74F181','Più veloce “FAST” versione TTL'],['74182','Generatore di trasporto a testa d\'aspetto composto']]}});
+icDef('ic-74194','shifter',{inside:'un registro di spostamento universale bidirezionale a 4 bit',does:'S0 e S1 scelgono la modalità: mantenimento, scorrimento a destra o a sinistra oppure caricamento parallelo. I bit vengono aggiornati a ogni fronte di clock.',contents:'Registro dei turni a 4 bit',
+  fact:'Un chip può tenere, spostare a sinistra, spostare a destra o caricare: una piccola versione del cambio ALU.'});
+icDef('ic-74151','multiplexer',{inside:'un selettore di dati da 8 a 1',does:'A, B e C scelgono quale di D0–D7 appare su Y; W dà il valore opposto. G deve essere basso per abilitarlo.',contents:'Multisala da 8 a 1',
+  fact:'Con i pin selezionati come ingressi e D0–D7 cablati a 0 o 1, un 74LS151 può agire come qualsiasi funzione logica a 3 ingressi.'});
 
 /* processors */
-chipDef('ic-8086','i8086',{short:'The 40-pin chip that launched the x86 family in 1978.',
- what:'The 8086 is a 16-bit microprocessor with about 29,000 transistors. Inside, two parts work at the same time: the bus interface unit fetches instructions into a 6-byte queue, and the execution unit runs them.',
- does:'To save pins, the lower 16 address lines share pins with the 16 data lines (AD0–AD15). ALE tells external latches, such as the 74LS373, when those pins carry an address. With 20 address lines it can reach 1 MB of memory.',
- why:'Every PC processor since, including today’s Core and Ryzen chips, can still run 8086 instructions. That is where the name “x86” comes from.',
- ex:[['Intel 8086','5, 8 and 10 MHz versions'],['Intel 8088','Same insides, 8-bit bus'],['NEC V30','Faster pin-compatible version'],['Availability','Long discontinued; sold as surplus for retro projects']],
- specs:[['Data bus','16 bits'],['Address bus','20 bits (1 MB)'],['Transistors','about 29,000'],['Clock','5–10 MHz'],['Package','DIP-40'],['Modes','minimum (single CPU) or maximum (with coprocessor)']],
- fact:'Pin 33 (MN/MX) switches the chip’s personality. In maximum mode, pins 24–31 change their jobs so the 8086 can work with an 8087 maths coprocessor and a bus controller chip.'});
-chipDef('ic-8088','i8086',{short:'The 8086’s sibling with an 8-bit data bus, used in the original IBM PC.',
- what:'The 8088 has the same registers and instructions as the 8086, but an 8-bit external data bus and a 4-byte instruction queue instead of 6 bytes.',
- does:'Each 16-bit value needs two bus trips, so it is slower, but it could use cheaper 8-bit memory and support chips.',
- why:'IBM chose the 8088 for its 1981 Personal Computer, which is why the PC world grew up on x86.',
- ex:[['IBM PC (5150)','8088 at 4.77 MHz'],['IBM PC/XT','Also 8088'],['NEC V20','Faster pin-compatible version']],
- specs:[['Data bus','8 bits (outside), 16-bit registers inside'],['Address bus','20 bits (1 MB)'],['Instruction queue','4 bytes'],['Package','DIP-40']],
- fact:'The first IBM PC ran at 4.77 MHz: one 14.318 MHz crystal, divided by 3 for the processor and by 4 for the colour-TV signal (3.58 MHz).'});
-chipDef('ic-z80','cpu',{short:'An 8-bit processor from 1976 that powered countless home computers and calculators.',
- what:'The Z80 runs all the Intel 8080’s instructions plus many more. Its address bus (A0–A15) and data bus (D0–D7) have their own pins, so no external latch is needed.',
- does:'It can address 64 KB of memory and 256 I/O ports, and has a second set of registers it can swap in instantly when handling interrupts.',
- why:'Its simple, complete pinout made it a favourite for hobby, teaching and embedded computers for decades.',
- ex:[['ZX Spectrum','Sinclair home computer (1982)'],['Amstrad CPC, MSX','Home computers'],['TI-83 / TI-84','Graphing calculators'],['Availability','Zilog announced in 2024 that the standalone Z84C00 would be discontinued']],
- specs:[['Data bus','8 bits'],['Address bus','16 bits (64 KB)'],['Clock','2.5–20 MHz (CMOS versions)'],['Package','DIP-40, also PLCC-44']],
- fact:'The Z80 has a built-in refresh counter (the R register and RFSH pin), so early computers could use cheap dynamic RAM without extra refresh circuits.'});
-chipDef('ic-6502','cpu',{short:'The low-cost 8-bit processor inside the Apple II, the Commodore 64 and the NES.',
- what:'The 6502 has very few registers: an accumulator A, index registers X and Y, a stack pointer S, a status register P and the program counter.',
- does:'It uses a 16-bit address bus (64 KB) and an 8-bit data bus. Many instructions work on the first 256 bytes of memory, the “zero page”, which acts like extra registers.',
- why:'It launched at $25 in 1975, far cheaper than rivals such as the Motorola 6800, and helped start the home-computer boom.',
- ex:[['Apple II, BBC Micro','Home computers'],['Commodore 64','Uses the 6510 variant'],['Nintendo NES','Uses the Ricoh 2A03 variant'],['WDC W65C02S','Modern CMOS version, still in production']],
- specs:[['Data bus','8 bits'],['Address bus','16 bits (64 KB)'],['Transistors','about 3,500'],['Package','DIP-40']],
- fact:'Three of its 40 pins are not connected to anything (pins 5, 35 and 36).'});
+chipDef('ic-8086','i8086',{short:'Il chip 40 pin che ha lanciato la famiglia x86 nel 1978.',
+ what:'L\'8086 è un microprocessore a 16 bit con circa 29.000 transistor. All\'interno, due parti funzionano allo stesso tempo: l\'unità di interfaccia bus effettua le istruzioni in una coda di 6 byte, e l\'unità di esecuzione li gestisce.',
+ does:'Per salvare i pin, le linee di indirizzi inferiori di 16 condividono i pin con le 16 linee di dati (AD0–AD15).ALE dice lancette esterne, come il 74LS373, quando questi pin portano un indirizzo. Con 20 linee di indirizzo può raggiungere 1 MB di memoria.',
+ why:'I processori x86 successivi, compresi gli attuali Core e Ryzen, possono ancora eseguire le istruzioni dell’8086. Da qui deriva il nome «x86».',
+ ex:[['Intel 8086','versioni 5, 8 e 10 MHz'],['Intel 8088','Stessi interni, bus a 8 bit'],['NEC V30','Versione più veloce compatibile con pin'],['Disponibilità','A lungo termine; venduto come eccedenza per progetti retrò']],
+ specs:[['Data bus','16 bit'],['Indirizzo bus','20 bit (1 MB)'],['Trasmettitori','circa 29.000'],['Clock','5-10 MHz'],['Pacchetto','DIP-40'],['Modalità','minimo (single CPU) o massimo (con coprocessore)']],
+ fact:'Pin 33 (MN/MX) commuta la personalità del chip. In modalità massima, i pin 24–31 cambiano il loro lavoro in modo che l\'8086 possa lavorare con un coprocessore di matematica 8087 e un chip del controller dell\'bus.'});
+chipDef('ic-8088','i8086',{short:'L\'8086 sibling con un data bus a 8 bit, utilizzato nel PC IBM originale.',
+ what:'L\'8088 ha gli stessi registri e le stesse istruzioni dell\'8086, ma un bus dati esterno a 8 bit e una coda di istruzioni a 4 byte invece di 6 byte.',
+ does:'Ogni valore a 16 bit ha bisogno di due viaggi in bus, quindi è più lento, ma potrebbe utilizzare chip di memoria e supporto a 8 bit più economici.',
+ why:'IBM ha scelto l\'8088 per il suo Personal Computer del 1981, motivo per cui il mondo del PC è cresciuto su x86.',
+ ex:[['IBM PC (5150)','8088 a 4,77 MHz'],['IBM PC/XT','Anche 8088'],['NEC V20','Versione più veloce compatibile con pin']],
+ specs:[['Data bus','8 bit (outside), 16 bit registri all\'interno'],['Indirizzo bus','20 bit (1 MB)'],['La coda d\'istruzione','4 byte'],['Pacchetto','DIP-40']],
+ fact:'Il primo PC IBM ha funzionato a 4.77 MHz: un cristallo 14.318 MHz, diviso da 3 per il processore e da 4 per il segnale TV a colori (3.58 MHz).'});
+chipDef('ic-z80','cpu',{short:'Un processore a 8 bit del 1976 che ha alimentato innumerevoli computer e calcolatrici casalinghe.',
+ what:'La Z80 gestisce tutte le istruzioni di Intel 8080 più molti altri. Il suo bus di indirizzo (A0–A15) e il databus (D0–D7) hanno i propri pin, quindi non è necessario alcun fermo esterno.',
+ does:'Può indirizzare 64 KB di memoria e 256 porte I/O, e ha un secondo insieme di registri in grado di scambiare istantaneamente quando si tratta di interruzioni.',
+ why:'Il suo pinout semplice e completo lo ha reso un favorito per hobby, insegnare e computer incorporati per decenni.',
+ ex:[['ZX Spectrum','Computer di casa Sinclair (1982)'],['CPC Amstrad, MSX','Home computer'],['TI-83 / TI-84','Calcolatrici di grafico'],['Disponibilità','Zilog annunciò nel 2024 che il standalone Z84C00 sarebbe stato interrotto']],
+ specs:[['Data bus','8 bit'],['Indirizzo bus','16 bit (64 KB)'],['Clock','2.5–20 MHz (versione CMOS)'],['Pacchetto','DIP-40, anche PLCC-44']],
+ fact:'Lo Z80 ha un contatore di aggiornamento integrato (il registro R e il pin RFSH), quindi i primi computer potrebbero utilizzare RAM dinamica a buon mercato senza circuiti di aggiornamento extra.'});
+chipDef('ic-6502','cpu',{short:'Il processore a 8 bit a basso costo all\'interno della Apple II, il Commodore 64 e il NES.',
+ what:'Il 6502 ha pochissimi registri: un accumulatore A, indice registra X e Y, uno stack pointer S, un registro di stato P e il contatore del programma.',
+ does:'Usa un bus di indirizzo a 16 bit (64 KB) e un data bus a 8 bit. Molte istruzioni funzionano sui primi 256 byte di memoria, la “pagina zero”, che agisce come registri extra.',
+ why:'Ha lanciato a $25 nel 1975, molto più economico di rivali come il Motorola 6800, e ha aiutato a iniziare il boom home-computer.',
+ ex:[['Apple II, BBC Micro','Home computer'],['Commodore 64','Utilizza la variante 6510'],['Nintendo NES','Utilizza la variante Ricoh 2A03'],['WDC W65C02S','Versione CMOS moderna, ancora in produzione']],
+ specs:[['Data bus','8 bit'],['Indirizzo bus','16 bit (64 KB)'],['Trasmettitori','circa 3.500'],['Pacchetto','DIP-40']],
+ fact:'Tre dei suoi 40 pin non sono collegati a nulla (pin 5, 35 e 36).'});
 
 /* memory and firmware */
-chipDef('ic-6116','sram',{short:'A classic 2 KB static RAM chip (2,048 × 8 bits).',
- what:'The 6116 stores 16,384 bits as 2,048 bytes in SRAM cells, so it keeps its data as long as power is on, with no refresh.',
- does:'Put an 11-bit address on A0–A10 and pull CS low to select the chip. Then pull OE low to read, or WE low to write, the byte on D0–D7.',
- why:'One address in, one byte out: it is the textbook example of how memory connects to a processor’s buses.',
- ex:[['6116','2K × 8 SRAM (now obsolete)'],['62256','32K × 8, still made'],['CPU cache','The same SRAM idea on the processor die']],
- specs:[['Organisation','2,048 × 8 bits'],['Access time','about 100–200 ns'],['Package','DIP-24']],
- fact:'The pins tell the story: 11 address pins for 2,048 locations, and 8 data pins because each location holds one byte.'});
-chipDef('ic-62256','sram',{short:'A 32 KB static RAM (32,768 × 8), still used in hobby computers.',
- what:'The 62256 is a bigger member of the same family, with 15 address pins (A0–A14) choosing one of 32,768 bytes.',
- does:'It works like the 6116: select with CS, read with OE, write with WE. CMOS versions use so little power when idle that a small battery can keep their data for years.',
- why:'It is the usual RAM chip in breadboard and single-board retro computers.',
- ex:[['Alliance AS6C62256','In current production'],['Battery-backed RAM','Old game cartridges kept saves this way'],['6502 and Z80 projects','Typical main memory']],
- specs:[['Organisation','32,768 × 8 bits'],['Access time','about 55–70 ns'],['Package','DIP-28, also SOP-28']],
- fact:'Its pins follow the JEDEC standard, so they line up with 28-pin ROMs such as the 27C256, and many boards accept either chip.'});
-chipDef('ic-4164','dram',{short:'A classic 64 Kbit dynamic RAM chip that shows how DRAM addresses work.',
- what:'The 4164 stores 65,536 bits, one per address. To save pins, the 16-bit address is sent in two halves over the same eight pins (A0–A7): first the row, then the column.',
- does:'The row address is captured when RAS (row address strobe) goes low, and the column address when CAS goes low. Data goes in on D and comes out on Q. Every row must be refreshed every few milliseconds.',
- why:'Modern DDR memory still works this way, with row (activate) and column (read or write) commands.',
- ex:[['4164','Used in many early-1980s computers'],['41256','256 Kbit version'],['DDR5','Still uses row and column addressing']],
- specs:[['Organisation','65,536 × 1 bit'],['Refresh','every row every few milliseconds'],['Package','DIP-16']],
- fact:'Early computers needed eight 4164 chips side by side to store 64 KB: one chip for each bit of every byte.'});
-chipDef('ic-27c256','bios',{short:'A 32 KB erasable programmable ROM, the classic home of BIOS code.',
- what:'An EPROM stores bits as charge trapped on floating gates. Versions with a quartz window are erased by shining ultraviolet light through it for about 20 minutes.',
- does:'Reading works like RAM: an address on A0–A14, CE and OE low, and the byte appears on O0–O7. Programming uses a higher voltage on VPP.',
- why:'PC firmware lived on chips like this for years. Today it sits on SPI flash, but the idea of a non-volatile chip holding the start-up code is the same.',
- ex:[['27C256','32K × 8 EPROM'],['27C512','64K × 8 version'],['AT28C256','Electrically erasable (EEPROM) cousin']],
- specs:[['Organisation','32,768 × 8 bits'],['Programming voltage','about 12.5–13 V on VPP'],['Package','DIP-28']],
- fact:'Windowed EPROMs were usually covered with a sticker, because sunlight can slowly erase them.'});
-chipDef('ic-w25q128','bios',{short:'The 8-pin flash chip that holds the firmware on many modern motherboards.',
- what:'The W25Q128 stores 128 Mbit (16 MB) of flash memory and talks over SPI: a serial bus with a clock, a chip select and data lines.',
- does:'The chipset sends a read command and a 24-bit address one bit at a time on DI, and data streams back on DO. In quad mode, four pins carry data at once.',
- why:'Serial flash needs only a few pins, which is why it replaced wide parallel ROMs such as the 27C256.',
- ex:[['Winbond W25Q128','Common BIOS / UEFI flash'],['Macronix MX25L series','Similar SPI flash'],['BIOS Flashback','Some boards reprogram this chip from a USB stick']],
- specs:[['Capacity','128 Mbit (16 MB)'],['Interface','SPI, dual and quad SPI'],['Package','SOIC-8, also WSON-8']],
- fact:'Flash can only change bits from 1 to 0 when writing. Turning them back to 1 needs a whole block, at least 4 KB, to be erased at once.'});
-chipDef('ic-24c02','spd',{short:'A tiny 2 Kbit I²C EEPROM, the same kind of chip that holds SPD data on memory sticks.',
- what:'The 24C02 stores 256 bytes that survive without power, and talks over I²C: a two-wire bus with a clock (SCL) and a shared data line (SDA).',
- does:'Pins A0–A2 set which of up to eight chips on the bus answers. Holding WP high protects the contents from being changed.',
- why:'I²C lets many small chips share two wires, which is how the firmware reads each memory stick’s details.',
- ex:[['AT24C02','Microchip (formerly Atmel)'],['DDR4 SPD','Uses a 512-byte EE1004-type EEPROM'],['DDR5 SPD hub','Adds a temperature sensor']],
- specs:[['Capacity','2 Kbit (256 × 8)'],['Bus','I²C, 100 or 400 kHz'],['Package','DIP-8, SOIC-8']],
- fact:'Philips invented I²C in 1982 to connect the chips inside television sets.'});
+chipDef('ic-6116','sram',{short:'Un classico chip RAM statico da 2 KB (2,048 × 8 bit).',
+ what:'Il 6116 memorizza 16.384 bit, organizzati in 2.048 byte, in celle SRAM. Conserva i dati finché riceve alimentazione, senza bisogno di refresh.',
+ does:'Mettere un indirizzo a 11 bit su A0–A10 e tirare CS basso per selezionare il chip. Quindi tirare OE basso per leggere, o WE basso per scrivere, il byte su D0–D7.',
+ why:'Un indirizzo in, un byte out: è l\'esempio della cartella di testo di come la memoria si collega agli bus di un processore.',
+ ex:[['6116','2K × 8 SRAM (ora obsoleto)'],['62256','32K × 8, ancora realizzato'],['Cache della CPU','La stessa idea SRAM sul processore muore']],
+ specs:[['Organizzazione','2,048 × 8 bit'],['Tempo di accesso','circa 100–200 ns'],['Pacchetto','DIP-24']],
+ fact:'Ha 11 pin di indirizzo per selezionare 2.048 posizioni e 8 pin dati, perché ogni posizione contiene un byte.'});
+chipDef('ic-62256','sram',{short:'A 32 KB RAM statica (32.768 × 8), ancora utilizzata nei computer per hobby.',
+ what:'Il 62256 è un membro più grande della stessa famiglia, con 15 pin di indirizzo (A0–A14) che scelgono uno dei 32.768 byte.',
+ does:'Funziona come il 6116: selezionare con CS, leggere con OE, scrivere con le versioni WE. CMOS utilizzare così poco potere quando inattivo che una piccola batteria può mantenere i loro dati per anni.',
+ why:'È il solito chip RAM in cartoncino e computer retrò single-board.',
+ ex:[['Alleanza AS6C62256','In produzione attuale'],['RAM a batteria','Cartucce di gioco vecchie conservate salva in questo modo'],['6502 e progetti Z80','Memoria principale tipica']],
+ specs:[['Organizzazione','32,768 × 8 bit'],['Tempo di accesso','circa 55–70 ns'],['Pacchetto','DIP-28, anche SOP-28']],
+ fact:'I suoi pin seguono lo standard JEDEC, quindi si allineano con ROM da 28 pin come il 27C256, e molte tavole accettano sia chip.'});
+chipDef('ic-4164','dram',{short:'Un classico chip RAM dinamico a 64 Kbit che mostra come funzionano gli indirizzi DRAM.',
+ what:'Il 4164 memorizza 65.536 bit, uno per indirizzo. Per risparmiare pin, l’indirizzo a 16 bit viene inviato in due parti sugli stessi otto pin (A0–A7): prima la riga e poi la colonna.',
+ does:'L\'indirizzo di riga viene catturato quando RAS (lo strobo di indirizzo di freccia) va basso, e l\'indirizzo della colonna quando CAS va basso. I dati entrano in D e escono su Q. Ogni riga deve essere rinfrescata ogni pochi millisecondi.',
+ why:'La memoria DDR moderna funziona ancora in questo modo, con i comandi di riga (attivazione) e colonna (lettura o scrittura).',
+ ex:[['4164','Usato in molti computer dei primi anni Ottanta'],['41256','Versione a 256 Kbit'],['DDR5','Utilizza ancora la riga e l\'indirizzo della colonna']],
+ specs:[['Organizzazione','65,536 × 1 bit'],['Rifiuti','ogni fila ogni pochi millisecondi'],['Pacchetto','DIP-16']],
+ fact:'I primi computer hanno bisogno di otto chip 4164 fianco a fianco per memorizzare 64 KB: un chip per ogni bit di ogni byte.'});
+chipDef('ic-27c256','bios',{short:'Una ROM programmabile cancellabile da 32 KB, la classica casa del codice BIOS.',
+ what:'Un EPROM memorizza i bit come carica intrappolata su porte galleggianti. Versioni con una finestra di quarzo sono cancellate da luce ultravioletta brillante attraverso di esso per circa 20 minuti.',
+ does:'La lettura funziona come RAM: un indirizzo su A0–A14, CE e OE basso, e il byte appare su O0–O7. La programmazione utilizza una tensione più alta su VPP.',
+ why:'Il firmware del PC ha vissuto su chip come questo per anni. Oggi si trova sul flash SPI, ma l\'idea di un chip non volatile che tiene il codice di avvio è la stessa.',
+ ex:[['27C256','32K × 8 EPROM'],['27C512','Versione 64K × 8'],['AT28C256','Cugina elettricamente cancellabile (EEPROM)']],
+ specs:[['Organizzazione','32,768 × 8 bit'],['Tensione di programmazione','circa 12.5–13 V su VPP'],['Pacchetto','DIP-28']],
+ fact:'Gli EPROM finestrati di solito sono stati coperti con un adesivo, perché la luce del sole può lentamente cancellarli.'});
+chipDef('ic-w25q128','bios',{short:'Il chip flash a 8 pin che tiene il firmware su molte schede madri moderne.',
+ what:'Il W25Q128 memorizza 128 Mbit (16 MB) di memoria flash e parla su SPI: un bus seriale con un orologio, una selezione di chip e linee di dati.',
+ does:'Il chipset invia un comando di lettura e un indirizzo a 24 bit un bit alla volta su DI, e i flussi di dati di nuovo su DO. In modalità quad, quattro pin trasportano i dati contemporaneamente.',
+ why:'Il flash seriale ha bisogno solo di alcuni pin, motivo per cui ha sostituito ampie ROM parallele come il 27C256.',
+ ex:[['Winbond W25Q128','BIOS comune / flash UEFI'],['Serie Macronix MX25L','Simili flash SPI'],['BIOS Flashback','Alcune schede riprogrammano questo chip da una chiavetta USB']],
+ specs:[['Capacità','128 Mbit (16 MB)'],['Interfaccia','SPI, doppia e quad SPI'],['Pacchetto','SOIC-8, anche WSON-8']],
+ fact:'Flash può cambiare solo i bit da 1 a 0 quando si scrive, trasformandoli in 1 ha bisogno di un intero blocco, almeno 4 KB, da cancellare subito.'});
+chipDef('ic-24c02','spd',{short:'Una piccola EEPROM I²C da 2 kbit, dello stesso tipo di quelle che conservano i dati SPD nei moduli di memoria.',
+ what:'Il 24C02 conserva 256 byte anche senza alimentazione. Comunica via I²C, un bus a due fili con un segnale di clock (SCL) e una linea dati condivisa (SDA).',
+ does:'pin A0–A2 impostate che fino a otto chip sulle risposte dell\'bus. Tenere alto WP protegge il contenuto da essere cambiato.',
+ why:'Il bus I²C permette a più chip di condividere due fili. Per esempio, il firmware può leggere le caratteristiche di ciascun modulo di memoria.',
+ ex:[['AT24C02','Microchip (ex Atmel)'],['DDR4 SPD','Utilizza un EEPROM di tipo EE1004 da 512 byte'],['DDR5 SPD hub','Aggiunge un sensore di temperatura']],
+ specs:[['Capacità','2 Kbit (256 × 8)'],['Bus','I²C, 100 o 400 kHz'],['Pacchetto','DIP-8, SOIC-8']],
+ fact:'Philips inventò I²C nel 1982 per collegare i chip all’interno dei televisori.'});
 
 /* timing, power, audio, serial */
-chipDef('ic-555','clock',{short:'One of the most popular chips ever made, often used as a slow clock for breadboard computers.',
- what:'The 555 contains two comparators, a flip-flop, a discharge transistor and three resistors that set reference levels at one third and two thirds of the supply voltage.',
- does:'With two resistors and a capacitor it becomes an oscillator that produces a steady square-wave clock. It can also make single timed pulses.',
- why:'A slow, visible clock lets you single-step a homemade CPU and watch every signal change.',
- ex:[['NE555','Original bipolar version'],['TLC555','Low-power CMOS version'],['556','Two 555 timers in one chip']],
- specs:[['Supply','4.5–16 V (NE555)'],['Frequency','under 1 Hz to about 100 kHz'],['Package','DIP-8, SOIC-8']],
- fact:'Designed by Hans Camenzind in 1971, the 555 is often said to be the best-selling integrated circuit of all time.'});
-chipDef('ic-7805','voltage-regulation',{short:'A three-pin regulator that turns a higher DC voltage into a steady 5 V.',
- what:'The 7805 is a linear voltage regulator in a TO-220 package, with a metal tab that bolts to a heatsink.',
- does:'Feed about 7–25 V into IN, connect GND, and a steady 5 V comes out of OUT, up to about 1 A. The extra voltage is turned into heat.',
- why:'It is the classic way to power 5 V logic on a breadboard. PCs use much more efficient switching regulators (the VRM) instead.',
- ex:[['7805','Fixed 5 V'],['7812','Fixed 12 V'],['LM1117-3.3','Low-dropout 3.3 V regulator']],
- specs:[['Output','5 V, up to about 1–1.5 A'],['Input','about 7–25 V'],['Package','TO-220']],
- fact:'Dropping 12 V to 5 V at 1 A turns 7 W into heat. That is why it needs a heatsink, and why computers use switching regulators.'});
-chipDef('ic-lm317','voltage-regulation',{short:'An adjustable regulator: two resistors set any output from 1.25 V to about 37 V.',
- what:'The LM317 always keeps 1.25 V between its OUT and ADJ pins.',
- does:'With a resistor divider (R1 from OUT to ADJ, R2 from ADJ to ground) the output is about 1.25 V × (1 + R2 ÷ R1).',
- why:'One chip covers almost any voltage you need, which makes it popular in bench power supplies.',
- ex:[['LM317','Adjustable positive regulator'],['LM337','Adjustable negative regulator'],['Bench supplies','Often built around one']],
- specs:[['Output','1.25–37 V, up to 1.5 A'],['Reference','1.25 V'],['Package','TO-220']],
- fact:'Its pin order (ADJ, OUT, IN) differs from the 7805 (IN, GND, OUT). Swapping one for the other without checking is a classic mistake.'});
-chipDef('ic-lm386','speakers',{short:'A small audio amplifier that can drive a little speaker directly.',
- what:'The LM386 is a low-voltage audio power amplifier with a built-in gain of 20.',
- does:'A capacitor between pins 1 and 8 raises the gain up to 200. The output drives an 8 Ω speaker with a few hundred milliwatts.',
- why:'It shows the last step of computer sound: after the DAC makes an analog signal, an amplifier makes it strong enough to move a speaker.',
- ex:[['LM386','Low-voltage audio amplifier'],['PAM8403','Tiny class-D stereo amplifier'],['Powered speakers','Contain their own amplifier chips']],
- specs:[['Supply','4–12 V'],['Gain','20 to 200'],['Output','about 0.3–1 W'],['Package','DIP-8, SOIC-8']],
- fact:'The LM386 has been used for decades in hobby radios, mini guitar amps and talking toys.'});
-chipDef('ic-max232','io',{short:'Converts 5 V logic to the ±10 V levels of an RS-232 serial port, and back.',
- what:'The MAX232 has a charge pump that makes about +10 V and −10 V from a single 5 V supply, plus two line drivers and two receivers.',
- does:'Four capacitors on C1± and C2± let the charge pump work. Logic signals on T1IN and T2IN leave as RS-232 levels on T1OUT and T2OUT, and RS-232 signals on R1IN and R2IN arrive as logic levels on R1OUT and R2OUT.',
- why:'Serial ports connected modems, mice and terminals for decades, and RS-232 is still common in industrial equipment.',
- ex:[['MAX232','Maxim / Texas Instruments'],['MAX3232','3.3 V version'],['USB-to-serial chips','FTDI FT232 or CH340 on modern PCs']],
- specs:[['Supply','5 V'],['Channels','2 drivers, 2 receivers'],['Package','DIP-16, SOIC-16']],
- fact:'RS-232 uses a negative voltage for logic 1 and a positive voltage for logic 0, the opposite of what you might expect.'});
+chipDef('ic-555','clock',{short:'Uno dei chip più popolari mai fatto, spesso usato come un orologio lento per i computer di breadboard.',
+ what:'Il 555 contiene due comparatori, un flip-flop, un transistor di scarico e tre resistenze che impostano i livelli di riferimento ad un terzo e due terzi della tensione di alimentazione.',
+ does:'Con due resistenze e un condensatore diventa un oscillatore che produce un orologio a onda quadrata costante.',
+ why:'Un orologio lento e visibile ti permette di fare una CPU fatta in casa e guardare ogni cambiamento di segnale.',
+ ex:[['NE555','Versione bipolare originale'],['TLC555','Versione CMOS a bassa potenza'],['556','Due 555 timer in un chip']],
+ specs:[['Fornitura','4.5–16 V (NE555)'],['Frequenza','sotto 1 Hz a circa 100 kHz'],['Pacchetto','DIP-8, SOIC-8']],
+ fact:'Progettato da Hans Camenzind nel 1971, il 555 è spesso considerato il circuito integrato più venduto di tutti i tempi.'});
+chipDef('ic-7805','voltage-regulation',{short:'Un regolatore a tre pin che trasforma una tensione DC superiore in una costante 5 V.',
+ what:'Il 7805 è un regolatore di tensione lineare in un pacchetto TO-220, con una scheda metallica che si blocca a un dissipatore.',
+ does:'Nutrire circa 7–25 V in IN, collegare GND, e una costante 5 V esce da OUT, fino a circa 1 A. La tensione extra viene trasformata in calore.',
+ why:'È il modo classico per alimentare la logica 5 V su una breadboard. I PC utilizzano regolatori di commutazione molto più efficienti (il VRM) invece.',
+ ex:[['7805','Fisso 5 V'],['7812','Fisso 12 V'],['LM1117-3.3','Regolatore a bassa goccia 3.3 V']],
+ specs:[['Uscita','5 V, fino a circa 1–1,5 A'],['Ingresso','circa 7–25 V'],['Pacchetto','TO-220']],
+ fact:'La caduta da 12 V a 5 V a 1 A trasforma 7 W in calore. Ecco perché ha bisogno di un dissipatore, e perché i computer utilizzano regolatori di commutazione.'});
+chipDef('ic-lm317','voltage-regulation',{short:'Un regolatore regolabile: due resistenze impostano qualsiasi uscita da 1.25 V a circa 37 V.',
+ what:'L\'LM317 mantiene sempre 1,25 V tra i suoi pin OUT e ADJ.',
+ does:'Con un divisore di resistenza (R1 da OUT a ADJ, R2 da ADJ a terra) l\'uscita è di circa 1.25 V × (1 + R2 ÷ R1).',
+ why:'Un chip copre quasi tutte le tensioni di cui hai bisogno, il che lo rende popolare in alimentatori da banco.',
+ ex:[['LM317','Regolatore positivo regolabile'],['LM337','Regolatore negativo regolabile'],['Rifornimenti del banco','Spesso costruito intorno a uno']],
+ specs:[['Uscita','1.25–37 V, fino a 1,5 A'],['Riferimento','1.25 V'],['Pacchetto','TO-220']],
+ fact:'Il suo pin (ADJ, OUT, IN) differisce dal 7805 (IN, GND, OUT). Swapping uno per l\'altro senza controllare è un errore classico.'});
+chipDef('ic-lm386','speakers',{short:'Un piccolo amplificatore audio che può guidare un piccolo altoparlante direttamente.',
+ what:'LM386 è un amplificatore audio a bassa tensione con un guadagno incorporato di 20.',
+ does:'Un condensatore tra i pin 1 e 8 solleva il guadagno fino a 200. L\'uscita guida un altoparlante di 8 Ω con poche centinaia di milliwatt.',
+ why:'Mostra l\'ultimo passo del suono del computer: dopo che il DAC fa un segnale analogico, un amplificatore lo rende abbastanza forte da spostare un altoparlante.',
+ ex:[['LM386','Amplificatore audio a bassa tensione'],['PAM8403','Piccolo amplificatore stereo di classe D'],['Altoparlanti potenti','Contiene i propri chip di amplificatore']],
+ specs:[['Fornitura','4–12 V'],['Gain','Da 20 a 200'],['Uscita','circa 0.3–1 W'],['Pacchetto','DIP-8, SOIC-8']],
+ fact:'Il LM386 è stato utilizzato per decenni in radio di hobby, mini amplificatori di chitarra e giocattoli di conversazione.'});
+chipDef('ic-max232','io',{short:'Converte la logica 5 V ai livelli di ±10 V di una porta seriale RS-232 e posteriore.',
+ what:'Il MAX232 ha una pompa di carica che fa circa +10 V e −10 V da un singolo alimentatore 5 V, più due driver di linea e due ricevitori.',
+ does:'Quattro condensatori su C1± e C2± consentono il funzionamento della pompa di carica. I segnali logici su T1IN e T2IN lasciano come livelli RS-232 su T1OUT e T2OUT, e RS-232 segnali su R1IN e R2IN arrivano come livelli logici su R1OUT e R2OUT.',
+ why:'Porte seriali collegate modem, topi e terminali per decenni, e RS-232 è ancora comune in attrezzature industriali.',
+ ex:[['MAX232','Maxim / Texas Instruments'],['MAX3232','3.3 V versione'],['Chip USB-to-serial','FTDI FT232 o CH340 su PC moderni']],
+ specs:[['Fornitura','5 V'],['Canali','2 driver, 2 ricevitori'],['Pacchetto','DIP-16, SOIC-16']],
+ fact:'RS-232 utilizza una tensione negativa per la logica 1 e una tensione positiva per la logica 0, l\'opposto di quello che ci si potrebbe aspettare.'});

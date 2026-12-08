@@ -3,6 +3,7 @@
    build/build.mjs  —  no dependencies, Node 18+
    Generates:
      index.html            the Computer (home) page
+     ebook.html            the printable illustrated edition
      parts/<id>.html       one page per part, with its own title,
                            description, canonical URL, Open Graph tags,
                            JSON-LD and the full panel text pre-rendered
@@ -13,9 +14,10 @@
    The site URL can also be set in build/site.config.json.
    ========================================================== */
 import { checkChips } from './check-chips.mjs';
+import { renderEbook } from './ebook.mjs';
+import { loadSiteData } from './site-data.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
-import vm from 'node:vm';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
@@ -25,10 +27,7 @@ let SITE = process.env.SITE_URL || cfg.siteUrl;
 if (!SITE.endsWith('/')) SITE += '/';
 
 /* Load the same data + panel code the browser uses */
-const ctx = vm.createContext({ console });
-for (const f of ['js/core.js','js/data/hardware.js','js/data/devices.js','js/data/devices-inside.js','js/data/memory-deep.js','js/data/gpu-deep.js','js/data/examples-more.js','js/data/learn.js','js/data/cpu.js','js/data/i8086.js','js/data/alu.js','js/data/logic.js','js/data/chips.js','js/data/photos.js','js/panel.js'])
-  vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), ctx, { filename: f });
-vm.runInContext('linkTree()', ctx);
+const ctx = loadSiteData(ROOT);
 const { N, ORDER } = ctx;
 const call = (fn, ...a) => ctx[fn](...a);
 
@@ -72,7 +71,7 @@ fs.writeFileSync(path.join(ROOT, 'favicon.svg'),
 
 const tpl = fs.readFileSync(path.join(ROOT, 'build/template.html'), 'utf8');
 const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-const BASE_KEYWORDS = 'how a computer works, computer architecture, logic gates, interactive learning';
+const BASE_KEYWORDS = 'come funziona un computer, architettura dei calcolatori, porte logiche, apprendimento interattivo';
 
 /* A short hash of the icon files' own bytes, appended to every icon/manifest
    link as ?v=. Browsers cache favicons very aggressively (sometimes for the
@@ -87,7 +86,7 @@ function render(id){
   const href = t => t === 'computer' ? rootRel + 'index.html' : (home ? 'parts/' : '') + t + '.html';
   const canonical = call('pageURL', id, SITE);
   const keywords = home
-    ? 'computer components, parts of a computer, computer architecture, how a CPU works, ALU, arithmetic logic unit, logic gates, truth table, full adder, multiplexer, barrel shifter, flip-flop, 7400 series, RAM, cache, GPU, SSD, power supply, motherboard, digital logic, interactive learning'
+    ? 'componenti del computer, architettura dei calcolatori, come funziona una CPU, ALU, unità aritmetico-logica, porte logiche, tabella di verità, sommatore completo, multiplexer, barrel shifter, flip-flop, serie 7400, RAM, cache, GPU, SSD, alimentatore, scheda madre, logica digitale, apprendimento interattivo'
     : [n.name, ...n.children.map(c => N[c].name), N[n.parent]?.name, BASE_KEYWORDS].filter(Boolean).join(', ');
   const vals = {
     ROOT: rootRel, SITE, ID: id, LEVEL: String(n.level), HOME: href('computer'), V: ICON_V, YEAR: String(new Date().getFullYear()),
@@ -112,7 +111,9 @@ const today = new Date().toISOString().slice(0,10);
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'),
   '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
   ORDER.map(id => `  <url><loc>${call('pageURL', id, SITE)}</loc><lastmod>${today}</lastmod><priority>${id === 'computer' ? '1.0' : (Math.max(0.4, 1 - N[id].level*0.12)).toFixed(1)}</priority></url>`).join('\n') +
-  '\n</urlset>\n');
+  `\n  <url><loc>${SITE}ebook.html</loc><lastmod>${today}</lastmod><priority>0.8</priority></url>\n</urlset>\n`);
 fs.writeFileSync(path.join(ROOT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}sitemap.xml\n`);
 
-console.log(`Built ${ORDER.length} pages for ${SITE}`);
+fs.writeFileSync(path.join(ROOT, 'ebook.html'), renderEbook({ root: ROOT, site: SITE, template: tpl, iconVersion: ICON_V, context: ctx }));
+
+console.log(`Built ${ORDER.length + 1} pages for ${SITE}`);

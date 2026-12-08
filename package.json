@@ -1,0 +1,14 @@
+{
+  "name": "inside-the-computer",
+  "private": true,
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "node build/build.mjs",
+    "test": "npm run build && npm run test:unit && npm run test:e2e",
+    "test:unit": "node --test tests/unit/*.test.mjs build/test-speech.mjs build/test-8086.mjs build/test-8086-examples.mjs build/check-chips.mjs && node build/test-encoding.mjs",
+    "test:e2e": "node --test tests/e2e/*.test.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.62.1"
+  }
+}

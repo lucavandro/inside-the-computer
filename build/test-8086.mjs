@@ -63,7 +63,7 @@ const H = I8086.hex, checks = [
   ['BP uses SS', 'MOV BP, SP\nMOV AX, 1234h\nPUSH AX\nMOV BX, [BP-2]', c => c.r.BX === 0x1234],
   ['segment override', 'MOV AX, 0300h\nMOV ES, AX\nMOV BYTE PTR ES:[0], 7\nMOV AL, ES:[0]', c => c.reg('AL') === 7],
 ];
-const asmErrs = [['MOV DS, 100h','segment register'],['MOV AX, [CX]','BX, BP, SI and DI'],['SHL AL, 3','1 or CL'],['MOV [BX], 5','size is unclear'],['PUSH 5','16-bit'],['MOV AL, BX','different sizes'],['ADD [BX], [SI]','two memory']];
+const asmErrs = [['MOV DS, 100h','registro di segmento'],['MOV AX, [CX]','BX, BP, SI e DI'],['SHL AL, 3','1 o CL'],['MOV [BX], 5','BYTE PTR o WORD PTR'],['PUSH 5','16 bit'],['MOV AL, BX','dimensioni diverse'],['ADD [BX], [SI]','due operandi di memoria']];
 for (const [name, src, ok] of checks){ count++; try { const c = run(src); if (!ok(c)){ bad++; console.log('FAIL', name, 'AX=' + H(c.r.AX), 'BX=' + H(c.r.BX), 'flags=' + H(c.flags), c.note); } } catch (e){ bad++; console.log('FAIL', name, e.message); } }
 for (const [src, want] of asmErrs){ count++; try { run(src); bad++; console.log('FAIL should reject:', src); } catch (e){ if (!e.message.includes(want)){ bad++; console.log('FAIL wrong message for', src, '→', e.message); } } }
 console.log(bad ? `${bad} of ${count} checks failed.` : `All ${count} 8086 checks passed.`);
