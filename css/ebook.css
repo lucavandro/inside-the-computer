@@ -59,7 +59,7 @@ body.ebook {
 .ebook-photos figcaption, .ebook-diagram figcaption { margin-top: 5px; }
 .ebook .p-sec { margin-top: 15px; }
 .ebook .p-sec h3, .ebook .fact h3 { margin-bottom: 4px; font-size: 1em; }
-.ebook .p-sec p, .ebook .fact p { max-width: 72ch; font-size: 1em; }
+.ebook .p-sec p, .ebook .fact p { font-size: 1em; }
 .ebook .p-sec p.note { font-size: .84em; }
 .ebook .fact { margin: 14px 0 0; }
 .ebook .bar { text-decoration: overline; }
@@ -71,7 +71,12 @@ body.ebook {
 .ebook .chip, .ebook .ic-card { text-decoration: none; }
 .ebook-topic { margin: 22px 0; scroll-margin-top: 84px; }
 .ebook-topic h3 { margin: 0 0 6px; font-size: 1.13em; }
-.ebook-topic p { max-width: 70ch; margin: 0 0 .72em; }
+.ebook-topic p { margin: 0 0 .72em; }
+.ebook-illustrated-topic { display: grid; align-items: start; gap: 16px; }
+.ebook-illustrated-topic figure { min-width: 0; }
+.ebook-illustrated-topic img { display: block; width: 100%; height: auto; border-radius: 7px; }
+.ebook-illustrated-topic figcaption { margin-top: 6px; }
+.ebook-topic strong, .ebook-appendix strong, .ebook-quiz legend strong { font-weight: 750; }
 .ebook-references { font-size: .85em; }
 .ebook-appendix { padding: 18px 0; scroll-margin-top: 84px; }
 .ebook-appendix summary { cursor: pointer; color: #165b46; font-weight: 700; }
@@ -109,6 +114,10 @@ body.ebook {
 .ebook-quiz button[type="submit"] { background: #155b46; color: white; }
 .ebook-quiz-result:not(:empty) { border-top: 1px solid var(--ebook-rule); margin-top: 16px; padding-top: 12px; }
 .ebook-quiz-result ul { margin: 0; padding-left: 1.35em; }
+
+@media screen and (min-width: 720px) {
+  .ebook-illustrated-topic { grid-template-columns: minmax(0, 1fr) minmax(0, 33%); gap: 24px; }
+}
 
 @media (max-width: 420px) {
   .ebook-home span { display: none; }
@@ -150,7 +159,7 @@ body.ebook {
   .ebook p { orphans: 2; widows: 2; }
   .ebook-diagram svg { max-height: 87mm; print-color-adjust: exact; }
   .ebook-chapter .ebook-diagram svg, #parte-computer .ebook-diagram svg { max-height: 100mm; }
-  .ebook-photos { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3mm; margin: 3mm 0; }
+  .ebook-photos { grid-template-columns: repeat(auto-fit, minmax(45mm, 1fr)); gap: 3mm; margin: 3mm 0; }
   .ebook-photos img { height: 30mm; }
   .ebook .ex li, .ebook .specs :is(dt, dd), .ebook .rel a { font-size: 9pt; padding-block: 2px; }
   .ebook .ex li span, .ebook .rel :is(b, span) { font-size: 9pt; }
@@ -161,6 +170,9 @@ body.ebook {
   .ebook .chip, .ebook .ic-card { padding: 3px 6px; }
   .ebook .ic-card svg { width: 32px; height: 20px; }
   .ebook-topic { margin: 4mm 0; }
+  .ebook-illustrated-topic { display: block; }
+  .ebook-illustrated-topic figure { max-width: 84mm; margin: 2mm auto 0; }
+  .ebook-illustrated-topic img { max-height: 55mm; object-fit: contain; }
   .ebook-appendix:not([open]), .ebook-main:has(.ebook-appendix:not([open])) li:has(> a[href="#approfondimenti"]) { display: none; }
   .ebook-port, .ebook-port::after { print-color-adjust: exact; }
   .ebook-quiz { padding: 3mm; }

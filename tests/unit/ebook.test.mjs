@@ -68,3 +68,22 @@ test('la verifica finale copre tutti gli argomenti con domande diverse', () => {
   assert.equal(course.length, 8);
   assert.equal([...html.matchAll(/<form class="ebook-quiz"/g)].length, 9);
 });
+
+test('i capitoli ampliati hanno una foto con crediti e i termini chiave sono in grassetto', () => {
+  const html = render();
+  const minimumParagraphs = { cpu: 9, 'scheda-madre': 4, ram: 5, gpu: 4, archiviazione: 5, chipset: 3 };
+  for (const { id, topics } of course) {
+    const body = html.match(new RegExp(`<article id="capitolo-${id}"[^>]*>([\\s\\S]*?)<form`))[1];
+    for (const { id: topicId } of topics) {
+      const section = body.match(new RegExp(`id="argomento-${topicId}">([\\s\\S]*?)</section>`))[1];
+      assert.match(section, /<p><strong>|<p>[^<]+<strong>/, topicId);
+    }
+
+    if (id in minimumParagraphs) {
+      assert.ok([...body.matchAll(/<p>/g)].length >= minimumParagraphs[id], id);
+      assert.match(body, /<div class="ebook-illustrated-topic">[\s\S]*?<img src="img\/photos\/[^"]+"[^>]*alt="[^"*]+"[\s\S]*?<figcaption>[^<]*<strong>[^<]+<\/strong>[\s\S]*?<small>/, id);
+    }
+  }
+  assert.match(html, /id="parte-cpu"[^>]*>[\s\S]*?<p class="ebook-lead">[^<]*<strong>[^<]+<\/strong>/);
+  assert.ok(html.includes('Che cosa indica il numero di <strong>core</strong>?'));
+});

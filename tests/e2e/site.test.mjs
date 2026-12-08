@@ -128,8 +128,25 @@ test('l’ebook carica le immagini, ha un indice completo e produce un PDF A4', 
   assert.deepEqual(contents.broken, []);
   assert.doesNotMatch(await page.locator('body').innerText(), /808[68]|80c8[68]/i);
 
+  const illustratedTopics = page.locator('.ebook-illustrated-topic');
+  assert.equal(await illustratedTopics.count(), 6);
+  for (const topic of await illustratedTopics.all()) {
+    const prose = await topic.locator(':scope > div').boundingBox();
+    const photo = await topic.locator('figure').boundingBox();
+    assert.ok(photo.x > prose.x + prose.width && Math.abs(photo.y - prose.y) < 1);
+  }
+  const textWidth = await page.locator('#argomento-prestazioni').evaluate(section => ({
+    paragraph: section.querySelector('p').clientWidth, section: section.clientWidth
+  }));
+  assert.equal(textWidth.paragraph, textWidth.section);
+
   await page.setViewportSize({ width: 360, height: 800 });
   await page.waitForFunction(() => document.documentElement.scrollWidth === 360);
+  for (const topic of await illustratedTopics.all()) {
+    const prose = await topic.locator(':scope > div').boundingBox();
+    const photo = await topic.locator('figure').boundingBox();
+    assert.ok(photo.y >= prose.y + prose.height && Math.abs(photo.width - prose.width) < 1);
+  }
   assert.equal(await page.locator('#approfondimenti').evaluate(node => node.open), false);
   assert.equal(await page.locator('#capitolo-io .ebook-photos figure').count(), 4);
   await page.locator('#indice a[href="#approfondimenti"]').click();
@@ -146,6 +163,7 @@ test('l’ebook carica le immagini, ha un indice completo e produce un PDF A4', 
   assert.equal(await page.locator('.ebook-toolbar').isVisible(), false);
   assert.equal(await page.locator('#verifica-finale .ebook-quiz-actions').isVisible(), false);
   assert.equal(await page.locator('#verifica-finale legend').first().isVisible(), true);
+  assert.equal(await page.locator('#capitolo-chipset figure img').isVisible(), true);
   const pdf = await page.pdf({ preferCSSPageSize: true, tagged: true, outline: true });
   const text = pdf.toString('latin1');
   assert.ok(text.startsWith('%PDF-'));

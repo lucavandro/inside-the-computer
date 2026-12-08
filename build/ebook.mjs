@@ -6,6 +6,34 @@ import { course } from '../js/data/ebook-course.mjs';
 const EXCLUDED_ROOTS = new Set(['i8086', 'alu86-mux']);
 const EXCLUDED_REFERENCE = /(?:808[68]|80c8[68]|\bx86-[a-z])/i;
 const href = id => '#parte-' + id;
+const EMPHASIS = /\*\*(.+?)\*\*/g;
+const courseTerms = course.flatMap(({ topics }) => topics.flatMap(({ paragraphs }) =>
+  paragraphs.flatMap(paragraph => [...paragraph.matchAll(EMPHASIS)].map(([, term]) => term))));
+const technicalTerms = [
+  'bus', 'chip', 'bit', 'byte', 'porta logica', 'porte logiche', 'tabella di verità', 'segnale',
+  'clock', 'transistor', 'diodo', 'condensatore', 'multiplexer', 'sommatore', 'flip-flop', 'pipeline',
+  'tensione', 'alimentatore', 'dissipatore', 'memoria', 'controller', 'dati', 'ingressi', 'uscite'
+];
+
+function termPattern(terms) {
+  const literals = [...new Set(terms)].sort((a, b) => b.length - a.length)
+    .map(term => term.replace(/[.*+?^$|()[\]{}\\]/g, '\\$&'));
+  return new RegExp(`(?<![\\p{L}\\p{N}])(?:${literals.join('|')})(?![\\p{L}\\p{N}])`, 'giu');
+}
+
+const promptTerms = termPattern(courseTerms);
+
+function highlight(html, terms) {
+  const seen = new Set();
+  // The catalog already contains inline HTML. Leave tags, attributes and entities intact.
+  return html.split(/(<(?:[^"'<>]|"[^"]*"|'[^']*')*>|&(?:#\d+|#x[\da-f]+|[a-z]+);)/gi)
+    .map((part, i) => i % 2 ? part : part.replace(terms, term => {
+      const key = term.toLowerCase();
+      if (seen.has(key)) return term;
+      seen.add(key);
+      return `<strong>${term}</strong>`;
+    })).join('');
+}
 
 // The site's prose, image catalogues and scenes remain the sources for this edition.
 export function renderEbook({ root, site, template, iconVersion, context }) {
@@ -39,9 +67,12 @@ export function renderEbook({ root, site, template, iconVersion, context }) {
 
   const imagesOf = id => (context.photosFor(id) || []).filter(photo => !EXCLUDED_REFERENCE.test(photo[3]));
   const coverPhoto = imagesOf('computer')[0];
+  const marked = value => esc(value).replace(EMPHASIS, '<strong>$1</strong>');
+
   function photoFigure(photo, caption = photo[3]) {
     const [file, width, height] = photo;
-    return `<figure><img src="img/photos/${esc(file)}" width="${width}" height="${height}" alt="${esc(caption)}"><figcaption>${esc(caption)}<small>${context.photoCredit(photo)}</small></figcaption></figure>`;
+    const alt = esc(caption.replace(EMPHASIS, '$1'));
+    return `<figure><img src="img/photos/${esc(file)}" width="${width}" height="${height}" alt="${alt}"><figcaption>${marked(caption)}<small>${context.photoCredit(photo)}</small></figcaption></figure>`;
   }
 
   function photos(id) {
@@ -61,9 +92,8 @@ export function renderEbook({ root, site, template, iconVersion, context }) {
   }
 
   function steps(title, sequence) {
-    const text = value => esc(value).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
     const rows = sequence.filter(step => !EXCLUDED_REFERENCE.test(step.t + ' ' + step.x));
-    return rows.length ? `<section class="p-sec"><h3>${esc(title)}</h3><ol class="ebook-steps">${rows.map(step => `<li><strong>${esc(step.t)}</strong><p>${text(step.x)}</p></li>`).join('')}</ol></section>` : '';
+    return rows.length ? `<section class="p-sec"><h3>${esc(title)}</h3><ol class="ebook-steps">${rows.map(step => `<li><strong>${esc(step.t)}</strong><p>${marked(step.x)}</p></li>`).join('')}</ol></section>` : '';
   }
 
   function controlWalkthrough() {
@@ -80,14 +110,18 @@ export function renderEbook({ root, site, template, iconVersion, context }) {
   }
 
   function article(id) {
-    const n = N[id];
+    const n = { ...N[id] };
+    const terms = termPattern([n.name, ...courseTerms, ...technicalTerms]);
+    for (const key of ['short', 'what', 'does', 'why', 'try', 'fact', 'chipNote']) {
+      if (n[key]) n[key] = highlight(n[key], terms);
+    }
     const ancestors = context.pathTo(id).slice(1, -1).map(part => N[part].name);
     const parent = n.scene ? null : N[context.ownerOf(id)];
     const animations = context.DEVICE_ANIMS[id];
     const power = id === 'computer' ? steps('Sequenza di accensione', context.POWER_STEPS) : '';
     return `<article class="ebook-part${n.parent === 'computer' ? ' ebook-chapter' : ''}" id="parte-${esc(id)}" data-level="${n.level}">
 <header>${ancestors.length ? `<p class="ebook-path">${ancestors.map(esc).join(' › ')}</p>` : ''}<h2>${esc(n.name)}</h2><p class="ebook-lead">${n.short}</p></header>
-${diagrams(n)}${photos(id)}
+${diagrams(N[id])}${photos(id)}
 ${parent ? `<p class="ebook-context">Vedi lo schema in <a href="${href(parent.id)}">${esc(parent.name)}</a>.</p>` : ''}
 ${context.componentSectionsHTML(n, href, true)}
 ${power}${animations ? steps('Come funziona', animations.steps) : ''}${n.scene === 'control' ? controlWalkthrough() : ''}
@@ -108,7 +142,7 @@ ${power}${animations ? steps('Come funziona', animations.steps) : ''}${n.scene =
 ${questions.map(({ topic, entry }, i) => {
     const [prompt, options, correct] = entry;
     return `<fieldset data-answer="${correct}" data-topic="${esc(topic.id)}">
-<legend>${i + 1}. ${esc(prompt)}</legend>
+<legend>${i + 1}. ${highlight(esc(prompt), promptTerms)}</legend>
 ${options.map((option, j) => `<label><input name="${quizId}-${i + 1}" type="radio" value="${j}"${j === 0 ? ' required' : ''}><span>${esc(option)}</span></label>`).join('\n')}
 <p class="ebook-quiz-correction" hidden></p>
 </fieldset>`;
@@ -118,19 +152,25 @@ ${options.map((option, j) => `<label><input name="${quizId}-${i + 1}" type="radi
 </form>`;
   }
 
+  function coursePhoto([id, file, caption]) {
+    const photo = imagesOf(id).find(image => image[0] === file);
+    if (!photo) throw new Error(`Foto mancante per il capitolo: ${file}`);
+    return photoFigure(photo, caption);
+  }
+
   function topicSection(topic) {
-    const figures = (topic.photos || []).map(([id, file, caption]) => {
-      const photo = imagesOf(id).find(image => image[0] === file);
-      if (!photo) throw new Error(`Foto mancante per il capitolo: ${file}`);
-      return photoFigure(photo, caption);
-    });
+    const figures = (topic.photos || []).map(coursePhoto);
     const usbShapes = topic.usbShapes ? `<div class="ebook-ports">
-<figure><span class="ebook-port ebook-port-a" aria-hidden="true"></span><figcaption>Tipo A. Rettangolare, un solo verso.</figcaption></figure>
-<figure><span class="ebook-port ebook-port-c" aria-hidden="true"></span><figcaption>Tipo C. Arrotondato, reversibile.</figcaption></figure>
+<figure><span class="ebook-port ebook-port-a" aria-hidden="true"></span><figcaption><strong>Tipo A</strong>. Rettangolare, un solo verso.</figcaption></figure>
+<figure><span class="ebook-port ebook-port-c" aria-hidden="true"></span><figcaption><strong>Tipo C</strong>. Arrotondato, reversibile.</figcaption></figure>
 </div>` : '';
+    const paragraphs = topic.paragraphs.map(p => `<p>${marked(p)}</p>`).join('\n');
+    const text = topic.illustration
+      ? `<div class="ebook-illustrated-topic"><div>${paragraphs}</div>${coursePhoto(topic.illustration)}</div>`
+      : paragraphs;
     return `<section class="ebook-topic" aria-labelledby="titolo-${topic.id}" id="argomento-${topic.id}">
 <h3 id="titolo-${topic.id}">${esc(topic.title)}</h3>
-${topic.paragraphs.map(p => `<p>${esc(p)}</p>`).join('\n')}
+${text}
 ${usbShapes}
 ${figures.length ? `<div class="ebook-photos">${figures.join('')}</div>` : ''}
 ${topic.sources ? `<p class="ebook-references">${topic.sources.map(([label, url]) => `<a href="${esc(url)}">${esc(label)}</a>`).join(' · ')}</p>` : ''}

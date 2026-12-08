@@ -20,6 +20,7 @@ Dentro il computer è un sito didattico statico in italiano. Consente di esplora
 ## Ebook
 
 - La barra del sito apre `ebook.html`. L’indice principale presenta otto capitoli introduttivi per ragazzi di 14 anni. Il capitolo su ingresso e uscita illustra i connettori principali e confronta i tipi A e C. I capitoli spiegano le sigle quando le introducono.
+- I capitoli su processore, scheda madre, memoria di lavoro, grafica, archiviazione e chipset includono fotografie con didascalia e crediti. Su schermi ampi la foto affianca il passaggio a cui si riferisce. Su schermi stretti e in stampa compare sotto il testo. I paragrafi senza illustrazioni usano la larghezza della colonna e le parole chiave sono in grassetto nei capitoli e negli approfondimenti.
 - Gli approfondimenti facoltativi si aprono dalla loro voce nell’indice. Hanno un indice delle schede, con schemi statici, foto con crediti, tabelle di verità e spiegazioni passo per passo.
 - Ogni capitolo introduttivo termina con una verifica a scelta multipla. La verifica finale copre tutti gli otto capitoli con domande diverse. La correzione mostra il punteggio, le risposte corrette e i collegamenti ai singoli argomenti da ripassare. Le risposte possono essere azzerate e non vengono salvate.
 - L’ebook esclude la sezione Intel 8086, i relativi chip e gli approfondimenti dedicati. I circuiti generali della CPU e dell’ALU restano consultabili.
