@@ -23,7 +23,7 @@
 <main class="ebook-main">
   <header class="ebook-cover">
     <h1>Dentro il computer</h1>
-    <p>Dai componenti del PC alle porte logiche. Una guida illustrata con schemi, fotografie e tabelle di verità.</p>
+    <p>Una guida illustrata per scoprire che cosa c’è dentro un computer, come si collegano i dispositivi e cosa succede all’accensione.</p>
     <p class="ebook-attribution">Dal progetto di Ayan Sarkar</p>
     {{COVER}}
   </header>
@@ -31,12 +31,77 @@
     <h2 id="titolo-indice">Indice</h2>
     {{INDEX}}
   </nav>
+  <noscript><p>Attiva JavaScript nel browser per correggere online le risposte alle verifiche.</p></noscript>
   {{CONTENT}}
 </main>
 <script>
   const printButton = document.getElementById('stampa');
   printButton.hidden = false;
   printButton.addEventListener('click', () => window.print());
+  document.querySelector('#indice a[href="#approfondimenti"]').addEventListener('click', () => {
+    document.getElementById('approfondimenti').open = true;
+  });
+
+  for (const form of document.querySelectorAll('.ebook-quiz')) {
+    const questions = [...form.querySelectorAll('fieldset')];
+    const result = form.querySelector('.ebook-quiz-result');
+    form.querySelector('.ebook-quiz-actions').hidden = false;
+
+    function clearCorrection() {
+      if (!result.hasChildNodes()) return;
+      result.replaceChildren();
+      for (const question of questions) {
+        question.removeAttribute('data-reviewed');
+        const correction = question.querySelector('.ebook-quiz-correction');
+        correction.hidden = true;
+        correction.textContent = '';
+      }
+    }
+
+    form.addEventListener('change', clearCorrection);
+    form.addEventListener('reset', clearCorrection);
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const answers = new FormData(form);
+      const toReview = new Set();
+      let correctCount = 0;
+      for (const question of questions) {
+        const inputs = question.querySelectorAll('input');
+        const correct = question.dataset.answer;
+        const passed = answers.get(inputs[0].name) === correct;
+        const correction = question.querySelector('.ebook-quiz-correction');
+        question.dataset.reviewed = passed ? 'correct' : 'incorrect';
+        correction.hidden = false;
+        if (passed) {
+          correctCount++;
+          correction.textContent = 'Risposta corretta.';
+        } else {
+          toReview.add(question.dataset.topic);
+          const answer = inputs[Number(correct)].nextElementSibling.textContent;
+          correction.textContent = 'La risposta corretta è «' + answer + '».';
+        }
+      }
+
+      const score = document.createElement('p');
+      const correctLabel = correctCount === 1 ? 'Una risposta corretta' : `${correctCount} risposte corrette`;
+      score.textContent = `${correctLabel} su ${questions.length}.`;
+      result.replaceChildren(score);
+      if (toReview.size) {
+        const heading = document.createElement('p');
+        heading.textContent = 'Argomenti da ripassare';
+        const list = document.createElement('ul');
+        for (const id of toReview) {
+          const item = document.createElement('li');
+          const link = document.createElement('a');
+          link.href = '#argomento-' + id;
+          link.textContent = document.getElementById('titolo-' + id).textContent;
+          item.append(link);
+          list.append(item);
+        }
+        result.append(heading, list);
+      }
+    });
+  }
 </script>
 </body>
 </html>

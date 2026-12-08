@@ -110,11 +110,11 @@ test('l’ebook carica le immagini, ha un indice completo e produce un PDF A4', 
   await page.locator('.ebook-link').click();
   await page.waitForURL(base + 'ebook.html', { waitUntil: 'load' });
   const contents = await page.evaluate(() => {
-    const anchors = [...document.querySelectorAll('#indice a[href^="#"]')];
+    const anchors = [...document.querySelectorAll('.ebook-index a[href^="#"]')];
     return {
       entries: anchors.length, unique: new Set(anchors.map(a => a.hash)).size,
-      sections: document.querySelectorAll('.ebook-part').length,
-      invalid: anchors.filter(a => !document.getElementById(a.hash.slice(1))?.matches('.ebook-part')).map(a => a.hash),
+      sections: document.querySelectorAll('.ebook-part, #approfondimenti').length,
+      invalid: anchors.filter(a => !document.getElementById(a.hash.slice(1))?.matches('.ebook-part, #approfondimenti')).map(a => a.hash),
       photos: document.querySelectorAll('figure img').length,
       broken: [...document.images].filter(img => !img.complete || !img.naturalWidth).map(img => img.src),
       media: document.querySelectorAll('audio, video, iframe, script[src]').length
@@ -129,19 +129,68 @@ test('l’ebook carica le immagini, ha un indice completo e produce un PDF A4', 
   assert.doesNotMatch(await page.locator('body').innerText(), /808[68]|80c8[68]/i);
 
   await page.setViewportSize({ width: 360, height: 800 });
+  await page.waitForFunction(() => document.documentElement.scrollWidth === 360);
+  assert.equal(await page.locator('#approfondimenti').evaluate(node => node.open), false);
+  assert.equal(await page.locator('#capitolo-io .ebook-photos figure').count(), 4);
+  await page.locator('#indice a[href="#approfondimenti"]').click();
+  assert.equal(await page.locator('#approfondimenti').evaluate(node => node.open), true);
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 360);
-  await page.locator('#indice a[href="#parte-and-gate"]').click();
+  await page.locator('.ebook-index a[href="#parte-and-gate"]').click();
   assert.match(page.url(), /#parte-and-gate$/);
+  await page.locator('#approfondimenti > summary').click();
   await page.evaluate(() => { window.print = () => { window.printCalled = true; }; });
   await page.getByRole('button', { name: 'Stampa / Salva PDF' }).click();
   assert.equal(await page.evaluate(() => window.printCalled), true);
 
   await page.emulateMedia({ media: 'print' });
   assert.equal(await page.locator('.ebook-toolbar').isVisible(), false);
+  assert.equal(await page.locator('#verifica-finale .ebook-quiz-actions').isVisible(), false);
+  assert.equal(await page.locator('#verifica-finale legend').first().isVisible(), true);
   const pdf = await page.pdf({ preferCSSPageSize: true, tagged: true, outline: true });
   const text = pdf.toString('latin1');
   assert.ok(text.startsWith('%PDF-'));
   const dimensions = [...text.matchAll(/\/MediaBox\s*\[0 0 ([\d.]+) ([\d.]+)\]/g)];
   assert.ok(dimensions.length > 1 && dimensions.every(([, w, h]) => Math.abs(w - 595.28) < 1 && Math.abs(h - 841.89) < 1));
-  assert.match(text, /parte-and-gate/);
+  assert.match(text, /verifica-finale/);
+});
+
+test('le verifiche correggono le risposte e rimandano agli argomenti da ripassare', async t => {
+  const page = await visit(t, 'ebook.html');
+  const chapter = page.locator('#capitolo-scheda-madre form');
+  const chapterResult = chapter.locator('.ebook-quiz-result');
+  await chapter.getByRole('button', { name: 'Correggi risposte' }).click();
+  assert.equal(await chapterResult.textContent(), '');
+  await chapter.getByRole('radio', { name: 'A proiettare le immagini' }).check();
+  await chapter.getByRole('radio', { name: 'Qualsiasi formato occupa lo stesso spazio' }).check();
+  await chapter.getByRole('button', { name: 'Correggi risposte' }).click();
+  assert.match(await chapterResult.innerText(), /0 risposte corrette su 2/);
+  assert.deepEqual(await chapterResult.getByRole('link').allTextContents(), ['A cosa serve e quali formati esistono']);
+  await chapterResult.getByRole('link').click();
+  assert.match(page.url(), /#argomento-formati$/);
+  await chapter.getByRole('button', { name: 'Ricomincia' }).click();
+  assert.equal(await chapterResult.textContent(), '');
+  assert.equal(await chapter.locator('input:checked').count(), 0);
+
+  await page.locator('#indice a[href="#verifica-finale"]').click();
+  const final = page.locator('#verifica-finale form');
+  const result = final.locator('.ebook-quiz-result');
+  const questions = await final.locator('fieldset').all();
+  for (const question of questions) {
+    const answer = Number(await question.getAttribute('data-answer'));
+    const topic = await question.getAttribute('data-topic');
+    await question.getByRole('radio').nth(['volatilita', 'usb'].includes(topic) ? (answer + 1) % 3 : answer).check();
+  }
+  await final.getByRole('button', { name: 'Correggi risposte' }).click();
+  assert.match(await result.innerText(), new RegExp(`${questions.length - 3} risposte corrette su ${questions.length}`));
+  assert.deepEqual(await result.getByRole('link').allTextContents(), ['Perché si dice volatile', 'USB di tipo A e di tipo C']);
+  assert.equal(await final.locator('[data-reviewed="incorrect"]').count(), 3);
+  const firstError = final.locator('[data-reviewed="incorrect"]').first();
+  await firstError.getByRole('radio').nth(Number(await firstError.getAttribute('data-answer'))).check();
+  assert.equal(await result.textContent(), '');
+  for (const question of questions) {
+    await question.getByRole('radio').nth(Number(await question.getAttribute('data-answer'))).check();
+  }
+  await final.getByRole('button', { name: 'Correggi risposte' }).click();
+  assert.match(await result.innerText(), new RegExp(`${questions.length} risposte corrette su ${questions.length}`));
+  assert.equal(await result.getByRole('link').count(), 0);
 });

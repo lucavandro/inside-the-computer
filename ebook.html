@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Dentro il computer · Ebook</title>
-  <meta name="description" content="Guida illustrata e stampabile ai componenti del computer, dalle periferiche alle porte logiche e ai chip.">
+  <meta name="description" content="Guida illustrata e stampabile per chi inizia a studiare informatica. Otto capitoli sui componenti del computer con verifiche interattive.">
   <link rel="canonical" href="https://ayan-1829.github.io/inside-the-computer/ebook.html">
   <link rel="icon" href="favicon.svg?v=c5f68795" type="image/svg+xml">
   <link rel="stylesheet" href="css/styles.css">
@@ -36,15 +36,334 @@
 <main class="ebook-main">
   <header class="ebook-cover">
     <h1>Dentro il computer</h1>
-    <p>Dai componenti del PC alle porte logiche. Una guida illustrata con schemi, fotografie e tabelle di verità.</p>
+    <p>Una guida illustrata per scoprire che cosa c’è dentro un computer, come si collegano i dispositivi e cosa succede all’accensione.</p>
     <p class="ebook-attribution">Dal progetto di Ayan Sarkar</p>
     <figure><img src="img/photos/computer-3.jpg" width="900" height="600" alt="Un computer desktop su una scrivania dell'ufficio: l'unità di sistema (qui un caso compatto) accanto al suo monitor, tastiera e mouse."><figcaption>Un computer desktop su una scrivania dell'ufficio: l'unità di sistema (qui un caso compatto) accanto al suo monitor, tastiera e mouse.<small>Foto: Mnicolois, <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener">CC BY 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Velocity_Micro_%22ProMagix_HD60%22_Workstation_Computer.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></small></figcaption></figure>
   </header>
   <nav class="ebook-index" id="indice" aria-labelledby="titolo-indice">
     <h2 id="titolo-indice">Indice</h2>
-    <ul><li><a href="#parte-computer">Computer e accensione</a></li><li><a href="#parte-cpu">CPU</a><ul><li><a href="#parte-control-unit">Unità di controllo</a><ul><li><a href="#parte-ic-74161">Chip 74LS161</a></li></ul></li><li><a href="#parte-decoder">Decodificatore delle istruzioni</a><ul><li><a href="#parte-ic-74138">Chip 74LS138</a></li></ul></li><li><a href="#parte-alu">ALU</a><ul><li><a href="#parte-arithmetic-unit">Unità aritmetica</a><ul><li><a href="#parte-adder">Sommatore completo</a><ul><li><a href="#parte-ic-74283">Chip 74LS283</a></li></ul></li><li><a href="#parte-subtractor">Sottrattore</a></li><li><a href="#parte-carry-lookahead">Anticipazione del riporto</a></li><li><a href="#parte-multiplier">Moltiplicatore</a></li></ul></li><li><a href="#parte-logic-unit">Unità logica</a><ul><li><a href="#parte-and-gate">Porta AND</a><ul><li><a href="#parte-ic-7408">Chip 74LS08</a></li></ul></li><li><a href="#parte-or-gate">Porta OR</a><ul><li><a href="#parte-ic-7432">Chip 74LS32</a></li></ul></li><li><a href="#parte-not-gate">Porta NOT</a><ul><li><a href="#parte-ic-7404">Chip 74LS04</a></li></ul></li><li><a href="#parte-nand-gate">Porta NAND</a><ul><li><a href="#parte-ic-7400">Chip 74LS00</a></li></ul></li><li><a href="#parte-nor-gate">Porta NOR</a><ul><li><a href="#parte-ic-7402">Chip 74LS02</a></li></ul></li><li><a href="#parte-xor-gate">Porta XOR</a><ul><li><a href="#parte-ic-7486">Chip 74LS86</a></li></ul></li><li><a href="#parte-xnor-gate">Porta XNOR</a><ul><li><a href="#parte-ic-74266">Chip 74LS266</a></li></ul></li></ul></li><li><a href="#parte-shifter">Unità di scorrimento</a><ul><li><a href="#parte-ic-74194">Chip 74LS194</a></li></ul></li><li><a href="#parte-comparator">Comparatore</a><ul><li><a href="#parte-ic-7485">Chip 74LS85</a></li></ul></li><li><a href="#parte-multiplexer">Multiplexer</a><ul><li><a href="#parte-ic-74157">Chip 74LS157</a></li><li><a href="#parte-ic-74151">Chip 74LS151</a></li></ul></li><li><a href="#parte-alu-control">Decodificatore delle operazioni</a></li><li><a href="#parte-flag-logic">Logica dei flag</a></li><li><a href="#parte-alu-registers">Registri degli operandi</a></li><li><a href="#parte-ic-74181">Chip 74LS181</a></li></ul></li><li><a href="#parte-registers">Registri</a><ul><li><a href="#parte-d-flip-flop">Flip-flop D</a><ul><li><a href="#parte-ic-7474">Chip 74LS74</a></li></ul></li><li><a href="#parte-ic-74273">Chip 74LS273</a></li></ul></li><li><a href="#parte-cache">Cache</a><ul><li><a href="#parte-cache-l1">Cache L1</a></li><li><a href="#parte-cache-l2">Cache L2</a></li><li><a href="#parte-cache-l3">Cache L3</a></li><li><a href="#parte-cache-tags">Tag e linee di cache</a></li></ul></li><li><a href="#parte-clock">Clock</a><ul><li><a href="#parte-ic-555">Chip NE555</a></li></ul></li><li><a href="#parte-bus-interface">Interfaccia del bus</a><ul><li><a href="#parte-ic-74245">Chip 74LS245</a></li><li><a href="#parte-ic-74373">Chip 74LS373</a></li></ul></li><li><a href="#parte-ic-z80">Chip Z80</a></li><li><a href="#parte-ic-6502">Chip 6502</a></li></ul></li><li><a href="#parte-motherboard">Scheda madre</a><ul><li><a href="#parte-cpu-socket">Socket della CPU</a></li><li><a href="#parte-ram-slots">Slot RAM</a></li><li><a href="#parte-chipset">Chipset</a></li><li><a href="#parte-pcie">Slot PCIe</a></li><li><a href="#parte-vrm">Regolatori di tensione</a></li><li><a href="#parte-bios">Chip del BIOS</a><ul><li><a href="#parte-ic-27c256">Chip 27C256</a></li><li><a href="#parte-ic-w25q128">Chip W25Q128</a></li></ul></li><li><a href="#parte-cmos">Batteria CMOS</a></li><li><a href="#parte-rear-io">Pannello posteriore I/O</a></li><li><a href="#parte-atx-power">Connettore ATX a 24 pin</a></li><li><a href="#parte-sata-ports">Porte SATA</a></li><li><a href="#parte-fan-header">Connettore della ventola</a></li></ul></li><li><a href="#parte-ram">RAM</a><ul><li><a href="#parte-dram">Chip DRAM</a><ul><li><a href="#parte-dram-banks">Banchi di memoria</a></li><li><a href="#parte-dram-row-decoder">Decodificatore di riga</a></li><li><a href="#parte-dram-sense-amps">Amplificatori di lettura</a></li><li><a href="#parte-dram-column-io">Decodificatore di colonna e commutazione I/O</a></li><li><a href="#parte-dram-control">Decodificatore dei comandi e controllo del refresh</a></li><li><a href="#parte-dram-io">I/O dati, DLL e pin</a></li><li><a href="#parte-ic-4164">Chip 4164</a></li></ul></li><li><a href="#parte-memory-cells">Celle di memoria</a><ul><li><a href="#parte-cell-transistor">Transistor di accesso</a></li><li><a href="#parte-cell-capacitor">Condensatore di memoria</a></li><li><a href="#parte-cell-wordline">Linea di parola</a></li><li><a href="#parte-cell-bitline">Linea di bit</a></li></ul></li><li><a href="#parte-sram">SRAM</a><ul><li><a href="#parte-sram-cell">Cella a sei transistor</a></li><li><a href="#parte-sram-decoder">Decodificatori di riga e colonna</a></li><li><a href="#parte-sram-sense">Amplificatore di lettura e driver di scrittura</a></li><li><a href="#parte-ic-6116">Chip 6116</a></li><li><a href="#parte-ic-62256">Chip 62256</a></li></ul></li><li><a href="#parte-spd">Chip SPD</a><ul><li><a href="#parte-spd-eeprom">Memoria SPD</a></li><li><a href="#parte-spd-sensor">Sensore di temperatura</a></li><li><a href="#parte-spd-bus">Interfaccia del bus</a></li><li><a href="#parte-ic-24c02">Chip 24C02</a></li></ul></li></ul></li><li><a href="#parte-gpu">GPU</a><ul><li><a href="#parte-compute-units">Unità di calcolo</a><ul><li><a href="#parte-sm-scheduler">Scheduler e distribuzione delle istruzioni dei warp</a></li><li><a href="#parte-sm-cores">Core shader (core CUDA)</a><ul><li><a href="#parte-fma-multiplier">Moltiplicatore</a></li><li><a href="#parte-fma-align">Unità di scorrimento per l’allineamento</a></li><li><a href="#parte-fma-adder">Sommatore</a></li><li><a href="#parte-fma-normalise">Normalizzazione e arrotondamento</a></li></ul></li><li><a href="#parte-sm-tensor">Tensor core (unità per operazioni matriciali)</a></li><li><a href="#parte-sm-rt">Core per ray tracing</a></li><li><a href="#parte-sm-registers">Banco dei registri</a></li><li><a href="#parte-sm-shared">Memoria condivisa e cache L1</a></li><li><a href="#parte-sm-texture">Unità di texture</a></li></ul></li><li><a href="#parte-vram">VRAM</a><ul><li><a href="#parte-vram-chip">Chip di memoria GDDR</a><ul><li><a href="#parte-gddr-channels">Canali</a></li><li><a href="#parte-gddr-banks">Banchi e gruppi di banchi</a></li><li><a href="#parte-gddr-signalling">Interfaccia ad alta velocità</a></li></ul></li><li><a href="#parte-vram-bus">Bus di memoria e PHY</a></li><li><a href="#parte-vram-hbm">Stack HBM</a></li></ul></li><li><a href="#parte-memory-controller">Controller di memoria</a><ul><li><a href="#parte-mc-scheduler">Scheduler delle richieste</a></li><li><a href="#parte-mc-interleave">Interleaving degli indirizzi</a></li><li><a href="#parte-mc-phy">PHY e calibrazione del collegamento</a></li><li><a href="#parte-mc-ecc">Protezione degli errori</a></li></ul></li><li><a href="#parte-display-outputs">Uscite video</a><ul><li><a href="#parte-disp-scanout">Motore di scansione video</a></li><li><a href="#parte-disp-encoder">Codificatore e PHY del collegamento</a></li><li><a href="#parte-disp-ports">Connettori, EDID e hot-plug</a></li></ul></li><li><a href="#parte-gpu-l2cache">Cache L2</a></li><li><a href="#parte-gpu-media">Motori video e di visualizzazione</a></li><li><a href="#parte-gpu-pcie">Interfaccia PCIe</a></li><li><a href="#parte-gpu-power">Alimentazione</a></li></ul></li><li><a href="#parte-storage">Archiviazione</a><ul><li><a href="#parte-ssd">SSD</a><ul><li><a href="#parte-m2-connector">Connettore M.2</a></li><li><a href="#parte-ssd-controller">Controller SSD</a></li><li><a href="#parte-dram-cache">Cache DRAM</a></li><li><a href="#parte-nand-flash">Memoria flash NAND</a><ul><li><a href="#parte-nand-plane">Die e piani</a></li><li><a href="#parte-nand-block">Blocco</a></li><li><a href="#parte-nand-page">Pagina</a></li><li><a href="#parte-nand-buffer">Buffer di pagina e circuiti di lettura</a></li></ul></li></ul></li><li><a href="#parte-hdd">Disco rigido</a><ul><li><a href="#parte-hdd-platter">Piatto</a></li><li><a href="#parte-hdd-head">Testina di lettura e scrittura</a></li><li><a href="#parte-hdd-arm">Braccio dell’attuatore</a></li><li><a href="#parte-hdd-spindle">Motore di rotazione</a></li><li><a href="#parte-hdd-controller-board">Scheda di controllo</a></li></ul></li></ul></li><li><a href="#parte-psu">Alimentatore</a><ul><li><a href="#parte-rectifier">Raddrizzatore</a></li><li><a href="#parte-filter-caps">Condensatori di filtro</a></li><li><a href="#parte-transformer">Trasformatore</a></li><li><a href="#parte-voltage-regulation">Regolazione della tensione</a><ul><li><a href="#parte-ic-7805">Chip 7805</a></li><li><a href="#parte-ic-lm317">Chip LM317</a></li></ul></li></ul></li><li><a href="#parte-cooling">Raffreddamento</a><ul><li><a href="#parte-heatsink">Dissipatore</a></li><li><a href="#parte-fan">Ventola</a></li><li><a href="#parte-heat-pipes">Tubi di calore</a></li><li><a href="#parte-thermal-paste">Pasta termica</a></li></ul></li><li><a href="#parte-io">Porte I/O</a><ul><li><a href="#parte-usb">Porte USB</a></li><li><a href="#parte-video-out">Uscite video</a></li><li><a href="#parte-ethernet">Ethernet</a></li><li><a href="#parte-audio">Jack audio</a></li><li><a href="#parte-ic-max232">Chip MAX232</a></li></ul></li><li><a href="#parte-monitor">Monitor</a><ul><li><a href="#parte-monitor-panel">Pannello LCD</a></li><li><a href="#parte-monitor-backlight">Retroilluminazione</a></li><li><a href="#parte-monitor-controller">Scheda di controllo</a></li><li><a href="#parte-monitor-power">Scheda di alimentazione</a></li><li><a href="#parte-monitor-ports">Ingressi video</a></li></ul></li><li><a href="#parte-speakers">Altoparlanti</a><ul><li><a href="#parte-speaker-dac">DAC</a></li><li><a href="#parte-speaker-amp">Amplificatore</a></li><li><a href="#parte-speaker-magnet">Magnete</a></li><li><a href="#parte-speaker-coil">Bobina mobile</a></li><li><a href="#parte-speaker-cone">Cono</a></li><li><a href="#parte-ic-lm386">Chip LM386</a></li></ul></li><li><a href="#parte-printer">Stampante</a><ul><li><a href="#parte-printer-cartridge">Cartuccia e testa di stampa</a></li><li><a href="#parte-printer-carriage">Carrello e cinghia</a></li><li><a href="#parte-printer-rollers">Rulli di trascinamento</a></li><li><a href="#parte-printer-board">Scheda di controllo</a></li></ul></li><li><a href="#parte-keyboard">Tastiera</a><ul><li><a href="#parte-kb-keys">Tasti e interruttori</a></li><li><a href="#parte-kb-matrix">Matrice di commutazione</a></li><li><a href="#parte-kb-controller">Controller</a></li><li><a href="#parte-kb-usb">Interfaccia USB</a></li></ul></li><li><a href="#parte-mouse">Mouse</a><ul><li><a href="#parte-mouse-sensor">Sensore ottico</a></li><li><a href="#parte-mouse-buttons">Pulsanti</a></li><li><a href="#parte-mouse-wheel">Ruota di scorrimento</a></li><li><a href="#parte-mouse-controller">Controller</a></li></ul></li><li><a href="#parte-joystick">Joystick</a><ul><li><a href="#parte-joy-stick">Leva e giunto cardanico</a></li><li><a href="#parte-joy-sensors">Sensori di posizione</a></li><li><a href="#parte-joy-buttons">Grilletto e pulsanti</a></li><li><a href="#parte-joy-controller">Controller</a></li></ul></li><li><a href="#parte-gamepad">Controller di gioco</a><ul><li><a href="#parte-pad-buttons">Pulsanti e croce direzionale</a></li><li><a href="#parte-pad-sticks">Levette analogiche</a></li><li><a href="#parte-pad-rumble">Motori di vibrazione</a></li><li><a href="#parte-pad-controller">Scheda di controllo</a></li></ul></li><li><a href="#parte-power-button">Pulsante di accensione</a><ul><li><a href="#parte-pb-switch">Interruttore a pulsante</a></li><li><a href="#parte-pb-header">Connettore del pannello frontale</a></li><li><a href="#parte-pb-controller">Controller di accensione</a></li><li><a href="#parte-pb-led">LED di alimentazione</a></li></ul></li><li><a href="#parte-webcam">Webcam</a><ul><li><a href="#parte-webcam-lens">Obiettivo</a></li><li><a href="#parte-webcam-sensor">Sensore d’immagine</a></li><li><a href="#parte-webcam-isp">Processore d’immagine</a></li><li><a href="#parte-webcam-usb">USB e LED</a></li></ul></li><li><a href="#parte-mic">Microfono</a><ul><li><a href="#parte-mic-capsule">Capsula</a></li><li><a href="#parte-mic-preamp">Preamplificatore</a></li><li><a href="#parte-mic-adc">ADC</a></li><li><a href="#parte-mic-usb">Interfaccia USB</a></li></ul></li></ul>
+    <ul><li><a href="#capitolo-cpu">Il processore</a></li><li><a href="#capitolo-scheda-madre">La scheda madre</a></li><li><a href="#capitolo-ram">La memoria di lavoro</a></li><li><a href="#capitolo-gpu">Il processore grafico</a></li><li><a href="#capitolo-archiviazione">L’archiviazione</a></li><li><a href="#capitolo-io">Ingresso, uscita e connettori</a></li><li><a href="#capitolo-bios">Il programma che avvia il computer</a></li><li><a href="#capitolo-chipset">Il chipset</a></li>
+<li><a href="#approfondimenti">Approfondimenti facoltativi</a></li><li><a href="#verifica-finale">Verifica finale</a></li></ul>
   </nav>
-  <article class="ebook-part" id="parte-computer" data-level="1">
+  <noscript><p>Attiva JavaScript nel browser per correggere online le risposte alle verifiche.</p></noscript>
+  <article id="capitolo-cpu" class="ebook-part ebook-chapter">
+<h2>Il processore</h2>
+<section class="ebook-topic" aria-labelledby="titolo-istruzioni" id="argomento-istruzioni">
+<h3 id="titolo-istruzioni">Istruzioni e parti del processore</h3>
+<p>La CPU (Central Processing Unit, unità centrale di elaborazione) esegue le istruzioni dei programmi. Per esempio, quando premi un tasto in un gioco, esegue le istruzioni che decidono come si muove il personaggio.</p>
+<p>L’unità di controllo legge le istruzioni, le interpreta e coordina il lavoro. L’ALU (Arithmetic Logic Unit, unità aritmetico-logica) fa operazioni come sommare due numeri o confrontarli. I registri tengono a portata di mano i dati usati in quel momento. La cache conserva copie di dati e istruzioni in una piccola memoria veloce, così il processore può ritrovarli in meno tempo.</p>
+
+
+
+</section>
+<section class="ebook-topic" aria-labelledby="titolo-prestazioni" id="argomento-prestazioni">
+<h3 id="titolo-prestazioni">Come si confrontano le prestazioni</h3>
+<p>La frequenza, spesso espressa in gigahertz (miliardi di cicli al secondo), indica il ritmo di lavoro. Per capire quanto velocemente un processore svolge un compito, conta anche il lavoro che riesce a fare a ogni ciclo.</p>
+<p>Un processore multicore ha più core, cioè più nuclei di elaborazione che possono lavorare nello stesso momento. Un thread è un flusso di istruzioni. Con il multithreading simultaneo, alcuni core possono far avanzare più thread condividendo le risorse dello stesso nucleo.</p>
+<p>Frequenza e numero di core e thread aiutano a leggere una scheda tecnica. Un benchmark è una prova ripetibile, per esempio misurare quanti secondi servono per comprimere lo stesso video. Il risultato dipende dal compito e da quanto bene il programma sfrutta i core.</p>
+
+
+
+</section>
+<section class="ebook-topic" aria-labelledby="titolo-architetture" id="argomento-architetture">
+<h3 id="titolo-architetture">x86 e Arm</h3>
+<p>L’architettura delle istruzioni è l’insieme dei comandi che un processore sa eseguire. x86 e Arm sono due famiglie con comandi diversi. Il nome Arm deriva da Advanced RISC Machines (macchine avanzate con insieme ridotto di istruzioni). RISC sta per Reduced Instruction Set Computer (computer con insieme ridotto di istruzioni).</p>
+<p>Intel e AMD (Advanced Micro Devices) progettano processori x86 usati in molti computer. Apple e Qualcomm progettano processori basati su Arm, presenti in portatili e altri dispositivi. Un programma deve avere una versione per l’architettura in uso oppure funzionare tramite un sistema che traduce le sue istruzioni.</p>
+
+
+
+</section>
+<form class="ebook-quiz" aria-labelledby="quiz-cpu">
+<h3 id="quiz-cpu">Verifica del capitolo</h3>
+<p>Scegli una risposta per ogni domanda.</p>
+<fieldset data-answer="1" data-topic="istruzioni">
+<legend>1. Quale parte somma due numeri?</legend>
+<label><input name="quiz-cpu-1" type="radio" value="0" required><span>La cache</span></label>
+<label><input name="quiz-cpu-1" type="radio" value="1"><span>L’unità aritmetico-logica</span></label>
+<label><input name="quiz-cpu-1" type="radio" value="2"><span>L’unità di controllo</span></label>
+<p class="ebook-quiz-correction" hidden></p>
+</fieldset>
+<fieldset data-answer="2" data-topic="prestazioni">
+<legend>2. Che cosa indica il numero di core?</legend>
+<label><input name="quiz-cpu-2" type="radio" value="0" required><span>Quanti file si possono salvare</span></label>
+<label><input name="quiz-cpu-2" type="radio" value="1"><span>Quante volte si accende il computer in un secondo</span></label>
+<label><input name="quiz-cpu-2" type="radio" value="2"><span>Quanti nuclei di elaborazione ha il processore</span></label>
+<p class="ebook-quiz-correction" hidden></p>
+</fieldset>
+<fieldset data-answer="0" data-topic="architetture">
+<legend>3. Che cosa distingue x86 e Arm?</legend>
+<label><input name="quiz-cpu-3" type="radio" value="0" required><span>L’insieme delle istruzioni del processore</span></label>
+<label><input name="quiz-cpu-3" type="radio" value="1"><span>La forma della tastiera</span></label>
+<label><input name="quiz-cpu-3" type="radio" value="2"><span>Il numero di file che il computer può salvare</span></label>
+<p class="ebook-quiz-correction" hidden></p>
+</fieldset>
+<div class="ebook-quiz-actions" hidden><button type="submit">Correggi risposte</button><button type="reset">Ricomincia</button></div>
+<div class="ebook-quiz-result" aria-live="polite" aria-atomic="true"></div>
+</form>
+</article>
+<article id="capitolo-scheda-madre" class="ebook-part ebook-chapter">
+<h2>La scheda madre</h2>
+<section class="ebook-topic" aria-labelledby="titolo-formati" id="argomento-formati">
+<h3 id="titolo-formati">A cosa serve e quali formati esistono</h3>
+<p>La scheda madre è la scheda principale del computer. Ospita o collega il processore, la memoria di lavoro, le unità di archiviazione e le altre schede. Le piste stampate sulla scheda permettono ai componenti di scambiarsi segnali.</p>
+<p>Nei computer da scrivania trovi spesso il formato ATX (Advanced Technology Extended, nome dello standard), microATX, più compatto, e Mini-ITX (Information Technology Extended, nome della famiglia di formati), adatto ai contenitori piccoli. Il formato indica dimensioni e punti di fissaggio. Nei portatili la scheda è spesso progettata per uno specifico modello.</p>
+
+
+
+</section>
+<form class="ebook-quiz" aria-labelledby="quiz-scheda-madre">
+<h3 id="quiz-scheda-madre">Verifica del capitolo</h3>
+<p>Scegli una risposta per ogni domanda.</p>
+<fieldset data-answer="1" data-topic="formati">
+<legend>1. A cosa serve la scheda madre?</legend>
+<label><input name="quiz-scheda-madre-1" type="radio" value="0" required><span>A proiettare le immagini</span></label>
+<label><input name="quiz-scheda-madre-1" type="radio" value="1"><span>A collegare i componenti del computer</span></label>
+<label><input name="quiz-scheda-madre-1" type="radio" value="2"><span>A conservare tutti i documenti</span></label>
+<p class="ebook-quiz-correction" hidden></p>
+</fieldset>
+<fieldset data-answer="0" data-topic="formati">
+<legend>2. Quale formato è pensato per contenitori piccoli?</legend>
+<label><input name="quiz-scheda-madre-2" type="radio" value="0" required><span>Mini-ITX (Information Technology Extended)</span></label>
+<label><input name="quiz-scheda-madre-2" type="radio" value="1"><span>ATX (Advanced Technology Extended)</span></label>
+<label><input name="quiz-scheda-madre-2" type="radio" value="2"><span>Qualsiasi formato occupa lo stesso spazio</span></label>
+<p class="ebook-quiz-correction" hidden></p>
+</fieldset>
+<div class="ebook-quiz-actions" hidden><button type="submit">Correggi risposte</button><button type="reset">Ricomincia</button></div>
+<div class="ebook-quiz-result" aria-live="polite" aria-atomic="true"></div>
+</form>
+</article>
+<article id="capitolo-ram" class="ebook-part ebook-chapter">
+<h2>La memoria di lavoro</h2>
+<section class="ebook-topic" aria-labelledby="titolo-accesso" id="argomento-accesso">
+<h3 id="titolo-accesso">Che cosa contiene la memoria di lavoro</h3>
+<p>La RAM (Random Access Memory, memoria ad accesso casuale) è lo spazio di lavoro del computer. Quando accendi il computer, vi vengono caricate parti del sistema operativo, il programma che gestisce il computer. Quando apri un gioco, vi vengono caricate anche istruzioni e dati del gioco che servono in quel momento.</p>
+<p>Accesso casuale significa che il computer può raggiungere direttamente la posizione che gli serve, come quando apri un libro a pagina 40 senza leggere le pagine precedenti.</p>
+
+
+
+</section>
+<section class="ebook-topic" aria-labelledby="titolo-volatilita" id="argomento-volatilita">
+<h3 id="titolo-volatilita">Perché si dice volatile</h3>
+<p>La memoria di lavoro è volatile. Quando manca la corrente, il suo contenuto si perde. Se spegni il computer, ritrovi i progressi del gioco se erano stati salvati nell’archivio del computer o online.</p>
+
+
+
+</section>
+<form class="ebook-quiz" aria-labelledby="quiz-ram">
+<h3 id="quiz-ram">Verifica del capitolo</h3>
+<p>Scegli una risposta per ogni domanda.</p>
+<fieldset data-answer="0" data-topic="accesso">
+<legend>1. Che cosa significa accesso casuale?</legend>
+<label><input name="quiz-ram-1" type="radio" value="0" required><span>Si può raggiungere direttamente una posizione della memoria</span></label>
+<label><input name="quiz-ram-1" type="radio" value="1"><span>La memoria sceglie una posizione a caso</span></label>
+<label><input name="quiz-ram-1" type="radio" value="2"><span>I dati si leggono sempre dall’inizio</span></label>
+<p class="ebook-quiz-correction" hidden></p>
+</fieldset>
+<fieldset data-answer="2" data-topic="volatilita">
+<legend>2. Che cosa accade alla memoria di lavoro se manca la corrente?</legend>
+<label><input name="quiz-ram-2" type="radio" value="0" required><span>Il suo contenuto viene sempre salvato automaticamente</span></label>
+<label><input name="quiz-ram-2" type="radio" value="1"><span>Conserva i dati per sempre</span></label>
+<label><input name="quiz-ram-2" type="radio" value="2"><span>Perde il suo contenuto</span></label>
+<p class="ebook-quiz-correction" hidden></p>
+</fieldset>
+<div class="ebook-quiz-actions" hidden><button type="submit">Correggi risposte</button><button type="reset">Ricomincia</button></div>
+<div class="ebook-quiz-result" aria-live="polite" aria-atomic="true"></div>
+</form>
+</article>
+<article id="capitolo-gpu" class="ebook-part ebook-chapter">
+<h2>Il processore grafico</h2>
+<section class="ebook-topic" aria-labelledby="titolo-memoria-video" id="argomento-memoria-video">
+<h3 id="titolo-memoria-video">Immagini e memoria video</h3>
+<p>La GPU (Graphics Processing Unit, unità di elaborazione grafica) esegue molti calcoli simili in parallelo. In un gioco calcola, per esempio, il colore di molti punti dell’immagine.</p>
+<p>Una scheda grafica dedicata di solito ha la sua VRAM (Video Random Access Memory, memoria video ad accesso casuale). Tiene vicini al processore grafico dati come i rivestimenti delle superfici e le immagini in preparazione. È progettata per trasferire insieme grandi quantità di dati grafici. La RAM (Random Access Memory, memoria ad accesso casuale) del computer serve ai programmi in generale. La grafica integrata spesso usa una parte di quella memoria.</p>
+
+
+
+</section>
+<form class="ebook-quiz" aria-labelledby="quiz-gpu">
+<h3 id="quiz-gpu">Verifica del capitolo</h3>
+<p>Scegli una risposta per ogni domanda.</p>
+<fieldset data-answer="1" data-topic="memoria-video">
+<legend>1. A che cosa serve la memoria video di una scheda grafica dedicata?</legend>
+<label><input name="quiz-gpu-1" type="radio" value="0" required><span>A conservare i documenti dopo lo spegnimento</span></label>
+<label><input name="quiz-gpu-1" type="radio" value="1"><span>A tenere rapidamente disponibili i dati usati per disegnare le immagini</span></label>
+<label><input name="quiz-gpu-1" type="radio" value="2"><span>A collegare il computer alla rete</span></label>
+<p class="ebook-quiz-correction" hidden></p>
+</fieldset>
+<fieldset data-answer="2" data-topic="memoria-video">
+<legend>2. Quale lavoro svolge bene un processore grafico?</legend>
+<label><input name="quiz-gpu-2" type="radio" value="0" required><span>Conservare i file a computer spento</span></label>
+<label><input name="quiz-gpu-2" type="radio" value="1"><span>Avviare il sistema operativo</span></label>
+<label><input name="quiz-gpu-2" type="radio" value="2"><span>Calcolare in parallelo i colori di molti punti di un’immagine</span></label>
+<p class="ebook-quiz-correction" hidden></p>
+</fieldset>
+<div class="ebook-quiz-actions" hidden><button type="submit">Correggi risposte</button><button type="reset">Ricomincia</button></div>
+<div class="ebook-quiz-result" aria-live="polite" aria-atomic="true"></div>
+</form>
+</article>
+<article id="capitolo-archiviazione" class="ebook-part ebook-chapter">
+<h2>L’archiviazione</h2>
+<section class="ebook-topic" aria-labelledby="titolo-persistenza" id="argomento-persistenza">
+<h3 id="titolo-persistenza">I dati restano anche dopo lo spegnimento</h3>
+<p>L’archiviazione conserva il sistema operativo, i programmi installati e i file che salvi. Si chiama memoria persistente perché mantiene i dati anche quando spegni il computer.</p>
+
+
+
+</section>
+<section class="ebook-topic" aria-labelledby="titolo-supporti" id="argomento-supporti">
+<h3 id="titolo-supporti">Dischi rigidi, unità a stato solido e memoria flash</h3>
+<p>Un disco rigido o hard disk registra i dati su piatti magnetici che girano. Una testina si sposta per raggiungere il punto da leggere. Un SSD (Solid State Drive, unità a stato solido) usa di solito chip di memoria flash e accede ai file più rapidamente di un disco rigido. Non ha parti in movimento.</p>
+<p>La memoria flash è una tecnologia che conserva i dati senza corrente e permette di riscriverli. La trovi anche nelle chiavette e nelle schede di memoria delle fotocamere.</p>
+
+
+
+</section>
+<form class="ebook-quiz" aria-labelledby="quiz-archiviazione">
+<h3 id="quiz-archiviazione">Verifica del capitolo</h3>
+<p>Scegli una risposta per ogni domanda.</p>
+<fieldset data-answer="0" data-topic="persistenza">
+<legend>1. Quale informazione rimane nell’archivio dopo lo spegnimento?</legend>
+<label><input name="quiz-archiviazione-1" type="radio" value="0" required><span>Una fotografia già salvata</span></label>
+<label><input name="quiz-archiviazione-1" type="radio" value="1"><span>Un calcolo temporaneo in un registro</span></label>
+<label><input name="quiz-archiviazione-1" type="radio" value="2"><span>La posizione del puntatore sullo schermo</span></label>
+<p class="ebook-quiz-correction" hidden></p>
+</fieldset>
+<fieldset data-answer="2" data-topic="supporti">
+<legend>2. Quale unità usa piatti che girano?</legend>
+<label><input name="quiz-archiviazione-2" type="radio" value="0" required><span>Una chiavetta con memoria flash</span></label>
+<label><input name="quiz-archiviazione-2" type="radio" value="1"><span>Un’unità a stato solido</span></label>
+<label><input name="quiz-archiviazione-2" type="radio" value="2"><span>Un disco rigido</span></label>
+<p class="ebook-quiz-correction" hidden></p>
+</fieldset>
+<div class="ebook-quiz-actions" hidden><button type="submit">Correggi risposte</button><button type="reset">Ricomincia</button></div>
+<div class="ebook-quiz-result" aria-live="polite" aria-atomic="true"></div>
+</form>
+</article>
+<article id="capitolo-io" class="ebook-part ebook-chapter">
+<h2>Ingresso, uscita e connettori</h2>
+<section class="ebook-topic" aria-labelledby="titolo-dispositivi" id="argomento-dispositivi">
+<h3 id="titolo-dispositivi">In quale direzione viaggiano i dati?</h3>
+<p>I/O (Input/Output, ingresso/uscita) indica lo scambio di informazioni tra il computer e altri dispositivi. In ingresso, la tastiera invia i tasti premuti, il mouse invia i movimenti e il microfono invia il suono. In uscita, il monitor mostra le immagini, gli altoparlanti riproducono il suono e la stampante produce pagine su carta.</p>
+<p>Alcuni dispositivi fanno entrambe le cose. Uno schermo tattile riceve le immagini del computer e gli invia la posizione delle dita. Un adattatore di rete invia e riceve dati.</p>
+
+
+
+</section>
+<section class="ebook-topic" aria-labelledby="titolo-video-audio-rete" id="argomento-video-audio-rete">
+<h3 id="titolo-video-audio-rete">Video, audio e rete</h3>
+<p>La porta è la presa del dispositivo. Il connettore è la spina che inserisci nella presa. HDMI (High-Definition Multimedia Interface, interfaccia multimediale ad alta definizione) trasporta immagini e suono sullo stesso cavo. La spina più comune ha una forma larga e leggermente trapezoidale. DisplayPort è un’altra porta usata per collegare monitor.</p>
+<p>Il jack audio da 3,5 millimetri ha una presa rotonda. Può servire per le cuffie, per il microfono o per entrambi, secondo il simbolo vicino alla presa. Ethernet collega il computer a una rete via cavo. La presa è squadrata e la linguetta della spina scatta quando la inserisci.</p>
+
+<div class="ebook-photos"><figure><img src="img/photos/video-out-1.jpg" width="900" height="675" alt="L’uscita HDMI (High-Definition Multimedia Interface, interfaccia multimediale ad alta definizione) è la porta più a destra nella fila in basso."><figcaption>L’uscita HDMI (High-Definition Multimedia Interface, interfaccia multimediale ad alta definizione) è la porta più a destra nella fila in basso.<small>Foto: Marc Mongenet, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Gigabyte_Radeon_RX_570_Gaming_4G,_external_side.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></small></figcaption></figure><figure><img src="img/photos/audio-2.jpg" width="900" height="589" alt="La spina rotonda del jack audio da 3,5 millimetri."><figcaption>La spina rotonda del jack audio da 3,5 millimetri.<small>Foto: Evan-Amos, Public domain, <a href="https://commons.wikimedia.org/wiki/File:Audio-TRS-Mini-Plug.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></small></figcaption></figure><figure><img src="img/photos/ethernet-1.jpg" width="900" height="600" alt="La presa Ethernet è squadrata e si trova a sinistra delle porte rettangolari."><figcaption>La presa Ethernet è squadrata e si trova a sinistra delle porte rettangolari.<small>Foto: Amit Saha, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener">CC BY-SA 3.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Ethernet_And_Usb_Ports_(22902463).jpeg" target="_blank" rel="noopener">Wikimedia Commons</a></small></figcaption></figure></div>
+
+</section>
+<section class="ebook-topic" aria-labelledby="titolo-usb" id="argomento-usb">
+<h3 id="titolo-usb">USB di tipo A e di tipo C</h3>
+<p>USB (Universal Serial Bus, bus seriale universale) permette ai dispositivi di scambiare dati e, spesso, di ricevere corrente. Il tipo A ha una presa rettangolare e la spina entra in un solo verso. Il tipo C è più piccolo, ha i bordi arrotondati e si può inserire in entrambi i versi.</p>
+<p>La forma della presa dice quale spina entra. Velocità, ricarica e possibilità di collegare uno schermo dipendono da quello che supportano porta, cavo e dispositivo.</p>
+<p>Nelle porte di tipo A il nero è comune per la versione 2.0 e il blu è stato consigliato per la versione 3.0. Rosso, arancione o giallo possono segnalare, a seconda del produttore, una porta che ricarica un dispositivo anche a computer spento o altre funzioni. Cerca i simboli accanto alla porta o consulta il manuale del tuo modello.</p>
+<div class="ebook-ports">
+<figure><span class="ebook-port ebook-port-a" aria-hidden="true"></span><figcaption>Tipo A. Rettangolare, un solo verso.</figcaption></figure>
+<figure><span class="ebook-port ebook-port-c" aria-hidden="true"></span><figcaption>Tipo C. Arrotondato, reversibile.</figcaption></figure>
+</div>
+<div class="ebook-photos"><figure><img src="img/photos/usb-1.jpg" width="900" height="540" alt="Su questo computer la porta blu trasferisce dati e quella arancione serve per la ricarica."><figcaption>Su questo computer la porta blu trasferisce dati e quella arancione serve per la ricarica.<small>Foto: RoundupResistance, <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a>, <a href="https://commons.wikimedia.org/wiki/File:Orange_USB_port.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></small></figcaption></figure></div>
+<p class="ebook-references"><a href="https://www.usb.org/usb-type-cr-cable-and-connector-specification">Forme e funzioni del tipo C</a> · <a href="https://compliance.usb.org/index.asp?Format=Standard&amp;UpdateFile=USB3">Uso del colore blu nel tipo A</a></p>
+</section>
+<form class="ebook-quiz" aria-labelledby="quiz-io">
+<h3 id="quiz-io">Verifica del capitolo</h3>
+<p>Scegli una risposta per ogni domanda.</p>
+<fieldset data-answer="1" data-topic="dispositivi">
+<legend>1. Quale dispositivo fa sia ingresso sia uscita?</legend>
+<label><input name="quiz-io-1" type="radio" value="0" required><span>Una tastiera senza schermo</span></label>
+<label><input name="quiz-io-1" type="radio" value="1"><span>Uno schermo tattile</span></label>
+<label><input name="quiz-io-1" type="radio" value="2"><span>Un monitor senza sensori tattili</span></label>
+<p class="ebook-quiz-correction" hidden></p>
+</fieldset>
+<fieldset data-answer="1" data-topic="video-audio-rete">
+<legend>2. Quale collegamento manda insieme immagine e audio a un monitor?</legend>
+<label><input name="quiz-io-2" type="radio" value="0" required><span>Il jack audio</span></label>
+<label><input name="quiz-io-2" type="radio" value="1"><span>HDMI (High-Definition Multimedia Interface, interfaccia multimediale ad alta definizione)</span></label>
+<label><input name="quiz-io-2" type="radio" value="2"><span>Ethernet</span></label>
+<p class="ebook-quiz-correction" hidden></p>
+</fieldset>
+<fieldset data-answer="1" data-topic="usb">
+<legend>3. Quale spina puoi inserire in entrambi i versi?</legend>
+<label><input name="quiz-io-3" type="radio" value="0" required><span>Il tipo A</span></label>
+<label><input name="quiz-io-3" type="radio" value="1"><span>Il tipo C</span></label>
+<label><input name="quiz-io-3" type="radio" value="2"><span>La spina Ethernet</span></label>
+<p class="ebook-quiz-correction" hidden></p>
+</fieldset>
+<div class="ebook-quiz-actions" hidden><button type="submit">Correggi risposte</button><button type="reset">Ricomincia</button></div>
+<div class="ebook-quiz-result" aria-live="polite" aria-atomic="true"></div>
+</form>
+</article>
+<article id="capitolo-bios" class="ebook-part ebook-chapter">
+<h2>Il programma che avvia il computer</h2>
+<section class="ebook-topic" aria-labelledby="titolo-avvio" id="argomento-avvio">
+<h3 id="titolo-avvio">Dal pulsante di accensione al sistema operativo</h3>
+<p>Quando premi il pulsante di accensione, parte un piccolo programma conservato su un chip della scheda madre. Si chiama firmware. Prepara e controlla i componenti principali, poi avvia il programma che carica il sistema operativo.</p>
+<p>Il BIOS (Basic Input/Output System, sistema di base di ingresso e uscita) è il sistema di avvio tradizionale. UEFI (Unified Extensible Firmware Interface, interfaccia unificata estensibile del firmware) è lo standard che oggi lo sostituisce nella maggior parte dei computer. Tra le sue funzioni c’è l’avvio protetto, che può verificare la firma del programma da avviare. Nel linguaggio comune si dice ancora «entrare nel BIOS» anche quando si apre il menu di UEFI.</p>
+
+
+
+</section>
+<form class="ebook-quiz" aria-labelledby="quiz-bios">
+<h3 id="quiz-bios">Verifica del capitolo</h3>
+<p>Scegli una risposta per ogni domanda.</p>
+<fieldset data-answer="1" data-topic="avvio">
+<legend>1. Che cosa fa il firmware all’accensione?</legend>
+<label><input name="quiz-bios-1" type="radio" value="0" required><span>Apre l’ultima app usata</span></label>
+<label><input name="quiz-bios-1" type="radio" value="1"><span>Prepara i componenti e dà inizio al caricamento del sistema operativo</span></label>
+<label><input name="quiz-bios-1" type="radio" value="2"><span>Carica la batteria del mouse</span></label>
+<p class="ebook-quiz-correction" hidden></p>
+</fieldset>
+<fieldset data-answer="1" data-topic="avvio">
+<legend>2. Dove è conservato il firmware di avvio?</legend>
+<label><input name="quiz-bios-2" type="radio" value="0" required><span>Nella tastiera</span></label>
+<label><input name="quiz-bios-2" type="radio" value="1"><span>Su un chip della scheda madre</span></label>
+<label><input name="quiz-bios-2" type="radio" value="2"><span>Nella memoria di lavoro volatile</span></label>
+<p class="ebook-quiz-correction" hidden></p>
+</fieldset>
+<div class="ebook-quiz-actions" hidden><button type="submit">Correggi risposte</button><button type="reset">Ricomincia</button></div>
+<div class="ebook-quiz-result" aria-live="polite" aria-atomic="true"></div>
+</form>
+</article>
+<article id="capitolo-chipset" class="ebook-part ebook-chapter">
+<h2>Il chipset</h2>
+<section class="ebook-topic" aria-labelledby="titolo-collegamenti" id="argomento-collegamenti">
+<h3 id="titolo-collegamenti">Un aiuto per collegare più dispositivi</h3>
+<p>Il chipset è un chip, o un insieme di chip, della scheda madre. Aiuta a far arrivare al processore i dati di vari dispositivi collegati, per esempio da porte per chiavette e unità di archiviazione. Alcuni componenti comunicano direttamente con il processore. Il chipset aggiunge altri collegamenti e può influire sul numero di porte disponibili.</p>
+
+
+
+</section>
+<form class="ebook-quiz" aria-labelledby="quiz-chipset">
+<h3 id="quiz-chipset">Verifica del capitolo</h3>
+<p>Scegli una risposta per ogni domanda.</p>
+<fieldset data-answer="2" data-topic="collegamenti">
+<legend>1. A cosa serve il chipset?</legend>
+<label><input name="quiz-chipset-1" type="radio" value="0" required><span>A leggere le immagini sullo schermo</span></label>
+<label><input name="quiz-chipset-1" type="radio" value="1"><span>A disegnare i caratteri</span></label>
+<label><input name="quiz-chipset-1" type="radio" value="2"><span>A gestire collegamenti tra il processore e vari dispositivi</span></label>
+<p class="ebook-quiz-correction" hidden></p>
+</fieldset>
+<fieldset data-answer="2" data-topic="collegamenti">
+<legend>2. Tutti i dispositivi devono passare dal chipset per comunicare con il processore?</legend>
+<label><input name="quiz-chipset-2" type="radio" value="0" required><span>Sì, anche quelli collegati direttamente al processore</span></label>
+<label><input name="quiz-chipset-2" type="radio" value="1"><span>Sì, ma solo quando il computer è acceso</span></label>
+<label><input name="quiz-chipset-2" type="radio" value="2"><span>Alcuni lo usano e altri comunicano direttamente con il processore</span></label>
+<p class="ebook-quiz-correction" hidden></p>
+</fieldset>
+<div class="ebook-quiz-actions" hidden><button type="submit">Correggi risposte</button><button type="reset">Ricomincia</button></div>
+<div class="ebook-quiz-result" aria-live="polite" aria-atomic="true"></div>
+</form>
+</article>
+<details class="ebook-appendix" id="approfondimenti">
+<summary>Approfondimenti facoltativi</summary>
+<nav class="ebook-index" aria-label="Indice degli approfondimenti">
+<ul><li><a href="#parte-computer">Computer e accensione</a></li><li><a href="#parte-cpu">CPU</a><ul><li><a href="#parte-control-unit">Unità di controllo</a><ul><li><a href="#parte-ic-74161">Chip 74LS161</a></li></ul></li><li><a href="#parte-decoder">Decodificatore delle istruzioni</a><ul><li><a href="#parte-ic-74138">Chip 74LS138</a></li></ul></li><li><a href="#parte-alu">ALU</a><ul><li><a href="#parte-arithmetic-unit">Unità aritmetica</a><ul><li><a href="#parte-adder">Sommatore completo</a><ul><li><a href="#parte-ic-74283">Chip 74LS283</a></li></ul></li><li><a href="#parte-subtractor">Sottrattore</a></li><li><a href="#parte-carry-lookahead">Anticipazione del riporto</a></li><li><a href="#parte-multiplier">Moltiplicatore</a></li></ul></li><li><a href="#parte-logic-unit">Unità logica</a><ul><li><a href="#parte-and-gate">Porta AND</a><ul><li><a href="#parte-ic-7408">Chip 74LS08</a></li></ul></li><li><a href="#parte-or-gate">Porta OR</a><ul><li><a href="#parte-ic-7432">Chip 74LS32</a></li></ul></li><li><a href="#parte-not-gate">Porta NOT</a><ul><li><a href="#parte-ic-7404">Chip 74LS04</a></li></ul></li><li><a href="#parte-nand-gate">Porta NAND</a><ul><li><a href="#parte-ic-7400">Chip 74LS00</a></li></ul></li><li><a href="#parte-nor-gate">Porta NOR</a><ul><li><a href="#parte-ic-7402">Chip 74LS02</a></li></ul></li><li><a href="#parte-xor-gate">Porta XOR</a><ul><li><a href="#parte-ic-7486">Chip 74LS86</a></li></ul></li><li><a href="#parte-xnor-gate">Porta XNOR</a><ul><li><a href="#parte-ic-74266">Chip 74LS266</a></li></ul></li></ul></li><li><a href="#parte-shifter">Unità di scorrimento</a><ul><li><a href="#parte-ic-74194">Chip 74LS194</a></li></ul></li><li><a href="#parte-comparator">Comparatore</a><ul><li><a href="#parte-ic-7485">Chip 74LS85</a></li></ul></li><li><a href="#parte-multiplexer">Multiplexer</a><ul><li><a href="#parte-ic-74157">Chip 74LS157</a></li><li><a href="#parte-ic-74151">Chip 74LS151</a></li></ul></li><li><a href="#parte-alu-control">Decodificatore delle operazioni</a></li><li><a href="#parte-flag-logic">Logica dei flag</a></li><li><a href="#parte-alu-registers">Registri degli operandi</a></li><li><a href="#parte-ic-74181">Chip 74LS181</a></li></ul></li><li><a href="#parte-registers">Registri</a><ul><li><a href="#parte-d-flip-flop">Flip-flop D</a><ul><li><a href="#parte-ic-7474">Chip 74LS74</a></li></ul></li><li><a href="#parte-ic-74273">Chip 74LS273</a></li></ul></li><li><a href="#parte-cache">Cache</a><ul><li><a href="#parte-cache-l1">Cache L1</a></li><li><a href="#parte-cache-l2">Cache L2</a></li><li><a href="#parte-cache-l3">Cache L3</a></li><li><a href="#parte-cache-tags">Tag e linee di cache</a></li></ul></li><li><a href="#parte-clock">Clock</a><ul><li><a href="#parte-ic-555">Chip NE555</a></li></ul></li><li><a href="#parte-bus-interface">Interfaccia del bus</a><ul><li><a href="#parte-ic-74245">Chip 74LS245</a></li><li><a href="#parte-ic-74373">Chip 74LS373</a></li></ul></li><li><a href="#parte-ic-z80">Chip Z80</a></li><li><a href="#parte-ic-6502">Chip 6502</a></li></ul></li><li><a href="#parte-motherboard">Scheda madre</a><ul><li><a href="#parte-cpu-socket">Socket della CPU</a></li><li><a href="#parte-ram-slots">Slot RAM</a></li><li><a href="#parte-chipset">Chipset</a></li><li><a href="#parte-pcie">Slot PCIe</a></li><li><a href="#parte-vrm">Regolatori di tensione</a></li><li><a href="#parte-bios">Chip del BIOS</a><ul><li><a href="#parte-ic-27c256">Chip 27C256</a></li><li><a href="#parte-ic-w25q128">Chip W25Q128</a></li></ul></li><li><a href="#parte-cmos">Batteria CMOS</a></li><li><a href="#parte-rear-io">Pannello posteriore I/O</a></li><li><a href="#parte-atx-power">Connettore ATX a 24 pin</a></li><li><a href="#parte-sata-ports">Porte SATA</a></li><li><a href="#parte-fan-header">Connettore della ventola</a></li></ul></li><li><a href="#parte-ram">RAM</a><ul><li><a href="#parte-dram">Chip DRAM</a><ul><li><a href="#parte-dram-banks">Banchi di memoria</a></li><li><a href="#parte-dram-row-decoder">Decodificatore di riga</a></li><li><a href="#parte-dram-sense-amps">Amplificatori di lettura</a></li><li><a href="#parte-dram-column-io">Decodificatore di colonna e commutazione I/O</a></li><li><a href="#parte-dram-control">Decodificatore dei comandi e controllo del refresh</a></li><li><a href="#parte-dram-io">I/O dati, DLL e pin</a></li><li><a href="#parte-ic-4164">Chip 4164</a></li></ul></li><li><a href="#parte-memory-cells">Celle di memoria</a><ul><li><a href="#parte-cell-transistor">Transistor di accesso</a></li><li><a href="#parte-cell-capacitor">Condensatore di memoria</a></li><li><a href="#parte-cell-wordline">Linea di parola</a></li><li><a href="#parte-cell-bitline">Linea di bit</a></li></ul></li><li><a href="#parte-sram">SRAM</a><ul><li><a href="#parte-sram-cell">Cella a sei transistor</a></li><li><a href="#parte-sram-decoder">Decodificatori di riga e colonna</a></li><li><a href="#parte-sram-sense">Amplificatore di lettura e driver di scrittura</a></li><li><a href="#parte-ic-6116">Chip 6116</a></li><li><a href="#parte-ic-62256">Chip 62256</a></li></ul></li><li><a href="#parte-spd">Chip SPD</a><ul><li><a href="#parte-spd-eeprom">Memoria SPD</a></li><li><a href="#parte-spd-sensor">Sensore di temperatura</a></li><li><a href="#parte-spd-bus">Interfaccia del bus</a></li><li><a href="#parte-ic-24c02">Chip 24C02</a></li></ul></li></ul></li><li><a href="#parte-gpu">GPU</a><ul><li><a href="#parte-compute-units">Unità di calcolo</a><ul><li><a href="#parte-sm-scheduler">Scheduler e distribuzione delle istruzioni dei warp</a></li><li><a href="#parte-sm-cores">Core shader (core CUDA)</a><ul><li><a href="#parte-fma-multiplier">Moltiplicatore</a></li><li><a href="#parte-fma-align">Unità di scorrimento per l’allineamento</a></li><li><a href="#parte-fma-adder">Sommatore</a></li><li><a href="#parte-fma-normalise">Normalizzazione e arrotondamento</a></li></ul></li><li><a href="#parte-sm-tensor">Tensor core (unità per operazioni matriciali)</a></li><li><a href="#parte-sm-rt">Core per ray tracing</a></li><li><a href="#parte-sm-registers">Banco dei registri</a></li><li><a href="#parte-sm-shared">Memoria condivisa e cache L1</a></li><li><a href="#parte-sm-texture">Unità di texture</a></li></ul></li><li><a href="#parte-vram">VRAM</a><ul><li><a href="#parte-vram-chip">Chip di memoria GDDR</a><ul><li><a href="#parte-gddr-channels">Canali</a></li><li><a href="#parte-gddr-banks">Banchi e gruppi di banchi</a></li><li><a href="#parte-gddr-signalling">Interfaccia ad alta velocità</a></li></ul></li><li><a href="#parte-vram-bus">Bus di memoria e PHY</a></li><li><a href="#parte-vram-hbm">Stack HBM</a></li></ul></li><li><a href="#parte-memory-controller">Controller di memoria</a><ul><li><a href="#parte-mc-scheduler">Scheduler delle richieste</a></li><li><a href="#parte-mc-interleave">Interleaving degli indirizzi</a></li><li><a href="#parte-mc-phy">PHY e calibrazione del collegamento</a></li><li><a href="#parte-mc-ecc">Protezione degli errori</a></li></ul></li><li><a href="#parte-display-outputs">Uscite video</a><ul><li><a href="#parte-disp-scanout">Motore di scansione video</a></li><li><a href="#parte-disp-encoder">Codificatore e PHY del collegamento</a></li><li><a href="#parte-disp-ports">Connettori, EDID e hot-plug</a></li></ul></li><li><a href="#parte-gpu-l2cache">Cache L2</a></li><li><a href="#parte-gpu-media">Motori video e di visualizzazione</a></li><li><a href="#parte-gpu-pcie">Interfaccia PCIe</a></li><li><a href="#parte-gpu-power">Alimentazione</a></li></ul></li><li><a href="#parte-storage">Archiviazione</a><ul><li><a href="#parte-ssd">SSD</a><ul><li><a href="#parte-m2-connector">Connettore M.2</a></li><li><a href="#parte-ssd-controller">Controller SSD</a></li><li><a href="#parte-dram-cache">Cache DRAM</a></li><li><a href="#parte-nand-flash">Memoria flash NAND</a><ul><li><a href="#parte-nand-plane">Die e piani</a></li><li><a href="#parte-nand-block">Blocco</a></li><li><a href="#parte-nand-page">Pagina</a></li><li><a href="#parte-nand-buffer">Buffer di pagina e circuiti di lettura</a></li></ul></li></ul></li><li><a href="#parte-hdd">Disco rigido</a><ul><li><a href="#parte-hdd-platter">Piatto</a></li><li><a href="#parte-hdd-head">Testina di lettura e scrittura</a></li><li><a href="#parte-hdd-arm">Braccio dell’attuatore</a></li><li><a href="#parte-hdd-spindle">Motore di rotazione</a></li><li><a href="#parte-hdd-controller-board">Scheda di controllo</a></li></ul></li></ul></li><li><a href="#parte-psu">Alimentatore</a><ul><li><a href="#parte-rectifier">Raddrizzatore</a></li><li><a href="#parte-filter-caps">Condensatori di filtro</a></li><li><a href="#parte-transformer">Trasformatore</a></li><li><a href="#parte-voltage-regulation">Regolazione della tensione</a><ul><li><a href="#parte-ic-7805">Chip 7805</a></li><li><a href="#parte-ic-lm317">Chip LM317</a></li></ul></li></ul></li><li><a href="#parte-cooling">Raffreddamento</a><ul><li><a href="#parte-heatsink">Dissipatore</a></li><li><a href="#parte-fan">Ventola</a></li><li><a href="#parte-heat-pipes">Tubi di calore</a></li><li><a href="#parte-thermal-paste">Pasta termica</a></li></ul></li><li><a href="#parte-io">Porte I/O</a><ul><li><a href="#parte-usb">Porte USB</a></li><li><a href="#parte-video-out">Uscite video</a></li><li><a href="#parte-ethernet">Ethernet</a></li><li><a href="#parte-audio">Jack audio</a></li><li><a href="#parte-ic-max232">Chip MAX232</a></li></ul></li><li><a href="#parte-monitor">Monitor</a><ul><li><a href="#parte-monitor-panel">Pannello LCD</a></li><li><a href="#parte-monitor-backlight">Retroilluminazione</a></li><li><a href="#parte-monitor-controller">Scheda di controllo</a></li><li><a href="#parte-monitor-power">Scheda di alimentazione</a></li><li><a href="#parte-monitor-ports">Ingressi video</a></li></ul></li><li><a href="#parte-speakers">Altoparlanti</a><ul><li><a href="#parte-speaker-dac">DAC</a></li><li><a href="#parte-speaker-amp">Amplificatore</a></li><li><a href="#parte-speaker-magnet">Magnete</a></li><li><a href="#parte-speaker-coil">Bobina mobile</a></li><li><a href="#parte-speaker-cone">Cono</a></li><li><a href="#parte-ic-lm386">Chip LM386</a></li></ul></li><li><a href="#parte-printer">Stampante</a><ul><li><a href="#parte-printer-cartridge">Cartuccia e testa di stampa</a></li><li><a href="#parte-printer-carriage">Carrello e cinghia</a></li><li><a href="#parte-printer-rollers">Rulli di trascinamento</a></li><li><a href="#parte-printer-board">Scheda di controllo</a></li></ul></li><li><a href="#parte-keyboard">Tastiera</a><ul><li><a href="#parte-kb-keys">Tasti e interruttori</a></li><li><a href="#parte-kb-matrix">Matrice di commutazione</a></li><li><a href="#parte-kb-controller">Controller</a></li><li><a href="#parte-kb-usb">Interfaccia USB</a></li></ul></li><li><a href="#parte-mouse">Mouse</a><ul><li><a href="#parte-mouse-sensor">Sensore ottico</a></li><li><a href="#parte-mouse-buttons">Pulsanti</a></li><li><a href="#parte-mouse-wheel">Ruota di scorrimento</a></li><li><a href="#parte-mouse-controller">Controller</a></li></ul></li><li><a href="#parte-joystick">Joystick</a><ul><li><a href="#parte-joy-stick">Leva e giunto cardanico</a></li><li><a href="#parte-joy-sensors">Sensori di posizione</a></li><li><a href="#parte-joy-buttons">Grilletto e pulsanti</a></li><li><a href="#parte-joy-controller">Controller</a></li></ul></li><li><a href="#parte-gamepad">Controller di gioco</a><ul><li><a href="#parte-pad-buttons">Pulsanti e croce direzionale</a></li><li><a href="#parte-pad-sticks">Levette analogiche</a></li><li><a href="#parte-pad-rumble">Motori di vibrazione</a></li><li><a href="#parte-pad-controller">Scheda di controllo</a></li></ul></li><li><a href="#parte-power-button">Pulsante di accensione</a><ul><li><a href="#parte-pb-switch">Interruttore a pulsante</a></li><li><a href="#parte-pb-header">Connettore del pannello frontale</a></li><li><a href="#parte-pb-controller">Controller di accensione</a></li><li><a href="#parte-pb-led">LED di alimentazione</a></li></ul></li><li><a href="#parte-webcam">Webcam</a><ul><li><a href="#parte-webcam-lens">Obiettivo</a></li><li><a href="#parte-webcam-sensor">Sensore d’immagine</a></li><li><a href="#parte-webcam-isp">Processore d’immagine</a></li><li><a href="#parte-webcam-usb">USB e LED</a></li></ul></li><li><a href="#parte-mic">Microfono</a><ul><li><a href="#parte-mic-capsule">Capsula</a></li><li><a href="#parte-mic-preamp">Preamplificatore</a></li><li><a href="#parte-mic-adc">ADC</a></li><li><a href="#parte-mic-usb">Interfaccia USB</a></li></ul></li></ul>
+</nav>
+<article class="ebook-part" id="parte-computer" data-level="1">
 <header><h2>Computer</h2><p class="ebook-lead">Un computer da scrivania con il case aperto e i dispositivi di ingresso e uscita collegati.</p></header>
 <figure class="ebook-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="scene " viewBox="0 0 1012 700" role="img" aria-label="Schema · Computer"><g transform="translate(400 103.2) scale(0.78)"><g class="bg"><rect x="262" y="668" width="60" height="10" rx="3" class="m-case" /><rect x="698" y="668" width="60" height="10" rx="3" class="m-case" />
     <rect x="240" y="60" width="540" height="612" rx="18" class="m-case" /><rect x="262" y="82" width="476" height="568" rx="8" class="m-cavity" />
@@ -2432,11 +2751,204 @@
 <section class="p-sec"><h3>Che cos’è?</h3><p>Un piccolo chip di controllo i numeri di ADC in pacchetti audio USB. Il connettore USB trasporta quei pacchetti al computer e riporta anche 5 V di potenza al microfono.</p></section><section class="p-sec"><h3>Che cosa fa?</h3><p>Per il computer, il microfono sembra un dispositivo audio USB standard, quindi non è necessario alcun driver speciale. Il sistema operativo legge i pacchetti e porta il suono a qualsiasi applicazione è la registrazione.</p></section><section class="p-sec"><h3>Perché è importante</h3><p>USB rende un microfono plug-and-play, e consente a un singolo cavo di trasportare sia l'audio fuori che l'alimentazione in.</p></section><section class="p-sec"><h3>Esempi pratici</h3><ul class="ex"><li><b>Classe audio USB</b><span>Lo standard che consente a qualsiasi computer di utilizzare il microfono</span></li><li><b>Microfono USB-C</b><span>La stessa idea con un connettore più nuovo</span></li><li><b>Microfono Bluetooth</b><span>Invia i pacchetti per radio invece di un cavo</span></li><li><b>XMOS xCORE-200</b><span>Processore audio USB</span></li><li><b>C-Media CM108</b><span>Chip audio USB</span></li><li><b>Texas Instruments PCM2902</b><span>Codice audio USB</span></li><li><b>Blue Snowball</b><span>Microfono USB</span></li></ul></section><section class="p-sec"><h3>Specifiche principali</h3><dl class="specs"><dt>Standard</dt><dd>Classe audio USB (non è necessario alcun driver)</dd><dt>Potenza</dt><dd>5 V dalla porta USB</dd><dt>Data</dt><dd>48,000 campioni al secondo per canale</dd></dl></section><section class="p-sec"><h3>Come si collega</h3><ul class="rel"><li><a class="" href="#parte-usb" data-go="usb"><b>Porte USB</b><span>La porta in cui si collega</span></a></li><li><a class="" href="#parte-mic-adc" data-go="mic-adc"><b>ADC</b><span>Da dove vengono i numeri</span></a></li><li><a class="" href="#parte-io" data-go="io"><b>Porte I/O</b><span>Dove il cavo finisce nel computer</span></a></li></ul></section><div class="fact"><h3>Curiosità</h3><p>Molti microfoni USB sono limitati dall'elettronica, non dalla capsula: un convertitore economico può sprecare la qualità di una capsula eccellente.</p></div><section class="p-sec"><h3>Approfondisci</h3><ul class="ebook-sources"><li><a href="https://www.youtube.com/watch?v=KP1h_ooipDk">Microfoni USB vs XLR</a> <small>Video su YouTube · Audio University · 5:02</small></li></ul></section>
 
 </article>
+</details>
+<article id="verifica-finale" class="ebook-part ebook-chapter">
+<h2>Verifica finale</h2>
+<form class="ebook-quiz" aria-labelledby="quiz-finale">
+<h3 id="quiz-finale">Domande su tutti i capitoli</h3>
+<p>Scegli una risposta per ogni domanda.</p>
+<fieldset data-answer="0" data-topic="istruzioni">
+<legend>1. Quale parte legge e interpreta le istruzioni?</legend>
+<label><input name="quiz-finale-1" type="radio" value="0" required><span>L’unità di controllo</span></label>
+<label><input name="quiz-finale-1" type="radio" value="1"><span>La cache</span></label>
+<label><input name="quiz-finale-1" type="radio" value="2"><span>La memoria video</span></label>
+<p class="ebook-quiz-correction" hidden></p>
+</fieldset>
+<fieldset data-answer="0" data-topic="prestazioni">
+<legend>2. Quale dato aiuta di più a scegliere un processore per montare video?</legend>
+<label><input name="quiz-finale-2" type="radio" value="0" required><span>Il tempo impiegato nella stessa prova di montaggio</span></label>
+<label><input name="quiz-finale-2" type="radio" value="1"><span>Il numero di porte del computer</span></label>
+<label><input name="quiz-finale-2" type="radio" value="2"><span>La frequenza presa da sola</span></label>
+<p class="ebook-quiz-correction" hidden></p>
+</fieldset>
+<fieldset data-answer="2" data-topic="prestazioni">
+<legend>3. Come può un singolo nucleo far avanzare più flussi di istruzioni?</legend>
+<label><input name="quiz-finale-3" type="radio" value="0" required><span>Usando il disco come scheda madre</span></label>
+<label><input name="quiz-finale-3" type="radio" value="1"><span>Aumentando la dimensione dello schermo</span></label>
+<label><input name="quiz-finale-3" type="radio" value="2"><span>Con il multithreading simultaneo</span></label>
+<p class="ebook-quiz-correction" hidden></p>
+</fieldset>
+<fieldset data-answer="1" data-topic="architetture">
+<legend>4. Che cosa può servire per eseguire su Arm un programma disponibile solo per x86?</legend>
+<label><input name="quiz-finale-4" type="radio" value="0" required><span>Una scheda madre più grande</span></label>
+<label><input name="quiz-finale-4" type="radio" value="1"><span>Un sistema che traduca le istruzioni</span></label>
+<label><input name="quiz-finale-4" type="radio" value="2"><span>Una porta video diversa</span></label>
+<p class="ebook-quiz-correction" hidden></p>
+</fieldset>
+<fieldset data-answer="2" data-topic="formati">
+<legend>5. Che cosa conviene controllare prima di montare una scheda madre in un contenitore?</legend>
+<label><input name="quiz-finale-5" type="radio" value="0" required><span>Il colore dei cavi</span></label>
+<label><input name="quiz-finale-5" type="radio" value="1"><span>La risoluzione del monitor</span></label>
+<label><input name="quiz-finale-5" type="radio" value="2"><span>Che il contenitore supporti il formato della scheda</span></label>
+<p class="ebook-quiz-correction" hidden></p>
+</fieldset>
+<fieldset data-answer="1" data-topic="accesso">
+<legend>6. Che cosa viene caricato nella memoria di lavoro quando apri un gioco?</legend>
+<label><input name="quiz-finale-6" type="radio" value="0" required><span>Solo i salvataggi</span></label>
+<label><input name="quiz-finale-6" type="radio" value="1"><span>Le istruzioni e i dati che servono mentre il gioco è in esecuzione</span></label>
+<label><input name="quiz-finale-6" type="radio" value="2"><span>Tutti i file presenti sul disco</span></label>
+<p class="ebook-quiz-correction" hidden></p>
+</fieldset>
+<fieldset data-answer="0" data-topic="volatilita">
+<legend>7. Perché conviene salvare un documento prima di spegnere il computer?</legend>
+<label><input name="quiz-finale-7" type="radio" value="0" required><span>Per tenerne una copia nella memoria persistente</span></label>
+<label><input name="quiz-finale-7" type="radio" value="1"><span>Per aumentare la memoria di lavoro</span></label>
+<label><input name="quiz-finale-7" type="radio" value="2"><span>Per farlo comparire sullo schermo</span></label>
+<p class="ebook-quiz-correction" hidden></p>
+</fieldset>
+<fieldset data-answer="0" data-topic="memoria-video">
+<legend>8. Dove trova spesso spazio per i propri dati una grafica integrata?</legend>
+<label><input name="quiz-finale-8" type="radio" value="0" required><span>Nella memoria di lavoro condivisa con il resto del computer</span></label>
+<label><input name="quiz-finale-8" type="radio" value="1"><span>Nel cavo del monitor</span></label>
+<label><input name="quiz-finale-8" type="radio" value="2"><span>In un disco rigido separato</span></label>
+<p class="ebook-quiz-correction" hidden></p>
+</fieldset>
+<fieldset data-answer="1" data-topic="persistenza">
+<legend>9. Che cosa significa che l’archiviazione è persistente?</legend>
+<label><input name="quiz-finale-9" type="radio" value="0" required><span>I dati restano disponibili solo mentre il computer è acceso</span></label>
+<label><input name="quiz-finale-9" type="radio" value="1"><span>I dati salvati restano anche quando manca la corrente</span></label>
+<label><input name="quiz-finale-9" type="radio" value="2"><span>I dati diventano impossibili da cancellare</span></label>
+<p class="ebook-quiz-correction" hidden></p>
+</fieldset>
+<fieldset data-answer="2" data-topic="supporti">
+<legend>10. Che cosa possono avere in comune una chiavetta e un’unità a stato solido?</legend>
+<label><input name="quiz-finale-10" type="radio" value="0" required><span>Piatti magnetici</span></label>
+<label><input name="quiz-finale-10" type="radio" value="1"><span>Una testina meccanica</span></label>
+<label><input name="quiz-finale-10" type="radio" value="2"><span>Chip di memoria flash</span></label>
+<p class="ebook-quiz-correction" hidden></p>
+</fieldset>
+<fieldset data-answer="2" data-topic="dispositivi">
+<legend>11. Durante una videochiamata, quale coppia è nell’ordine ingresso e uscita?</legend>
+<label><input name="quiz-finale-11" type="radio" value="0" required><span>Monitor e webcam</span></label>
+<label><input name="quiz-finale-11" type="radio" value="1"><span>Altoparlanti e microfono</span></label>
+<label><input name="quiz-finale-11" type="radio" value="2"><span>Webcam e altoparlanti</span></label>
+<p class="ebook-quiz-correction" hidden></p>
+</fieldset>
+<fieldset data-answer="2" data-topic="video-audio-rete">
+<legend>12. Quale porta cerchi per collegare il computer alla rete con un cavo?</legend>
+<label><input name="quiz-finale-12" type="radio" value="0" required><span>La presa rotonda del jack audio</span></label>
+<label><input name="quiz-finale-12" type="radio" value="1"><span>La porta video</span></label>
+<label><input name="quiz-finale-12" type="radio" value="2"><span>La presa Ethernet con l’incavo per la linguetta</span></label>
+<p class="ebook-quiz-correction" hidden></p>
+</fieldset>
+<fieldset data-answer="0" data-topic="video-audio-rete">
+<legend>13. Dove colleghi delle cuffie con spina rotonda da 3,5 millimetri?</legend>
+<label><input name="quiz-finale-13" type="radio" value="0" required><span>A un jack con il simbolo delle cuffie</span></label>
+<label><input name="quiz-finale-13" type="radio" value="1"><span>A una porta Ethernet</span></label>
+<label><input name="quiz-finale-13" type="radio" value="2"><span>A una porta video</span></label>
+<p class="ebook-quiz-correction" hidden></p>
+</fieldset>
+<fieldset data-answer="0" data-topic="usb">
+<legend>14. Come verifichi se una porta di tipo C può pilotare un monitor?</legend>
+<label><input name="quiz-finale-14" type="radio" value="0" required><span>Controlli le funzioni indicate dal produttore per la porta e il cavo</span></label>
+<label><input name="quiz-finale-14" type="radio" value="1"><span>Cerchi il colore blu</span></label>
+<label><input name="quiz-finale-14" type="radio" value="2"><span>Ti basta vedere che la porta è arrotondata</span></label>
+<p class="ebook-quiz-correction" hidden></p>
+</fieldset>
+<fieldset data-answer="1" data-topic="usb">
+<legend>15. Che cosa puoi dedurre dal colore di una porta di tipo A?</legend>
+<label><input name="quiz-finale-15" type="radio" value="0" required><span>Identifichi sempre la velocità esatta</span></label>
+<label><input name="quiz-finale-15" type="radio" value="1"><span>Ottieni un indizio da verificare nei simboli o nel manuale</span></label>
+<label><input name="quiz-finale-15" type="radio" value="2"><span>Sai con certezza se ricarica a computer spento</span></label>
+<p class="ebook-quiz-correction" hidden></p>
+</fieldset>
+<fieldset data-answer="2" data-topic="avvio">
+<legend>16. Qual è il rapporto tra il sistema di avvio tradizionale e quello moderno?</legend>
+<label><input name="quiz-finale-16" type="radio" value="0" required><span>Il sistema moderno è una memoria video</span></label>
+<label><input name="quiz-finale-16" type="radio" value="1"><span>Il sistema tradizionale si avvia solo dopo aver aperto il desktop</span></label>
+<label><input name="quiz-finale-16" type="radio" value="2"><span>Lo standard moderno sostituisce quello tradizionale e può controllare l’avvio con una firma</span></label>
+<p class="ebook-quiz-correction" hidden></p>
+</fieldset>
+<fieldset data-answer="0" data-topic="collegamenti">
+<legend>17. Che cosa può cambiare se due schede madri usano chipset diversi?</legend>
+<label><input name="quiz-finale-17" type="radio" value="0" required><span>Il numero e il tipo di collegamenti disponibili</span></label>
+<label><input name="quiz-finale-17" type="radio" value="1"><span>Il significato di memoria volatile</span></label>
+<label><input name="quiz-finale-17" type="radio" value="2"><span>La forma delle cuffie</span></label>
+<p class="ebook-quiz-correction" hidden></p>
+</fieldset>
+<div class="ebook-quiz-actions" hidden><button type="submit">Correggi risposte</button><button type="reset">Ricomincia</button></div>
+<div class="ebook-quiz-result" aria-live="polite" aria-atomic="true"></div>
+</form>
+</article>
 </main>
 <script>
   const printButton = document.getElementById('stampa');
   printButton.hidden = false;
   printButton.addEventListener('click', () => window.print());
+  document.querySelector('#indice a[href="#approfondimenti"]').addEventListener('click', () => {
+    document.getElementById('approfondimenti').open = true;
+  });
+
+  for (const form of document.querySelectorAll('.ebook-quiz')) {
+    const questions = [...form.querySelectorAll('fieldset')];
+    const result = form.querySelector('.ebook-quiz-result');
+    form.querySelector('.ebook-quiz-actions').hidden = false;
+
+    function clearCorrection() {
+      if (!result.hasChildNodes()) return;
+      result.replaceChildren();
+      for (const question of questions) {
+        question.removeAttribute('data-reviewed');
+        const correction = question.querySelector('.ebook-quiz-correction');
+        correction.hidden = true;
+        correction.textContent = '';
+      }
+    }
+
+    form.addEventListener('change', clearCorrection);
+    form.addEventListener('reset', clearCorrection);
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const answers = new FormData(form);
+      const toReview = new Set();
+      let correctCount = 0;
+      for (const question of questions) {
+        const inputs = question.querySelectorAll('input');
+        const correct = question.dataset.answer;
+        const passed = answers.get(inputs[0].name) === correct;
+        const correction = question.querySelector('.ebook-quiz-correction');
+        question.dataset.reviewed = passed ? 'correct' : 'incorrect';
+        correction.hidden = false;
+        if (passed) {
+          correctCount++;
+          correction.textContent = 'Risposta corretta.';
+        } else {
+          toReview.add(question.dataset.topic);
+          const answer = inputs[Number(correct)].nextElementSibling.textContent;
+          correction.textContent = 'La risposta corretta è «' + answer + '».';
+        }
+      }
+
+      const score = document.createElement('p');
+      const correctLabel = correctCount === 1 ? 'Una risposta corretta' : `${correctCount} risposte corrette`;
+      score.textContent = `${correctLabel} su ${questions.length}.`;
+      result.replaceChildren(score);
+      if (toReview.size) {
+        const heading = document.createElement('p');
+        heading.textContent = 'Argomenti da ripassare';
+        const list = document.createElement('ul');
+        for (const id of toReview) {
+          const item = document.createElement('li');
+          const link = document.createElement('a');
+          link.href = '#argomento-' + id;
+          link.textContent = document.getElementById('titolo-' + id).textContent;
+          item.append(link);
+          list.append(item);
+        }
+        result.append(heading, list);
+      }
+    });
+  }
 </script>
 </body>
 </html>

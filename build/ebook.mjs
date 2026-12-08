@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
+import { course } from '../js/data/ebook-course.mjs';
 
 const EXCLUDED_ROOTS = new Set(['i8086', 'alu86-mux']);
 const EXCLUDED_REFERENCE = /(?:808[68]|80c8[68]|\bx86-[a-z])/i;
@@ -38,14 +39,14 @@ export function renderEbook({ root, site, template, iconVersion, context }) {
 
   const imagesOf = id => (context.photosFor(id) || []).filter(photo => !EXCLUDED_REFERENCE.test(photo[3]));
   const coverPhoto = imagesOf('computer')[0];
-  function photoFigure(photo) {
-    const [file, width, height, caption] = photo;
+  function photoFigure(photo, caption = photo[3]) {
+    const [file, width, height] = photo;
     return `<figure><img src="img/photos/${esc(file)}" width="${width}" height="${height}" alt="${esc(caption)}"><figcaption>${esc(caption)}<small>${context.photoCredit(photo)}</small></figcaption></figure>`;
   }
 
   function photos(id) {
     const images = imagesOf(id).filter(photo => photo !== coverPhoto);
-    return images.length ? `<div class="ebook-photos">${images.map(photoFigure).join('')}</div>` : '';
+    return images.length ? `<div class="ebook-photos">${images.map(photo => photoFigure(photo)).join('')}</div>` : '';
   }
 
   function diagrams(n) {
@@ -99,11 +100,69 @@ ${power}${animations ? steps('Come funziona', animations.steps) : ''}${n.scene =
   }
 
   function descendants(id) { return [id, ...N[id].children.flatMap(descendants)]; }
-  const book = descendants('computer').map(article).join('\n');
+
+  function quiz(quizId, questions, heading) {
+    return `<form class="ebook-quiz" aria-labelledby="${quizId}">
+<h3 id="${quizId}">${esc(heading)}</h3>
+<p>Scegli una risposta per ogni domanda.</p>
+${questions.map(({ topic, entry }, i) => {
+    const [prompt, options, correct] = entry;
+    return `<fieldset data-answer="${correct}" data-topic="${esc(topic.id)}">
+<legend>${i + 1}. ${esc(prompt)}</legend>
+${options.map((option, j) => `<label><input name="${quizId}-${i + 1}" type="radio" value="${j}"${j === 0 ? ' required' : ''}><span>${esc(option)}</span></label>`).join('\n')}
+<p class="ebook-quiz-correction" hidden></p>
+</fieldset>`;
+  }).join('\n')}
+<div class="ebook-quiz-actions" hidden><button type="submit">Correggi risposte</button><button type="reset">Ricomincia</button></div>
+<div class="ebook-quiz-result" aria-live="polite" aria-atomic="true"></div>
+</form>`;
+  }
+
+  function topicSection(topic) {
+    const figures = (topic.photos || []).map(([id, file, caption]) => {
+      const photo = imagesOf(id).find(image => image[0] === file);
+      if (!photo) throw new Error(`Foto mancante per il capitolo: ${file}`);
+      return photoFigure(photo, caption);
+    });
+    const usbShapes = topic.usbShapes ? `<div class="ebook-ports">
+<figure><span class="ebook-port ebook-port-a" aria-hidden="true"></span><figcaption>Tipo A. Rettangolare, un solo verso.</figcaption></figure>
+<figure><span class="ebook-port ebook-port-c" aria-hidden="true"></span><figcaption>Tipo C. Arrotondato, reversibile.</figcaption></figure>
+</div>` : '';
+    return `<section class="ebook-topic" aria-labelledby="titolo-${topic.id}" id="argomento-${topic.id}">
+<h3 id="titolo-${topic.id}">${esc(topic.title)}</h3>
+${topic.paragraphs.map(p => `<p>${esc(p)}</p>`).join('\n')}
+${usbShapes}
+${figures.length ? `<div class="ebook-photos">${figures.join('')}</div>` : ''}
+${topic.sources ? `<p class="ebook-references">${topic.sources.map(([label, url]) => `<a href="${esc(url)}">${esc(label)}</a>`).join(' · ')}</p>` : ''}
+</section>`;
+  }
+
+  const chapters = course.map(({ id, title, topics }) => {
+    const questions = topics.flatMap(topic => [topic.question, topic.extra].filter(Boolean).map(entry => ({ topic, entry })));
+    return `<article id="capitolo-${id}" class="ebook-part ebook-chapter">
+<h2>${esc(title)}</h2>
+${topics.map(topicSection).join('\n')}
+${quiz(`quiz-${id}`, questions, 'Verifica del capitolo')}
+</article>`;
+  }).join('\n');
+  const appendix = `<details class="ebook-appendix" id="approfondimenti">
+<summary>Approfondimenti facoltativi</summary>
+<nav class="ebook-index" aria-label="Indice degli approfondimenti">
+<ul><li><a href="${href('computer')}">Computer e accensione</a></li>${N.computer.children.map(indexEntry).join('')}</ul>
+</nav>
+${descendants('computer').map(article).join('\n')}
+</details>`;
+  const finalQuestions = course.flatMap(({ topics }) => topics.flatMap(topic => [topic.final, topic.finalExtra].filter(Boolean).map(entry => ({ topic, entry }))));
+  const final = `<article id="verifica-finale" class="ebook-part ebook-chapter">
+<h2>Verifica finale</h2>
+${quiz('quiz-finale', finalQuestions, 'Domande su tutti i capitoli')}
+</article>`;
   const title = 'Dentro il computer · Ebook';
-  const description = 'Guida illustrata e stampabile ai componenti del computer, dalle periferiche alle porte logiche e ai chip.';
+  const description = 'Guida illustrata e stampabile per chi inizia a studiare informatica. Otto capitoli sui componenti del computer con verifiche interattive.';
   const values = { SVG_DEFS: svgDefs, TITLE: esc(title), DESC: esc(description), V: iconVersion, CANONICAL: esc(site + 'ebook.html'), COVER: coverPhoto ? photoFigure(coverPhoto) : '',
-    INDEX: `<ul><li><a href="${href('computer')}">Computer e accensione</a></li>${N.computer.children.map(indexEntry).join('')}</ul>`, CONTENT: book };
+    INDEX: `<ul>${course.map(({ id, title }) => `<li><a href="#capitolo-${id}">${esc(title)}</a></li>`).join('')}
+<li><a href="#approfondimenti">Approfondimenti facoltativi</a></li><li><a href="#verifica-finale">Verifica finale</a></li></ul>`,
+    CONTENT: `${chapters}\n${appendix}\n${final}` };
   const layout = fs.readFileSync(path.join(root, 'build/ebook-template.html'), 'utf8');
   const html = layout.replace(/\{\{(\w+)\}\}/g, (_, key) => values[key]);
   if (EXCLUDED_REFERENCE.test(html)) throw new Error('L’ebook contiene un riferimento alla sezione esclusa.');

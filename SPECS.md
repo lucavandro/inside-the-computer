@@ -19,11 +19,13 @@ Dentro il computer è un sito didattico statico in italiano. Consente di esplora
 
 ## Ebook
 
-- La barra del sito apre `ebook.html`. L’indice porta a tutte le schede incluse e la pagina presenta schemi statici, foto con crediti, tabelle di verità e spiegazioni passo per passo.
+- La barra del sito apre `ebook.html`. L’indice principale presenta otto capitoli introduttivi per ragazzi di 14 anni. Il capitolo su ingresso e uscita illustra i connettori principali e confronta i tipi A e C. I capitoli spiegano le sigle quando le introducono.
+- Gli approfondimenti facoltativi si aprono dalla loro voce nell’indice. Hanno un indice delle schede, con schemi statici, foto con crediti, tabelle di verità e spiegazioni passo per passo.
+- Ogni capitolo introduttivo termina con una verifica a scelta multipla. La verifica finale copre tutti gli otto capitoli con domande diverse. La correzione mostra il punteggio, le risposte corrette e i collegamenti ai singoli argomenti da ripassare. Le risposte possono essere azzerate e non vengono salvate.
 - L’ebook esclude la sezione Intel 8086, i relativi chip e gli approfondimenti dedicati. I circuiti generali della CPU e dell’ALU restano consultabili.
 - L’ebook non riproduce narrazione e non carica il motore audio o i video incorporati. Gli eventuali approfondimenti multimediali sono semplici link esterni.
-- **Stampa / Salva PDF** apre il dialogo di stampa. Il layout A4 include copertina, indice, numeri di pagina e nasconde la barra dei comandi.
-- Sito ed ebook condividono catalogo, foto, diagrammi e spiegazioni. La build deve riflettere aggiunte, modifiche e rimozioni sia nel corpo dell’ebook sia nell’indice.
+- **Stampa / Salva PDF** apre il dialogo di stampa. Il layout A4 include copertina, indice, numeri di pagina e domande compilabili a mano. Nasconde la barra dei comandi, le correzioni e gli approfondimenti quando sono chiusi.
+- Sito ed ebook condividono il catalogo tecnico, le foto e i diagrammi. `js/data/ebook-course.mjs` contiene i testi introduttivi e le verifiche dell’ebook. La build riflette le modifiche al catalogo nel corpo e nell’indice degli approfondimenti.
 
 ## Sorgenti e verifiche
 

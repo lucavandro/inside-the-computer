@@ -4,6 +4,7 @@ import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { renderEbook } from '../../build/ebook.mjs';
 import { loadSiteData } from '../../build/site-data.mjs';
+import { course } from '../../js/data/ebook-course.mjs';
 
 const root = fileURLToPath(new URL('../..', import.meta.url));
 const template = fs.readFileSync(new URL('../../build/template.html', import.meta.url), 'utf8');
@@ -42,4 +43,28 @@ test('una modifica al catalogo si riflette sia nell’indice sia nel testo', () 
   assert.match(changed, /id="parte-scheda-test"[\s\S]*?<p>Descrizione aggiornata<\/p>/);
   assert.doesNotMatch(changed, /Nome iniziale|Descrizione iniziale/);
   assert.doesNotMatch(render(), /parte-scheda-test/);
+});
+
+test('la verifica finale copre tutti gli argomenti con domande diverse', () => {
+  const html = render();
+  const final = html.slice(html.indexOf('<article id="verifica-finale"'));
+  const ids = new Set();
+  for (const { id, topics } of course) {
+    assert.match(html, new RegExp(`href="#capitolo-${id}"`));
+    assert.match(html, new RegExp(`aria-labelledby="quiz-${id}"`));
+    for (const topic of topics) {
+      assert.ok(!ids.has(topic.id), topic.id);
+      ids.add(topic.id);
+      assert.ok(html.includes(`id="argomento-${topic.id}"`));
+      assert.ok(final.includes(`data-topic="${topic.id}"`));
+      const entries = [topic.question, topic.extra, topic.final, topic.finalExtra].filter(Boolean);
+      assert.equal(new Set(entries.map(([question]) => question)).size, entries.length);
+      for (const [question, options, correct] of entries) {
+        assert.ok(question.length && options.length >= 2 && options[correct]);
+        assert.equal(new Set(options).size, options.length);
+      }
+    }
+  }
+  assert.equal(course.length, 8);
+  assert.equal([...html.matchAll(/<form class="ebook-quiz"/g)].length, 9);
 });
